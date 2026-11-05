@@ -188,6 +188,47 @@ test("complete seller workflow uses real SQL and explicit offline AI boundaries"
     debt: 200000,
   });
 
+  // Core audit: compare the same checkpoint through all three independent layers.
+  const checkpointResponse = await request.get(
+    `${api}/api/v1/businesses/${info.empty}/summary`,
+    { headers },
+  );
+  expect(checkpointResponse.ok()).toBe(true);
+  const checkpoint = await checkpointResponse.json();
+  expect(checkpoint).toMatchObject({
+    sales_minor: 420000,
+    receipts_minor: 220000,
+    outstanding_minor: 200000,
+  });
+  await navigateSeller(page, "summary");
+  for (const [index, amount] of ["4 200 ₸", "2 200 ₸", "2 000 ₸"].entries()) {
+    await expect(page.locator(".ledger-stats strong").nth(index)).toHaveText(
+      amount,
+    );
+  }
+  await page.reload();
+  await expect(page.locator(".ledger-stats strong").first()).toHaveText(
+    "4 200 ₸",
+  );
+  await page.screenshot({
+    path: `${evidence}/core-financial-checkpoint.png`,
+    fullPage: true,
+  });
+  await writeFile(
+    `${evidence}/../core-financial-checkpoint.json`,
+    JSON.stringify(
+      {
+        source: "Synthetic isolated PostgreSQL; real UI/API/SQL; offline AI",
+        api: checkpoint,
+        sql: { sales: sql().sales, receipts: sql().receipts, debt: sql().debt },
+        ui_verified_tenge: [4200, 2200, 2000],
+        reload_verified: true,
+      },
+      null,
+      2,
+    ) + "\n",
+  );
+
   await navigateSeller(page, "analytics");
   await expect(
     page.locator(".analytics-period-summary .assistant-source"),

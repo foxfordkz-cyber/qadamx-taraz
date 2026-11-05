@@ -458,3 +458,12 @@ not a preview rollout. No production Auth/ledger/API/migration change. Staging e
 still requires an owner-approved callback decision; zero-provider hosted startup,
 managed DB roles/RLS, privacy retention and a hard provider budget need approval.
 Evidence: docs/diploma-evidence/stage14-auth-staging/README.md.
+
+
+## 2026-11-05 — login diagnostics are not readiness or access grants
+
+The core functional audit keeps production AuthProvider/JWT and membership checks unchanged.
+Login UI classifies safe Supabase error codes/status, never renders raw provider errors,
+and offers an explicit credential-free, bounded API health GET. A successful `/health`
+proves liveness only, not PostgreSQL or user authorization. Retry remains a user action;
+health results never grant access. See `QADAM_BUGFIX_REPORT.md` (CORE-AUTH-001).

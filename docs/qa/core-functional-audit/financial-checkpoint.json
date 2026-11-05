@@ -1,0 +1,23 @@
+{
+  "source": "Synthetic isolated PostgreSQL; real UI/API/SQL; offline AI",
+  "api": {
+    "date": "2026-11-05",
+    "timezone": "Asia/Almaty",
+    "currency": "KZT",
+    "sales_minor": 420000,
+    "receipts_minor": 220000,
+    "outstanding_minor": 200000,
+    "new_inquiries_count": 0
+  },
+  "sql": {
+    "sales": 420000,
+    "receipts": 220000,
+    "debt": 200000
+  },
+  "ui_verified_tenge": [
+    4200,
+    2200,
+    2000
+  ],
+  "reload_verified": true
+}

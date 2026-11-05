@@ -852,3 +852,15 @@ Preview требует Vercel login, новый hosted OpenAPI probe завер�
 Следующий шаг: review капитана и отдельное разрешение на публикацию integration,
 затем staging rollout/0009/backup и live acceptance. Main merge/deploy не выполнялись.
 Финальный docs commit этого этапа: `git log -1 --format=%H` в integration worktree.
+
+
+## 2026-11-05 — core functional audit (local only)
+
+- Branch: `fix/qadam-core-functional-audit`; source `8f5958bb0d7968730a37c87534c60d1fb5229c52`.
+- Fixed CORE-AUTH-001: safe RU/KZ error categories, explicit five-second API liveness check and retry. No AuthProvider, JWT, ledger or contract changes.
+- Production files: `apps/web/src/app/pages.tsx`, new `app/login-errors.ts`, `shared/i18n/ru.ts`, `shared/i18n/kk.ts`.
+- New regression coverage: login classifier/health timeout, real-browser RU/KZ login errors, three exact offline extraction phrases; real PostgreSQL four Kazakh assistant questions and full repayment of one of multiple debts. Existing financial browser test now explicitly compares `/summary`, UI after reload and SQL.
+- Financial checkpoint verified: sales 4200 KZT, receipts 2200 KZT, debt 2000 KZT. Synthetic isolated DB only. AI responses and local identity provider are test doubles, not live-provider acceptance.
+- Authoritative run results, environment incidents and commands: root `QADAM_FUNCTIONAL_AUDIT.md`; bug reproduction: `QADAM_BUGFIX_REPORT.md`; 40 scenario groups: `QADAM_REGRESSION_MATRIX.md`. Raw local logs in `tmp/core-audit/`; curated evidence in `docs/qa/core-functional-audit/`.
+- Customer editing is NOT IMPLEMENTED. Real Supabase/provider/device acceptance and merchant model accuracy remain NOT VERIFIED. Do not promote offline tests to live acceptance.
+- No push, PR, merge or deploy authorized in this task. Local result commit: `git log -1 --format=%H fix/qadam-core-functional-audit`. Review the reports before any later publication; no automatic integration.
