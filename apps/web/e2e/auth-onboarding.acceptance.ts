@@ -33,6 +33,13 @@ for (const width of [360, 390, 768, 1440]) {
     ).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(
+      page.getByRole("button", {
+        name: "Проверить доступность API / повторить",
+        exact: true,
+      }),
+    ).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(
       page.getByRole("button", { name: "Войти", exact: true }),
     ).toBeFocused();
     await page.keyboard.press("Enter");
@@ -40,7 +47,7 @@ for (const width of [360, 390, 768, 1440]) {
       page.getByRole("heading", { name: "У вас пока нет торговых точек" }),
     ).toBeVisible();
     await expect(
-      page.getByText(/Создание точки и приглашения в кабинете пока недоступны/),
+      page.getByLabel("Название магазина", { exact: true }),
     ).toBeVisible();
     await expect(
       page.getByLabel("Торговая точка", { exact: true }),
