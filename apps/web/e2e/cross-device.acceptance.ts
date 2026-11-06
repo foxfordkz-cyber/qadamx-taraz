@@ -151,6 +151,23 @@ test("new account → owner business → confirmed ledger → independent contex
     business: { id: business.id },
   });
 
+  const catalogResponse = page.waitForResponse(
+    (response) =>
+      response.request().method() === "GET" &&
+      new URL(response.url()).pathname ===
+        `/api/v1/businesses/${business.id}/catalog`,
+  );
+  await navigateSeller(page, "catalog");
+  const catalogHttp = await catalogResponse;
+  expect(catalogHttp.status()).toBe(200);
+  expect(await catalogHttp.json()).toEqual({ items: [], next_cursor: null });
+  await expect(
+    page.getByRole("heading", { name: "Здесь пока ничего нет", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Просмотр каталога", { exact: true }),
+  ).toBeVisible();
+
   await navigateSeller(page, "customers");
   await page.getByRole("button", { name: /Новый клиент/ }).click();
   const form = page.getByRole("dialog", { name: "Новый клиент" });
@@ -352,7 +369,13 @@ test("new account → owner business → confirmed ledger → independent contex
         .allTextContents(),
     ).not.toContain(business.name);
     const foreignHeaders = { Authorization: `Bearer ${foreignToken}` };
-    for (const resource of ["summary", "customers", "debts", "operations"]) {
+    for (const resource of [
+      "summary",
+      "customers",
+      "debts",
+      "operations",
+      "catalog",
+    ]) {
       expect(
         (
           await request.get(
@@ -435,6 +458,7 @@ for (const width of [360, 390, 768, 1366, 1920]) {
           "research",
           "history",
           "summary",
+          "catalog",
         ]) {
           await navigateSeller(page, route);
           await expect(page.locator("#main-content h1")).toBeVisible();
@@ -444,6 +468,8 @@ for (const width of [360, 390, 768, 1366, 1920]) {
             await expect(
               page.locator(".analytics-period-summary"),
             ).toBeVisible();
+          if (route === "catalog")
+            await expect(page.locator(".product-card").first()).toBeVisible();
           await noOverflow(page);
           await page.screenshot({
             path: `${evidence}/${route || "dashboard"}-${locale}-${width}.png`,

@@ -43,16 +43,14 @@ async function fillBusiness(name = business.name) {
     exact: true,
   });
   fireEvent.change(input, { target: { value: name } });
-  return screen.getByRole("button", { name: "Создать магазин", exact: true });
+  return screen.getByRole("button", { name: "Создать магазин" });
 }
 async function openEditor() {
-  await screen.findByRole("heading", { name: "QA Клиент A", exact: true });
+  await screen.findByRole("heading", { name: "QA Клиент A" });
   fireEvent.click(
-    screen.getByRole("button", { name: "Редактировать клиента", exact: true }),
+    screen.getByRole("button", { name: "Редактировать клиента" }),
   );
-  return within(
-    screen.getByRole("dialog", { name: "Редактировать клиента", exact: true }),
-  );
+  return within(screen.getByRole("dialog", { name: "Редактировать клиента" }));
 }
 
 describe("owner onboarding — explicit writes and membership confirmation", () => {
@@ -83,7 +81,6 @@ describe("owner onboarding — explicit writes and membership confirmation", () 
     fireEvent.click(submit);
     await screen.findByRole("button", {
       name: "Проверить создание магазина",
-      exact: true,
     });
     expect(posts(fetcher)).toHaveLength(1);
     expect(
@@ -96,10 +93,9 @@ describe("owner onboarding — explicit writes and membership confirmation", () 
     fireEvent.click(
       screen.getByRole("button", {
         name: "Проверить создание магазина",
-        exact: true,
       }),
     );
-    await screen.findByRole("heading", { name: "QA Клиент A", exact: true });
+    await screen.findByRole("heading", { name: "QA Клиент A" });
     expect(
       screen.getByLabelText("Торговая точка", { exact: true }),
     ).toHaveValue(ids.shopA);
@@ -144,7 +140,6 @@ describe("owner onboarding — explicit writes and membership confirmation", () 
     });
     const check = await screen.findByRole("button", {
       name: "Проверить создание магазина",
-      exact: true,
     });
     expect(
       screen.getByLabelText("Название магазина", { exact: true }),
@@ -152,7 +147,7 @@ describe("owner onboarding — explicit writes and membership confirmation", () 
     expect(posts(fetcher)).toHaveLength(1);
     exposeMembership = true;
     fireEvent.click(check);
-    await screen.findByRole("heading", { name: "QA Клиент A", exact: true });
+    await screen.findByRole("heading", { name: "QA Клиент A" });
     expect(posts(fetcher)).toHaveLength(1);
     const requests = fetcher.mock.calls.filter(([input]) =>
       path(input).endsWith("/business-creation-result"),
@@ -190,19 +185,16 @@ describe("owner onboarding — explicit writes and membership confirmation", () 
     fireEvent.click(
       await screen.findByRole("button", {
         name: "Проверить создание магазина",
-        exact: true,
       }),
     );
     await waitFor(() =>
       expect(
-        screen.getByRole("button", { name: "Создать магазин", exact: true }),
+        screen.getByRole("button", { name: "Создать магазин" }),
       ).toBeEnabled(),
     );
     expect(posts(fetcher)).toHaveLength(1);
-    fireEvent.click(
-      screen.getByRole("button", { name: "Создать магазин", exact: true }),
-    );
-    await screen.findByRole("heading", { name: "QA Клиент A", exact: true });
+    fireEvent.click(screen.getByRole("button", { name: "Создать магазин" }));
+    await screen.findByRole("heading", { name: "QA Клиент A" });
     expect(posts(fetcher)).toHaveLength(2);
     const [first, retry] = posts(fetcher).map(([, init]) => ({
       body: init?.body,
@@ -223,7 +215,6 @@ describe("owner onboarding — explicit writes and membership confirmation", () 
     renderQa({ fetcher });
     const check = await screen.findByRole("button", {
       name: "Проверить создание магазина",
-      exact: true,
     });
     expect(
       screen.getByLabelText("Название магазина", { exact: true }),
@@ -267,7 +258,6 @@ describe("owner onboarding — explicit writes and membership confirmation", () 
     });
     await screen.findByRole("button", {
       name: "Проверить создание магазина",
-      exact: true,
     });
     const meCalls = fetcher.mock.calls.filter(([input]) =>
       path(input).endsWith("/me"),
@@ -334,7 +324,6 @@ describe("customer edit — compare-and-set and ambiguous response safety", () =
     });
     const save = form.getByRole("button", {
       name: "Сохранить изменения",
-      exact: true,
     });
     fireEvent.click(save);
     fireEvent.click(save);
@@ -362,7 +351,7 @@ describe("customer edit — compare-and-set and ambiguous response safety", () =
     await act(async () => {
       pending.resolve(json(stored));
     });
-    await screen.findByRole("heading", { name: "Әлия 𐐷", exact: true });
+    await screen.findByRole("heading", { name: "Әлия 𐐷" });
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(posts(fetcher)).toHaveLength(0);
   });
@@ -378,29 +367,23 @@ describe("customer edit — compare-and-set and ambiguous response safety", () =
     fireEvent.change(form.getByLabelText("Имя", { exact: true }), {
       target: { value: "Не потерять ввод" },
     });
-    fireEvent.click(
-      form.getByRole("button", { name: "Сохранить изменения", exact: true }),
-    );
+    fireEvent.click(form.getByRole("button", { name: "Сохранить изменения" }));
     await waitFor(() =>
       expect(
-        form.getByRole("button", { name: "Сохранить изменения", exact: true }),
+        form.getByRole("button", { name: "Сохранить изменения" }),
       ).toBeDisabled(),
     );
     expect(form.getByLabelText("Имя", { exact: true })).toHaveValue(
       "Не потерять ввод",
     );
-    fireEvent.click(
-      form.getByRole("button", { name: "Сохранить изменения", exact: true }),
-    );
+    fireEvent.click(form.getByRole("button", { name: "Сохранить изменения" }));
     expect(fetcher.mock.calls.filter(([, init]) => isPatch(init))).toHaveLength(
       1,
     );
     expect(
       screen.queryByText("PRIVATE_SERVER_TRACE_MUST_NOT_RENDER"),
     ).not.toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "QA Клиент A", exact: true }),
-    ).toBeVisible();
+    expect(screen.getByRole("heading", { name: "QA Клиент A" })).toBeVisible();
   });
 
   it("lost PATCH response freezes fields and retries only the same expected/changes body", async () => {
@@ -422,22 +405,17 @@ describe("customer edit — compare-and-set and ambiguous response safety", () =
     fireEvent.change(form.getByLabelText("Имя", { exact: true }), {
       target: { value: "Исправление после потери ответа" },
     });
-    fireEvent.click(
-      form.getByRole("button", { name: "Сохранить изменения", exact: true }),
-    );
+    fireEvent.click(form.getByRole("button", { name: "Сохранить изменения" }));
     await waitFor(() =>
       expect(
-        form.getByRole("button", { name: "Сохранить изменения", exact: true }),
+        form.getByRole("button", { name: "Сохранить изменения" }),
       ).toBeEnabled(),
     );
     expect(form.getByLabelText("Имя", { exact: true })).toBeDisabled();
     expect(patches).toBe(1);
-    fireEvent.click(
-      form.getByRole("button", { name: "Сохранить изменения", exact: true }),
-    );
+    fireEvent.click(form.getByRole("button", { name: "Сохранить изменения" }));
     await screen.findByRole("heading", {
       name: "Исправление после потери ответа",
-      exact: true,
     });
     const calls = fetcher.mock.calls.filter(([, init]) => isPatch(init));
     expect(calls).toHaveLength(2);
@@ -456,12 +434,10 @@ describe("customer edit — compare-and-set and ambiguous response safety", () =
     fireEvent.change(form.getByLabelText("Имя", { exact: true }), {
       target: { value: "Моя правка" },
     });
-    fireEvent.click(
-      form.getByRole("button", { name: "Сохранить изменения", exact: true }),
-    );
+    fireEvent.click(form.getByRole("button", { name: "Сохранить изменения" }));
     await waitFor(() =>
       expect(
-        form.getByRole("button", { name: "Сохранить изменения", exact: true }),
+        form.getByRole("button", { name: "Сохранить изменения" }),
       ).toBeEnabled(),
     );
     expect(screen.getByRole("dialog")).toBeVisible();
@@ -469,9 +445,7 @@ describe("customer edit — compare-and-set and ambiguous response safety", () =
       "Моя правка",
     );
     expect(screen.queryByText("FOREIGN_PRIVATE_NAME")).not.toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "QA Клиент A", exact: true }),
-    ).toBeVisible();
+    expect(screen.getByRole("heading", { name: "QA Клиент A" })).toBeVisible();
   });
 
   it("late edit response after an account switch cannot replace the newer owner's list", async () => {
@@ -484,9 +458,7 @@ describe("customer edit — compare-and-set and ambiguous response safety", () =
     fireEvent.change(form.getByLabelText("Имя", { exact: true }), {
       target: { value: "OLD_USER_LATE_RESULT" },
     });
-    fireEvent.click(
-      form.getByRole("button", { name: "Сохранить изменения", exact: true }),
-    );
+    fireEvent.click(form.getByRole("button", { name: "Сохранить изменения" }));
     await waitFor(() =>
       expect(
         fetcher.mock.calls.filter(([, init]) => isPatch(init)),
@@ -495,14 +467,12 @@ describe("customer edit — compare-and-set and ambiguous response safety", () =
     await act(async () => {
       qa.mock.emit(session(ids.b));
     });
-    await screen.findByRole("heading", { name: "QA Клиент B", exact: true });
+    await screen.findByRole("heading", { name: "QA Клиент B" });
     await act(async () => {
       pending.resolve(json(customer(ids.shopA, "OLD_USER_LATE_RESULT")));
     });
     expect(screen.queryByText("OLD_USER_LATE_RESULT")).not.toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "QA Клиент B", exact: true }),
-    ).toBeVisible();
+    expect(screen.getByRole("heading", { name: "QA Клиент B" })).toBeVisible();
     expect(
       fetcher.mock.calls.find(([, init]) => isPatch(init))![1]?.signal?.aborted,
     ).toBe(true);
@@ -522,7 +492,6 @@ describe("customer edit — compare-and-set and ambiguous response safety", () =
     });
     const save = form.getByRole("button", {
       name: "Сохранить изменения",
-      exact: true,
     });
     expect(save).toBeDisabled();
     fireEvent.click(save);
