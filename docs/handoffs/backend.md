@@ -1556,3 +1556,27 @@ This avoids the public-shop404 for newly provisioned private owners without expo
 them publicly. 5 focused catalog+contract tests passed on fresh disposable PostgreSQL;
 anonymous401, foreign404, empty owner200, localized items and public concealment verified.
 Root frontend must use this endpoint for the seller catalog. No catalog write added.
+
+## 2026-11-06 — restricted server runtime role rehearsal
+
+Added inert `apps/api/tools/runtime_role.py`, `tests/test_runtime_role.py` and
+`docs/CROSS_DEVICE_RUNTIME_ROLE.md`. The generator only prints owner-review SQL
+for an exact `*_test` or `qadam_staging_*` target and a dedicated restricted qadam_*
+role. Fixed named table/column grants and role-specific RLS policies cover existing
+API calls without using superuser/table ownership/BYPASSRLS or granting browser roles.
+No role, policy or grant is automatically installed by app startup or migrations.
+
+Final 9/9 passed (20.41s): 8 pure render guards and1 real PostgreSQL restricted-role
+lifecycle. Actual API calls with session_user=current_user as a nonowner LOGIN role
+passed onboarding/recovery/private catalog, customer create/recovery/edit, manual
+sale/repayment, consented feedback persistence and livestock create/edit/read.
+The distinct probe role, even with explicit receipt SELECT/INSERT grants, sees0
+rows and cannot insert without the API policy. No schema CREATE, ledger DELETE
+or monetary-column UPDATE privilege; synthetic repayment balance150000 confirmed.
+Ruff/diff check pass. Test-only roles and rows removed from fresh isolated test DB.
+
+This demonstrates local DB-role operation, not hosted Supabase/Storage or browser
+acceptance. API role policies trust the existing verified JWT/tenant predicates;
+they are not per-user DB RLS. Separate owner approval, secured role creation,
+inventory and staging-only application of SQL are still required for cloud use.
+Run `uv run pytest tests/test_runtime_role.py -q` with fresh disposable *_test DBs.
