@@ -35,6 +35,11 @@ def private_response(request):
         or (request.method == "POST" and path.endswith("/customers"))
         or path == "/api/v1/business-creation-result"
         or (request.method == "POST" and path == "/api/v1/businesses")
+        or (
+            request.method == "PATCH"
+            and path.startswith("/api/v1/businesses/")
+            and "/customers/" in path
+        )
     )
 
 

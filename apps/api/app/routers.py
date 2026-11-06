@@ -122,6 +122,23 @@ def create_customer(
     return result
 
 
+@router.patch(
+    "/businesses/{id}/customers/{customer_id}",
+    response_model=schemas.CustomerResponse,
+    tags=["customers"],
+    description="Update full editable customer fields with expected snapshot concurrency. "
+    "Already-saved desired state returns success; otherwise a stale expected snapshot returns "
+    "409 CUSTOMER_EDIT_CONFLICT. Customer identity and ledger references never change.",
+)
+def update_customer(
+    id: UUID, customer_id: UUID, payload: schemas.CustomerUpdate, db: DB, user: User
+):
+    ledger.require_membership(db, id, user)
+    result = customers.update(db, id, customer_id, payload)
+    db.commit()
+    return result
+
+
 @router.get(
     "/businesses/{id}/customer-creation-result",
     response_model=schemas.CustomerCreationResult,

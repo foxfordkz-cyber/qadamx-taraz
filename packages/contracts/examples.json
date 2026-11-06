@@ -154,6 +154,18 @@
       "role": "owner"
     }
   },
+  "CustomerUpdate": {
+    "expected": {
+      "display_name": "Демо Асқар",
+      "note": "Вымышленный покупатель",
+      "contact": null
+    },
+    "changes": {
+      "display_name": "Демо Асқар — жаңартылған",
+      "note": "Тек оқу үлгісі",
+      "contact": null
+    }
+  },
   "ClarificationDraftResponse": {
     "id": "40000000-0000-4000-8000-000000000001",
     "transcript": "Тауарды үш мың теңгеге саттым",

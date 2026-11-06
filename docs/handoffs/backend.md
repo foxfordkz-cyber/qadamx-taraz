@@ -1528,3 +1528,24 @@ exist to prevent accidental publication/deletion. Public listing/venue selection
 membership transfer and deletion are not supplied by onboarding. Owner limit20 is
 an abuse bound, not an administrative management interface. Root integration must
 regenerate the web client types and test the new onboarding UI before publication.
+
+## 2026-11-06 — customer edits preserve financial identity
+
+Added PATCH `/businesses/{id}/customers/{customer_id}` with `CustomerUpdate`
+`{expected: CustomerCreate, changes: CustomerCreate}` and CustomerResponse result.
+Current owner membership and tenant-scoped row lock are required. Already-saved
+desired state safely replays; stale expected state returns409 CUSTOMER_EDIT_CONFLICT.
+The endpoint changes only name/note/contact. Ledger rows, UUID references and
+original creation receipts remain unchanged; current balance comes from the ledger.
+See packages/contracts/CUSTOMER_EDIT_API.md.
+
+Files: schemas, routers, services/customers.py, main no-store classification,
+examples/OpenAPI, test_customer_edit.py. 60 tests passed for customer edit,
+contracts, public routes, ledger and customer recovery; new Unicode, concurrent,
+rollback, tenant and lost-response replay assertions run on the dedicated fresh
+PostgreSQL *_test database. Ruff and diff check pass. Existing Starlette deprecation
+warning remains. No UI or live Supabase claims; parent owns the integrated UI checks.
+
+Reproduce from apps/api with isolated TEST_DATABASE_URL: `uv run pytest
+tests/test_customer_edit.py tests/test_contracts.py tests/test_public.py
+tests/test_ledger.py tests/test_customer_recovery.py -q`.

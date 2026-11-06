@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app import schemas
 from app.errors import APIError
 from app.models import Customer, CustomerCreationRequest
+from app.services.ledger import balance
 
 
 def receipt(db: Session, business: UUID, user: UUID, key: str):
@@ -69,4 +70,32 @@ def result(db: Session, business: UUID, user: UUID, key: str):
         return schemas.CustomerCreationNotObserved(status="not_observed", customer=None)
     return schemas.CustomerCreationCompleted(
         status="completed", customer=schemas.CustomerResponse.model_validate(previous.response_json)
+    )
+
+
+def update(db: Session, business: UUID, customer: UUID, payload: schemas.CustomerUpdate):
+    # Callers hold current owner membership FOR SHARE through commit. Only editable
+    # customer fields change; identifiers, ledger rows and creation receipts stay intact.
+    row = db.scalar(
+        select(Customer)
+        .where(Customer.business_id == business, Customer.id == customer)
+        .with_for_update()
+    )
+    if row is None:
+        raise APIError(404, "NOT_FOUND", "Customer not found")
+    actual = {field: getattr(row, field) for field in ("display_name", "note", "contact")}
+    desired = payload.changes.model_dump()
+    # After a lost response the desired state may already be saved. It is safe to
+    # return it even when the original expected snapshot is no longer current.
+    if actual != desired:
+        if actual != payload.expected.model_dump():
+            raise APIError(409, "CUSTOMER_EDIT_CONFLICT", "Customer changed; reload before editing")
+        for field, value in desired.items():
+            setattr(row, field, value)
+        db.flush()
+    return schemas.CustomerResponse(
+        id=row.id,
+        business_id=business,
+        **desired,
+        balance_minor=balance(db, business, customer_id=customer),
     )

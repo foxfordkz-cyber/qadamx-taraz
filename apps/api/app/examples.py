@@ -148,6 +148,14 @@ EXAMPLES["BusinessCreationCompleted"] = {
     "status": "completed",
     "business": EXAMPLES["BusinessMembership"],
 }
+EXAMPLES["CustomerUpdate"] = {
+    "expected": EXAMPLES["CustomerCreate"],
+    "changes": {
+        "display_name": "Демо Асқар — жаңартылған",
+        "note": "Тек оқу үлгісі",
+        "contact": None,
+    },
+}
 
 EXAMPLES["ClarificationDraftResponse"] = {
     **EXAMPLES["DraftResponse"],

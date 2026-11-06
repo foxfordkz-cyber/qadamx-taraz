@@ -62,6 +62,22 @@ class CustomerResponse(CustomerCreate):
     balance_minor: Balance
 
 
+class CustomerUpdate(Contract):
+    expected: CustomerCreate
+    changes: CustomerCreate
+
+    @model_validator(mode="after")
+    def valid_database_text(self):
+        for snapshot in (self.expected, self.changes):
+            for value in snapshot.model_dump().values():
+                if value is not None and any(
+                    character == "\x00" or unicodedata.category(character) == "Cs"
+                    for character in value
+                ):
+                    raise ValueError("NUL and unpaired surrogates are not allowed")
+        return self
+
+
 class CustomerCreationCompleted(Contract):
     status: Literal["completed"]
     customer: CustomerResponse
