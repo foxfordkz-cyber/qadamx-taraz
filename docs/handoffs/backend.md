@@ -1495,3 +1495,36 @@ reproduction in stage14-test-results.md. Next: approve independent inventory,
 callback/startup contract, DB roles/RLS and privacy ownership, then real Auth;
 separately authorize capped AI/ASR. Stage implementation COMPLETE, local PASS,
 hosted and production NO-GO. Do not turn a metadata-validator PASS into deployment approval.
+
+## 2026-11-06 — private self-service owner onboarding
+
+Work branch `feature/qadam-cross-device-backend-work`, base `f2156fa6`.
+Implemented authenticated POST `/api/v1/businesses` plus GET
+`/api/v1/business-creation-result` with mandatory user-scoped Idempotency-Key.
+Business, owner membership and receipt commit atomically; parallel same-key
+attempts create one business, different payload conflicts, recovery checks current
+membership. New stores are private with no invented venue. Existing public stores
+remain visible. New stores are excluded from public catalog/search/inquiry writes.
+The existing Auth/JWT implementation and ledger are unchanged.
+
+Files: models, schemas, routers, public_routes, main no-store classification,
+services/businesses.py, migration0010, examples/OpenAPI, test_owner_onboarding.py,
+and `packages/contracts/OWNER_ONBOARDING_API.md`.
+
+Validation: 22 passed (`tests/test_owner_onboarding.py tests/test_contracts.py -q`),
+including 18 real PostgreSQL cases on a fresh task-owned localhost55444 *_test DB;
+Alembic upgrade/check/downgrade covered. Ruff and git diff --check pass; contracts
+exported. A sandbox-only run stopped after two tests due blocked loopback transport;
+the complete rerun outside that restriction passed, with one existing Starlette
+httpx deprecation warning. No shared database/migration or hosted test was used.
+
+Reproduction from apps/api: use a new empty TEST_DATABASE_URL ending `_test` and a
+different disposable DATABASE_URL as required by conftest; `uv run pytest
+tests/test_owner_onboarding.py tests/test_contracts.py -q`; `uv run python -m
+app.export_contracts --check`; `uv run ruff check app migrations tests`.
+
+Deployment requires reviewed migration0010. Downgrade refuses while private stores
+exist to prevent accidental publication/deletion. Public listing/venue selection,
+membership transfer and deletion are not supplied by onboarding. Owner limit20 is
+an abuse bound, not an administrative management interface. Root integration must
+regenerate the web client types and test the new onboarding UI before publication.

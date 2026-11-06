@@ -28,6 +28,15 @@ SALE_ROW = dict(
 )
 
 EXAMPLES = {
+    "BusinessCreate": {"name": "Учебный жеке дүкен", "category": "other"},
+    "BusinessMembership": {
+        "id": "90000000-0000-4000-8000-000000000001",
+        "slug": "private-90000000000040008000000000000001",
+        "name": "Учебный жеке дүкен",
+        "name_i18n": None,
+        "role": "owner",
+    },
+    "BusinessCreationNotObserved": {"status": "not_observed", "business": None},
     "SaleCreate": {
         "kind": "sale",
         "draft_id": None,
@@ -134,6 +143,10 @@ EXAMPLES = {
         "contact": "demo@example.test",
         "message": "Учебная заявка",
     },
+}
+EXAMPLES["BusinessCreationCompleted"] = {
+    "status": "completed",
+    "business": EXAMPLES["BusinessMembership"],
 }
 
 EXAMPLES["ClarificationDraftResponse"] = {

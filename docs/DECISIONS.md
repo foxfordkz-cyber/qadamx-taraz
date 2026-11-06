@@ -467,3 +467,14 @@ Login UI classifies safe Supabase error codes/status, never renders raw provider
 and offers an explicit credential-free, bounded API health GET. A successful `/health`
 proves liveness only, not PostgreSQL or user authorization. Retry remains a user action;
 health results never grant access. See `QADAM_BUGFIX_REPORT.md` (CORE-AUTH-001).
+
+## 2026-11-06 — private, atomic owner provisioning
+
+Self-service onboarding creates a new private business and only the authenticated
+caller's owner membership in one transaction. It never attaches callers to an
+existing business or invents a public venue. Public catalog/inquiry endpoints filter
+is_public; legacy stores keep their visibility. Mandatory user-scoped idempotency
+and durable recovery protect unknown outcomes; receipts cannot restore revoked
+membership. Migration0010 refuses a downgrade that would expose or delete private
+stores. Details: packages/contracts/OWNER_ONBOARDING_API.md. Auth/JWT and monetary
+ledger invariants remain unchanged; no shared database was migrated by this work.

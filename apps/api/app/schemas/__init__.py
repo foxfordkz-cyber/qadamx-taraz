@@ -1,8 +1,9 @@
+import unicodedata
 from datetime import date
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator, model_validator
 from pydantic_core import PydanticCustomError
 
 MAX_OPERATION_MINOR = 10_000_000_000
@@ -219,6 +220,33 @@ class BusinessMembership(Contract):
 class MeResponse(Contract):
     id: UUID
     businesses: list[BusinessMembership]
+
+
+class BusinessCreate(Contract):
+    name: Annotated[str, Field(strict=True, min_length=1, max_length=200)]
+    category: Annotated[str, Field(strict=True, min_length=1, max_length=100)] = "other"
+
+    @field_validator("name", "category")
+    @classmethod
+    def printable_text(cls, value: str):
+        if any(unicodedata.category(character) in {"Cc", "Cs"} for character in value):
+            raise ValueError("Control characters and unpaired surrogates are not allowed")
+        return value
+
+
+class BusinessCreationCompleted(Contract):
+    status: Literal["completed"]
+    business: BusinessMembership
+
+
+class BusinessCreationNotObserved(Contract):
+    status: Literal["not_observed"]
+    business: None = None
+
+
+BusinessCreationResult = Annotated[
+    BusinessCreationCompleted | BusinessCreationNotObserved, Field(discriminator="status")
+]
 
 
 class Page[T](Contract):

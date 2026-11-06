@@ -45,7 +45,7 @@ def businesses(
     limit: Limit = 50,
     cursor: UUID | None = None,
 ):
-    stmt = select(Business)
+    stmt = select(Business).where(Business.is_public.is_(True))
     if venue_id:
         stmt = stmt.where(Business.venue_id == venue_id)
     if category:
@@ -57,7 +57,9 @@ def businesses(
 
 @router.get("/businesses/{slug}", response_model=schemas.ShopResponse)
 def shop(slug: str, db: DB, lang: Language | None = None):
-    business = db.scalar(select(Business).where(Business.slug == slug))
+    business = db.scalar(
+        select(Business).where(Business.slug == slug, Business.is_public.is_(True))
+    )
     if not business:
         raise APIError(404, "NOT_FOUND", "Business not found")
     catalog = db.scalars(
@@ -76,7 +78,9 @@ def shop(slug: str, db: DB, lang: Language | None = None):
 )
 def create_inquiry(id: UUID, payload: schemas.InquiryCreate, db: DB):
     # Same tenant lock order as ledger. Serializes retries and rate checks across workers.
-    business = db.scalar(select(Business).where(Business.id == id).with_for_update())
+    business = db.scalar(
+        select(Business).where(Business.id == id, Business.is_public.is_(True)).with_for_update()
+    )
     if not business:
         raise APIError(404, "NOT_FOUND", "Business not found")
     row = db.scalar(

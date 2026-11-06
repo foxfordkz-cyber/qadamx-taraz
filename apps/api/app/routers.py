@@ -15,6 +15,7 @@ from app.errors import APIError
 from app.localization import Language, localized
 from app.models import Business, Membership
 from app.services import analytics, customers, ledger
+from app.services import businesses as owner_businesses
 
 router = APIRouter(prefix="/api/v1")
 DB = Annotated[Session, Depends(session_for_request)]
@@ -40,6 +41,32 @@ def me(db: DB, user: User, lang: Language | None = None):
     return schemas.MeResponse(
         id=user, businesses=[localized(row, schemas.BusinessMembership, lang) for row in businesses]
     )
+
+
+@router.post(
+    "/businesses",
+    response_model=schemas.BusinessMembership,
+    status_code=201,
+    tags=["onboarding"],
+    description="Create a private business and owner membership atomically. "
+    "Required Idempotency-Key scopes retries to the authenticated user. "
+    "No public listing is created.",
+)
+def create_business(payload: schemas.BusinessCreate, db: DB, user: User, key: Key):
+    result = owner_businesses.create(db, user, key, payload)
+    db.commit()
+    return result
+
+
+@router.get(
+    "/business-creation-result",
+    response_model=schemas.BusinessCreationResult,
+    tags=["onboarding"],
+    description="Recover this user's creation by Idempotency-Key. "
+    "not_observed is not proof that an in-flight request failed.",
+)
+def business_creation_result(db: DB, user: User, key: Key):
+    return owner_businesses.result(db, user, key)
 
 
 @router.get(

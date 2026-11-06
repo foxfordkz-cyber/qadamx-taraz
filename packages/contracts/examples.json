@@ -1,4 +1,19 @@
 {
+  "BusinessCreate": {
+    "name": "Учебный жеке дүкен",
+    "category": "other"
+  },
+  "BusinessMembership": {
+    "id": "90000000-0000-4000-8000-000000000001",
+    "slug": "private-90000000000040008000000000000001",
+    "name": "Учебный жеке дүкен",
+    "name_i18n": null,
+    "role": "owner"
+  },
+  "BusinessCreationNotObserved": {
+    "status": "not_observed",
+    "business": null
+  },
   "SaleCreate": {
     "kind": "sale",
     "draft_id": null,
@@ -128,6 +143,16 @@
     "visitor_name": "Демо",
     "contact": "demo@example.test",
     "message": "Учебная заявка"
+  },
+  "BusinessCreationCompleted": {
+    "status": "completed",
+    "business": {
+      "id": "90000000-0000-4000-8000-000000000001",
+      "slug": "private-90000000000040008000000000000001",
+      "name": "Учебный жеке дүкен",
+      "name_i18n": null,
+      "role": "owner"
+    }
   },
   "ClarificationDraftResponse": {
     "id": "40000000-0000-4000-8000-000000000001",
