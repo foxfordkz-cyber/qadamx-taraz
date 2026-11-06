@@ -11,7 +11,7 @@ from sqlalchemy import delete, event, func, select, text
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session
 
-from app.models import Base, Business, BusinessCreationRequest, Membership
+from app.models import Base, Business, BusinessCreationRequest, CatalogItem, Membership
 from app.services import businesses
 
 pytestmark = pytest.mark.postgres
@@ -206,3 +206,30 @@ def test_receipt_privacy_and_downgrade_guard(api):
     with pytest.raises(DBAPIError, match="Cannot downgrade while private businesses exist"):
         command.downgrade(Config("alembic.ini"), "0009_research_feedback")
     command.check(Config("alembic.ini"))
+
+
+def test_owner_catalog_for_private_store_is_private_and_localized(api):
+    data = post(api).json()
+    path = f"/api/v1/businesses/{data['id']}/catalog"
+    client = api["client"]
+    assert client.get(path).status_code == 401
+    assert client.get(path, headers=api["b"]).status_code == 404
+    response = client.get(path, headers=api["a"])
+    assert response.status_code == 200 and response.json() == {"id": data["id"], "catalog": []}
+    assert response.headers["cache-control"] == "no-store"
+    with Session(api["engine"]) as db, db.begin():
+        db.add(
+            CatalogItem(
+                business_id=UUID(data["id"]),
+                name="Товар",
+                price_minor=120000,
+                available=True,
+                is_demo=False,
+                name_i18n={"kk": "Тауар"},
+            )
+        )
+    response = client.get(path, headers=api["a"], params={"lang": "kk"})
+    item = response.json()["catalog"][0]
+    assert item["name"] == "Тауар" and item["price_minor"] == 120000
+    assert item["business_id"] == data["id"]
+    assert client.get("/api/v1/businesses/" + data["slug"]).status_code == 404

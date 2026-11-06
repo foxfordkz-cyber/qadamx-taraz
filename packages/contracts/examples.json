@@ -166,6 +166,10 @@
       "contact": null
     }
   },
+  "OwnerCatalogResponse": {
+    "id": "90000000-0000-4000-8000-000000000001",
+    "catalog": []
+  },
   "ClarificationDraftResponse": {
     "id": "40000000-0000-4000-8000-000000000001",
     "transcript": "Тауарды үш мың теңгеге саттым",

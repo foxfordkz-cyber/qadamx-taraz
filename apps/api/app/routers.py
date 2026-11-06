@@ -13,7 +13,7 @@ from app.auth import current_user
 from app.db import session_for_request
 from app.errors import APIError
 from app.localization import Language, localized
-from app.models import Business, Membership
+from app.models import Business, CatalogItem, Membership
 from app.services import analytics, customers, ledger
 from app.services import businesses as owner_businesses
 
@@ -67,6 +67,19 @@ def create_business(payload: schemas.BusinessCreate, db: DB, user: User, key: Ke
 )
 def business_creation_result(db: DB, user: User, key: Key):
     return owner_businesses.result(db, user, key)
+
+
+@router.get(
+    "/businesses/{id}/catalog", response_model=schemas.OwnerCatalogResponse, tags=["catalog"]
+)
+def owner_catalog(id: UUID, db: DB, user: User, lang: Language | None = None):
+    ledger.require_membership(db, id, user)
+    rows = db.scalars(
+        select(CatalogItem).where(CatalogItem.business_id == id).order_by(CatalogItem.id)
+    )
+    return schemas.OwnerCatalogResponse(
+        id=id, catalog=[localized(row, schemas.CatalogResponse, lang) for row in rows]
+    )
 
 
 @router.get(

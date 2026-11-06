@@ -1549,3 +1549,10 @@ warning remains. No UI or live Supabase claims; parent owns the integrated UI ch
 Reproduce from apps/api with isolated TEST_DATABASE_URL: `uv run pytest
 tests/test_customer_edit.py tests/test_contracts.py tests/test_public.py
 tests/test_ledger.py tests/test_customer_recovery.py -q`.
+
+Private catalog integration follow-up: authenticated GET `/businesses/{id}/catalog`
+returns OwnerCatalogResponse with existing CatalogResponse items and RU/KK fallback.
+This avoids the public-shop404 for newly provisioned private owners without exposing
+them publicly. 5 focused catalog+contract tests passed on fresh disposable PostgreSQL;
+anonymous401, foreign404, empty owner200, localized items and public concealment verified.
+Root frontend must use this endpoint for the seller catalog. No catalog write added.

@@ -156,6 +156,10 @@ EXAMPLES["CustomerUpdate"] = {
         "contact": None,
     },
 }
+EXAMPLES["OwnerCatalogResponse"] = {
+    "id": EXAMPLES["BusinessMembership"]["id"],
+    "catalog": [],
+}
 
 EXAMPLES["ClarificationDraftResponse"] = {
     **EXAMPLES["DraftResponse"],

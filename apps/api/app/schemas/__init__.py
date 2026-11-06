@@ -207,6 +207,11 @@ class ShopResponse(PublicBusiness):
     catalog: list[CatalogResponse]
 
 
+class OwnerCatalogResponse(Contract):
+    id: UUID
+    catalog: list[CatalogResponse]
+
+
 class InquiryReceipt(Contract):
     id: UUID
     created_at: AwareDatetime

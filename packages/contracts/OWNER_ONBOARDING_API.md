@@ -68,3 +68,14 @@ downgrade. Automated upgrade/check/downgrade tests use only a fresh disposable
 
 Publishing stores, choosing a public venue, transferring ownership, editing
 memberships and deleting businesses are deliberately outside this endpoint.
+
+## Private owner catalog read
+
+`GET /api/v1/businesses/{id}/catalog` requires the same authenticated owner
+membership as customer/ledger reads and returns `OwnerCatalogResponse`:
+`{"id":"<business UUID>","catalog":[]}` for a new private store. Nonempty arrays
+reuse `CatalogResponse`; `lang=ru|kk` applies the existing localization fallback.
+The response uses no-store; anonymous callers get401 and foreign/missing businesses
+get404. No catalog editing or public storefront publication is added. The seller
+UI must use this authorized route instead of the public slug-based shop endpoint,
+which correctly returns404 for private stores.
