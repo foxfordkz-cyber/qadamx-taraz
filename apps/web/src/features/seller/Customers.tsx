@@ -21,6 +21,7 @@ import {
 } from "../../shared/ui";
 import { useCustomerCreationRecovery, useCustomers } from "./queries";
 import { Icon } from "../../shared/ui/Icon";
+import { EditCustomer } from "./EditCustomer";
 
 function UnknownResultError({ error }: { error: unknown }) {
   const { t } = useI18n();
@@ -334,6 +335,7 @@ export function CustomersPage() {
   const [creating, setCreating] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [chosen, setChosen] = useState<Customer | null>(null);
+  const [editing, setEditing] = useState<Customer | null>(null);
   const recovery = useCustomerCreationRecovery();
   const customers = useCustomers(search);
   const items =
@@ -500,6 +502,14 @@ export function CustomersPage() {
               >
                 {t("customerDebts")} →
               </Link>
+              {gateway.mode === "live" && (
+                <Button
+                  variant="secondary"
+                  onClick={() => setEditing(customer)}
+                >
+                  {t("customerEdit")}
+                </Button>
+              )}
             </Card>
           ))}
         </div>
@@ -537,6 +547,22 @@ export function CustomersPage() {
             setPickerOpen(false);
           }}
         />
+      </Dialog>
+      <Dialog
+        title={t("customerEdit")}
+        open={!!editing}
+        onClose={() => {
+          setEditing(null);
+          void customers.refetch();
+        }}
+      >
+        {editing && (
+          <EditCustomer
+            key={editing.id}
+            customer={editing}
+            onSaved={() => setEditing(null)}
+          />
+        )}
       </Dialog>
       {chosen && (
         <p role="status">

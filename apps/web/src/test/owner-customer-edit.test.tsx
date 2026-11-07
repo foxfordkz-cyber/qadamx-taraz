@@ -423,30 +423,41 @@ describe("customer edit — compare-and-set and ambiguous response safety", () =
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("rejects a successful HTTP response for another business instead of reporting saved", async () => {
-    const fetcher = vi.fn<typeof fetch>((input, init) =>
-      isPatch(init)
-        ? Promise.resolve(json(customer(ids.shopB, "FOREIGN_PRIVATE_NAME")))
-        : defaultFetch(input, init),
-    );
-    renderQa({ fetcher });
-    const form = await openEditor();
-    fireEvent.change(form.getByLabelText("Имя", { exact: true }), {
-      target: { value: "Моя правка" },
-    });
-    fireEvent.click(form.getByRole("button", { name: "Сохранить изменения" }));
-    await waitFor(() =>
-      expect(
+  it.each([ids.shopB, ids.shopA])(
+    "rejects a successful response with foreign identity or unsaved fields: %s",
+    async (responseBusiness) => {
+      const fetcher = vi.fn<typeof fetch>((input, init) =>
+        isPatch(init)
+          ? Promise.resolve(
+              json(customer(responseBusiness, "FOREIGN_PRIVATE_NAME")),
+            )
+          : defaultFetch(input, init),
+      );
+      renderQa({ fetcher });
+      const form = await openEditor();
+      fireEvent.change(form.getByLabelText("Имя", { exact: true }), {
+        target: { value: "Моя правка" },
+      });
+      fireEvent.click(
         form.getByRole("button", { name: "Сохранить изменения" }),
-      ).toBeEnabled(),
-    );
-    expect(screen.getByRole("dialog")).toBeVisible();
-    expect(form.getByLabelText("Имя", { exact: true })).toHaveValue(
-      "Моя правка",
-    );
-    expect(screen.queryByText("FOREIGN_PRIVATE_NAME")).not.toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "QA Клиент A" })).toBeVisible();
-  });
+      );
+      await waitFor(() =>
+        expect(
+          form.getByRole("button", { name: "Сохранить изменения" }),
+        ).toBeEnabled(),
+      );
+      expect(screen.getByRole("dialog")).toBeVisible();
+      expect(form.getByLabelText("Имя", { exact: true })).toHaveValue(
+        "Моя правка",
+      );
+      expect(
+        screen.queryByText("FOREIGN_PRIVATE_NAME"),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", { name: "QA Клиент A" }),
+      ).toBeVisible();
+    },
+  );
 
   it("late edit response after an account switch cannot replace the newer owner's list", async () => {
     const pending = deferred<Response>();

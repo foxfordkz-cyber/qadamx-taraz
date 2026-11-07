@@ -178,12 +178,11 @@ export function createLiveGateway(
     },
     async catalog(b, signal) {
       const read = requireBinding("catalog");
-      // Contract has no private GET /catalog. Use the documented public shop-by-slug endpoint.
-      const result = read(
-        await api.request(`/businesses/${encodeURIComponent(b.slug)}`, {
-          signal,
-        }),
-      );
+      // Owner access must also work for private, self-service businesses.
+      const raw = await api.request(`${path(b)}/catalog`, { signal });
+      if (!raw || (raw as { id?: unknown }).id !== b.id)
+        throw new ApiError(403, "ACCESS_DENIED");
+      const result = read(raw);
       if (result.items.some((row) => row.business_id !== b.id))
         throw new ApiError(403, "ACCESS_DENIED");
       return result;

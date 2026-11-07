@@ -160,7 +160,7 @@ test("new account → owner business → confirmed ledger → independent contex
   await navigateSeller(page, "catalog");
   const catalogHttp = await catalogResponse;
   expect(catalogHttp.status()).toBe(200);
-  expect(await catalogHttp.json()).toEqual({ items: [], next_cursor: null });
+  expect(await catalogHttp.json()).toEqual({ id: business.id, catalog: [] });
   await expect(
     page.getByRole("heading", { name: "Здесь пока ничего нет", exact: true }),
   ).toBeVisible();
@@ -462,6 +462,21 @@ for (const width of [360, 390, 768, 1366, 1920]) {
         ]) {
           await navigateSeller(page, route);
           await expect(page.locator("#main-content h1")).toBeVisible();
+          // Measure loaded content, not an early heading above a loading spinner.
+          const ready: Record<string, string> = {
+            "": ".cabinet-metrics",
+            customers: ".customer-row",
+            catalog: ".product-card",
+            debts: ".debt-total",
+            history: ".history-row",
+            summary: ".ledger-stats strong",
+          };
+          if (ready[route])
+            await expect(page.locator(ready[route]).first()).toBeVisible();
+          if (route === "summary")
+            await expect(page.locator(ready.summary).first()).not.toHaveText(
+              "—",
+            );
           if (route === "research")
             await expect(page.locator(".research-chart")).toBeVisible();
           if (route === "analytics")
@@ -489,6 +504,23 @@ for (const width of [360, 390, 768, 1366, 1920]) {
             });
             await page.keyboard.press("Escape");
             await expect(page.getByRole("dialog")).not.toBeVisible();
+            await page
+              .getByRole("button", {
+                name:
+                  locale === "ru" ? "Редактировать клиента" : "Клиентті өңдеу",
+                exact: true,
+              })
+              .first()
+              .click();
+            await expect(
+              page.getByRole("dialog").locator("input").first(),
+            ).toBeVisible();
+            await noOverflow(page);
+            await page.screenshot({
+              path: `${evidence}/customer-edit-${locale}-${width}.png`,
+              fullPage: true,
+            });
+            await page.keyboard.press("Escape");
           }
         }
         expect(errors).toEqual([]);

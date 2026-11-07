@@ -151,7 +151,9 @@ describe("assistant contract validation", () => {
 describe("assistant panel through real Auth/runtime/API providers", () => {
   it("loads only facts and opens the panel without a paid request", async () => {
     const view = setup();
-    await screen.findByText("По данным сервера");
+    // The first mounted cabinet loads Auth, /me and analytics; cold CI can exceed
+    // Testing Library's one-second default. Keep every request/boundary assertion.
+    await screen.findByText("По данным сервера", {}, { timeout: 5000 });
     expect(view.facts).toHaveBeenCalledOnce();
     expect(view.ask).not.toHaveBeenCalled();
     expect(screen.queryByLabelText("Ваш вопрос")).not.toBeInTheDocument();

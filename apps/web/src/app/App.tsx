@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useAuth } from "./auth";
 import { RegistrationPage } from "./registration";
 import { AuthCallbackPage } from "./auth-callback";
+import { BusinessOnboarding } from "./BusinessOnboarding";
 import { BusinessProvider, RuntimeProvider, useMemberships } from "./runtime";
 import { businessSelectionKey } from "./business-selection";
 import { SellerLayout } from "./layout";
@@ -62,6 +63,17 @@ function ProtectedSeller() {
               {t(me.isFetching ? "loading" : "refreshAccess")}
             </Button>
           }
+        />
+        <BusinessOnboarding
+          onCreated={async (id) => {
+            const refreshed = await me.refetch();
+            if (
+              !refreshed.isSuccess ||
+              !refreshed.data?.businesses.some((business) => business.id === id)
+            ) {
+              throw refreshed.error ?? new ApiError(0, "INVALID_RESPONSE");
+            }
+          }}
         />
       </div>
     );

@@ -84,9 +84,7 @@ describe("existing Auth onboarding boundaries — synthetic SDK/HTTP", () => {
       name: "У вас пока нет торговых точек",
     });
     expect(
-      screen.getByText(
-        /Создание точки и приглашения в кабинете пока недоступны/,
-      ),
+      screen.getByText(/Создайте собственный магазин ниже/),
     ).toBeInTheDocument();
     await userEvent.click(
       screen.getByRole("button", { name: "Обновить доступ" }),

@@ -18,7 +18,7 @@ async function uncovered(control: Locator) {
 }
 async function servicesFor(page: Page) {
   const services = await mockServices(page);
-  await page.route("**/api/v1/businesses/qa-*", (route) => {
+  await page.route("**/api/v1/businesses/*/catalog", (route) => {
     expect(route.request().method()).toBe("GET");
     return route.fulfill({ json: { id: qaIds.shopA, catalog: [] } });
   });
