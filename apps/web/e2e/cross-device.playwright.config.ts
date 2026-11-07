@@ -11,7 +11,7 @@ process.env.QADAM_QA_EVIDENCE_DIR = artifact("screenshots");
 const servers = Array.isArray(base.webServer) ? base.webServer : [];
 export default defineConfig({
   ...base,
-  testMatch: "cross-device.acceptance.ts",
+  testMatch: ["cross-device.acceptance.ts", "local-auth.acceptance.ts"],
   outputDir: artifact("test-results"),
   reporter: [["list"], ["junit", { outputFile: artifact("results.xml") }]],
   use: {

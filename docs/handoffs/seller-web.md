@@ -906,3 +906,25 @@ Preview требует Vercel login, новый hosted OpenAPI probe завер�
 - Next owner step: review five root `QADAM_*` reports and approve isolated hosting,
   exact callback/allowlist, managed DB/backup/migration and live acceptance separately.
   No push, PR, merge, deploy or shared DB mutation is authorized or performed here.
+
+### 2026-11-07 — actual local login CORS defect and running user session
+
+The user reproduced login failure despite API health200. Direct browser preflight
+returned400: the local test issuer omitted Supabase SDK apikey/x-client-info/
+x-supabase-api-version headers. Previous routed Playwright requests concealed it.
+Only the loopback test issuer now allows these headers; exact origin restrictions,
+JWT, memberships and production CORS remain unchanged. Regression verifies normal
+browser login/reload without request interception, and HTTP preflight accepts SDK
+headers while rejecting unrelated origins/headers. Pytest1/1 and browser4/4 passed
+(new-owner ledger workflow, mobile RU/KZ pages, un-intercepted login).
+
+Current user environment: http://127.0.0.1:4316 (API8336, PostgreSQL55444), isolated
+`qadam_research_browser_user_cors_20261107_test`. Owner a@research.example.test uses
+the fixture's documented synthetic-local-only password; c is also registered by the
+financial regression. This is not real Supabase or live AI. Identity state is in
+process memory; the fixture refuses restarting over a nonempty DB. Preserve its DB.
+Browser login and loaded analytics/research were also verified interactively in IAB.
+The earlier4314/8334 environment and its data were preserved. Background launch
+commands were policy-blocked; new servers run in managed terminal sessions and were
+left running at the user's request. Details/logs: ignored tmp/user-session-20261107/.
+No push, merge, deploy or shared database changes.

@@ -21,6 +21,7 @@ from fastapi import Request
 from fastapi.responses import JSONResponse
 from sqlalchemy import create_engine, func, select
 from sqlalchemy.orm import Session
+from starlette.middleware.cors import CORSMiddleware
 
 from app.models import Business, Customer, Membership, Operation
 
@@ -65,8 +66,23 @@ def snapshot(business_id):
         engine.dispose()
 
 
+def allow_local_sdk_headers(app):
+    # This loopback-only issuer serves Supabase SDK requests as well as the API.
+    # Browser preflight must allow the SDK headers; request routing in E2E can
+    # otherwise conceal a failure that normal browser sessions encounter.
+    for middleware in app.user_middleware:
+        if middleware.cls is CORSMiddleware:
+            middleware.kwargs["allow_headers"] = [
+                *middleware.kwargs.get("allow_headers", []),
+                "apikey",
+                "x-client-info",
+                "x-supabase-api-version",
+            ]
+
+
 def candidate(api, web):
     app = previous.candidate(api, web)
+    allow_local_sdk_headers(app)
     key = ec.generate_private_key(ec.SECP256R1())
     jwk = json.loads(jwt.algorithms.ECAlgorithm.to_jwk(key.public_key()))
     jwk.update(kid="cross-device-local-only", alg="ES256", use="sig")
