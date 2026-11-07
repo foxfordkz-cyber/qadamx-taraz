@@ -122,6 +122,7 @@ def test_runtime_origin_guard_status_and_secret_free_readiness(tmp_path, monkeyp
         assert status.json()["database"] == "DATABASE_UNAVAILABLE"
         assert status.json()["auth"] == "READY"
         assert status.json()["ai"] == "NOT CONFIGURED"
+        assert status.json()["voice"] == "NOT CONFIGURED"
         assert "unit-secret" not in status.text
         assert client.get("/local/status", headers={"Host": "evil.example"}).status_code == 400
         assert (
@@ -133,3 +134,35 @@ def test_runtime_origin_guard_status_and_secret_free_readiness(tmp_path, monkeyp
         assert client.post("/local/shutdown").status_code == 403
         assert client.get("/api/v1/me").status_code == 401
         assert client.get("/api/v1/no-such-path").status_code == 404
+
+
+def test_local_launcher_reads_private_ai_env_without_provider_calls(tmp_path, monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from tools.local_app import local_app
+
+    monkeypatch.setenv("QADAM_LOCAL", "1")
+    for name in ("AI_PROVIDER", "AI_API_KEY", "AI_MODEL", "ASSISTANT_ENABLED"):
+        monkeypatch.delenv(name, raising=False)
+    (tmp_path / "runtime.json").write_text(
+        json.dumps(
+            dict(
+                mode="QADAM_LOCAL_DEVELOPMENT",
+                database_url=None,
+                control_token="unit-only",
+                source="unit-only",
+            )
+        )
+    )
+    (tmp_path / "ai.env").write_text(
+        "AI_PROVIDER=gemini\nAI_API_KEY=unit-sentinel-never-a-real-key\n"
+        "AI_MODEL=gemini-unit-test\nASSISTANT_ENABLED=false\n"
+    )
+    app = local_app(tmp_path)
+    assert app.state.ai.settings.ai_api_key.get_secret_value() == "unit-sentinel-never-a-real-key"
+    assert app.state.ai.settings.ai_model == "gemini-unit-test"
+    with TestClient(app, base_url="http://127.0.0.1:4318") as client:
+        response = client.get("/local/status")
+        assert response.json()["ai"] == "CONFIGURED_NOT_LIVE_VERIFIED"
+        assert response.json()["assistant"] == "NOT CONFIGURED"
+        assert "unit-sentinel" not in response.text

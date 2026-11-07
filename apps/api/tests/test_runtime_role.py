@@ -47,8 +47,11 @@ def test_actual_api_with_nonowner_runtime_and_default_denied_probe(ledger_api):
     admin = api["engine"]
     role = f"qadam_api_test_{uuid4().hex[:12]}"
     probe = f"qadam_probe_test_{uuid4().hex[:12]}"
-    runtime = create_engine(admin.url.set(username=role))
-    untrusted = create_engine(admin.url.set(username=probe))
+    # Work on SCRAM clusters too; never inherit the administrator's password or
+    # require weakening pg_hba.conf to trust. Generated hex is safe SQL literal data.
+    password = uuid4().hex + uuid4().hex
+    runtime = create_engine(admin.url.set(username=role, password=password))
+    untrusted = create_engine(admin.url.set(username=probe, password=password))
     assert admin.url.database.endswith("_test")
     created = []
     public_connect = False
@@ -67,7 +70,7 @@ def test_actual_api_with_nonowner_runtime_and_default_denied_probe(ledger_api):
             for name in (role, probe):
                 db.exec_driver_sql(
                     f'CREATE ROLE "{name}" LOGIN NOINHERIT NOSUPERUSER '
-                    "NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS"
+                    f"NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD '{password}'"
                 )
                 created.append(name)
             db.exec_driver_sql(f'GRANT CONNECT ON DATABASE "{admin.url.database}" TO "{probe}"')

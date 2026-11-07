@@ -26,6 +26,11 @@ ROOT = Path(__file__).resolve().parents[1]
 API = ROOT / "apps/api"
 WEB = ROOT / "apps/web"
 HOME = Path(os.environ.get("LOCALAPPDATA", str(ROOT / "tmp"))) / "QadamX-local"
+if os.environ.get("QADAM_ACCEPTANCE_HOME"):
+    candidate = Path(os.environ["QADAM_ACCEPTANCE_HOME"]).resolve()
+    if not candidate.is_relative_to((ROOT / "tmp").resolve()):
+        raise RuntimeError("Acceptance data must be in this checkout's ignored tmp directory")
+    HOME = candidate
 ORIGIN = "http://127.0.0.1:4318"
 PG_PORT = 55445
 PG = ROOT.parent / "qadam-research-tools/pgsql/bin"
@@ -276,6 +281,9 @@ def start(open_browser=True):
     cfg = initialize()
     current = status()
     if current and current.get("mode") == "LOCAL DEVELOPMENT":
+        expected_id = hashlib.sha256(str(HOME.resolve()).encode()).hexdigest()[:16]
+        if current.get("runtime_id") not in (None, expected_id):
+            raise RuntimeError("Another Qadam data directory is running; nothing changed")
         if not check():
             raise RuntimeError("Existing local server is unhealthy; inspect CHECK before restart")
     else:

@@ -1,8 +1,10 @@
 """Dedicated LOCAL DEVELOPMENT entrypoint; real application, no test fixtures."""
 
+import hashlib
 import json
 import os
 import sqlite3
+import subprocess
 from pathlib import Path
 
 from fastapi import Request
@@ -20,6 +22,25 @@ def local_app(home: Path):
     config = json.loads((home / "runtime.json").read_text())
     if config.get("mode") != "QADAM_LOCAL_DEVELOPMENT" or os.environ.get("QADAM_LOCAL") != "1":
         raise RuntimeError("Use START_QADAM.cmd; this is not a deployment entrypoint")
+    try:
+        source = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"],
+            cwd=ROOT,
+            text=True,
+            stderr=subprocess.DEVNULL,
+            timeout=5,
+        ).strip()
+        dirty = bool(
+            subprocess.check_output(
+                ["git", "status", "--porcelain"],
+                cwd=ROOT,
+                text=True,
+                stderr=subprocess.DEVNULL,
+                timeout=5,
+            ).strip()
+        )
+    except (OSError, subprocess.SubprocessError):
+        source, dirty = "UNVERIFIED", None
     settings = LocalSettings(
         _env_file=home / "ai.env",
         database_url=config["database_url"],
@@ -30,6 +51,24 @@ def local_app(home: Path):
         livestock_demo_mode=False,
     )
     app = create_app(settings)
+    cloud_configured = (
+        bool(settings.openai_api_key and settings.openai_model)
+        if settings.ai_provider == "openai"
+        else bool(settings.ai_api_key and settings.ai_model)
+    )
+    speech_only = False
+    local_config = home / "local-ai.json"
+    if local_config.is_file() and not cloud_configured:
+        voice = json.loads(local_config.read_text(encoding="utf-8"))
+        if (
+            voice.get("mode") == "speech_only"
+            and (home / "asr-venv/Scripts/python.exe").is_file()
+            and (home / "models/whisper-base/model.bin").is_file()
+        ):
+            from tools.local_ai import SpeechOnlyProvider
+
+            app.state.ai = SpeechOnlyProvider(home)
+            speech_only = True
     store = IdentityStore(home)
     app.state.verifier = PersistentVerifier(settings, store)
     app.state.local_store = store
@@ -148,14 +187,19 @@ def local_app(home: Path):
         return JSONResponse(
             dict(
                 mode="LOCAL DEVELOPMENT",
-                source=config.get("source"),
+                runtime_id=hashlib.sha256(str(home.resolve()).encode()).hexdigest()[:16],
+                source=source,
+                working_tree_dirty_at_start=dirty,
+                initial_source=config.get("source"),
                 frontend="READY",
                 backend="READY",
                 database=db_status,
                 auth=auth_status,
                 ai="CONFIGURED_NOT_LIVE_VERIFIED" if configured else "NOT CONFIGURED",
                 voice=(
-                    "CONFIGURED_NOT_LIVE_VERIFIED"
+                    "LOCAL ASR ONLY - Whisper base - manual amounts"
+                    if speech_only
+                    else "CONFIGURED_NOT_LIVE_VERIFIED"
                     if configured
                     and (settings.ai_provider == "gemini" or settings.openai_transcription_model)
                     else "NOT CONFIGURED"
@@ -193,6 +237,12 @@ a.textContent='LOCAL DEVELOPMENT · Локальный аккаунт / диаг
 document.body.prepend(b);
 fetch('/local/status').then(r=>r.json()).then(s=>{
 b.append(document.createTextNode(' · PostgreSQL: '+s.database+' · AI: '+s.ai+' · Voice: '+s.voice));
+if(s.voice.startsWith('LOCAL ASR ONLY')){
+const note=document.createElement('p');
+note.textContent='Голос → текст бесплатно на ноутбуке. '+
+'Суммы, оплату, клиента и тип операции заполните вручную. '+
+'Дауыс → мәтін: сомалар мен клиентті өзіңіз толтырыңыз.';
+b.append(note);}
 }).catch(()=>b.append(document.createTextNode(' · Backend unavailable')));
 """,
             media_type="text/javascript",

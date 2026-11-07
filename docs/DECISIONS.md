@@ -506,3 +506,12 @@ live under the Windows-user ACL outside Git; local CLI recovery preserves identi
 Cloud entrypoint/financial services/contracts remain unchanged. Old fixture DBs
 are preserved, not imported by guessing identities. AI without configuration is
 explicitly unavailable; physical recognition is distinct from component tests.
+
+## 2026-11-07 — local ASR and isolated Windows acceptance
+
+Whisper base CPU INT8 is opt-in local speech-to-text only. No financial fields are
+inferred and no local LLM is wired into the ledger/assistant. Small Qwen trials
+failed deadline/amount checks. Cloud Gemini configuration remains server-only in
+ai.env and is not live-verified. Acceptance uses a separate owned cluster and
+restores the persistent user runtime. SCRAM role tests now use generated passwords
+instead of relying on trust authentication. Production Auth and ledger unchanged.

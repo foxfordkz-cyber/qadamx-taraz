@@ -15,7 +15,11 @@
 <button>Создать локальный аккаунт</button></form><p id="message" role="status"></p>
 <h2>Состояние компонентов</h2><pre id="status">Проверяем…</pre>
 <button id="retry">Проверить снова</button>
-<p>AI и распознавание голоса работают только с настроенным реальным провайдером.
+<p id="local-voice" hidden>LOCAL ASR ONLY — бесплатный Whisper на ноутбуке: голос преобразуется в текст,
+но тип операции, суммы, оплата и клиент заполняются вручную. Для этого выберите
+«Продажа» → запишите и остановите голос → «Подготовить черновик» → проверьте текст.
+Қазақша/орысша мәтінді міндетті түрде тексеріңіз. Распознавание может ошибаться.</p>
+<p>Полное извлечение сумм и AI-помощник требуют настроенного реального провайдера.
 NOT CONFIGURED означает отсутствие подключения. Ручные продажи и аналитика доступны без интернета.
 Статус CONFIGURED не означает, что платный вызов проверен.</p>
 <p>Забыли пароль? Запустите <code>RESET_QADAM_PASSWORD.cmd</code> на этом ноутбуке.
@@ -30,6 +34,6 @@ if(response.ok){message.textContent='Аккаунт сохранён. Перей
 else{const result=await response.json();message.textContent=result.msg||'Аккаунт не создан. Проверьте состояние Auth.';}}
 catch{message.textContent='Backend недоступен. Запустите START_QADAM.cmd.';}
 finally{form.querySelector('button').disabled=false;}});
-async function check(){try{const r=await fetch('/local/status');document.querySelector('#status').textContent=JSON.stringify(await r.json(),null,2);}catch{document.querySelector('#status').textContent='BACKEND UNAVAILABLE — START_QADAM.cmd';}}
+async function check(){try{const r=await fetch('/local/status'),s=await r.json();document.querySelector('#status').textContent=JSON.stringify(s,null,2);document.querySelector('#local-voice').hidden=!s.voice?.startsWith('LOCAL ASR ONLY');}catch{document.querySelector('#status').textContent='BACKEND UNAVAILABLE — START_QADAM.cmd';document.querySelector('#local-voice').hidden=true;}}
 document.querySelector('#retry').onclick=check;check();
 </script></html>

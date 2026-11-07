@@ -951,3 +951,17 @@ No real AI/provider call, physical microphone or Windows reboot is claimed here.
 See QADAM_LOCAL_START_GUIDE.md. User now requests free local AI feasibility; models
 are being evaluated separately, not silently substituted for production providers.
 No push/PR/merge/deploy/shared DB changes. Leave owned runtime running for user.
+
+### Final acceptance result
+
+Chrome: 2/2 passed (1.4m), separate cluster tmp/local-final-acceptance-1794037541.
+UI/API/SQL agree: sales4200, receipts2200, debt2000 KZT, four ledger operations.
+Owner/customer creation, sale, partial payment, repayment/reversal, history,
+Dashboard, 7/30-day analytics, research insufficient history, debt rules,
+feedback, tenant isolation, logout/login and full STOP/START passed.
+Actual local Whisper file -> API normalization -> model -> draft -> visible UI
+passed; all financial fields stayed empty and balances unchanged. Browser supports
+secure context/MediaRecorder/getUserMedia; physical microphone not exercised.
+No cloud calls. TypeScript, targeted ESLint, API type check and project Ruff passed.
+Screenshots and actual audio timing: apps/web/test-results/persistent-local.*.
+No push, merge, deploy, shared DB change or Windows reboot.

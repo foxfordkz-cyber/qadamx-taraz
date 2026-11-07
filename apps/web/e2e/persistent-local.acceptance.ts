@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { navigateSeller } from "./helpers";
@@ -11,6 +11,10 @@ const python = join(root, "apps/api/.venv/Scripts/python.exe");
 const origin = "http://127.0.0.1:4318";
 const email = `acceptance-${Date.now()}@qadam.local`;
 const password = randomUUID() + "-local";
+const dataHome =
+  process.env.QADAM_ACCEPTANCE_HOME ||
+  join(process.env.LOCALAPPDATA!, "QadamX-local");
+test.describe.configure({ mode: "serial" });
 
 async function login(page: Page) {
   await page.goto("/login");
@@ -78,7 +82,9 @@ test("persistent local owner: UI financial lifecycle, SQL, tenant isolation, ful
   const business = await (await created).json();
   await expect(page.locator(".app-shell")).toBeVisible();
   await navigateSeller(page, "customers");
-  await page.getByRole("button", { name: /Новый клиент/ }).click();
+  await page
+    .getByRole("button", { name: "+ Новый клиент", exact: true })
+    .click();
   const form = page.getByRole("dialog", { name: "Новый клиент" });
   await form.getByLabel("Имя", { exact: true }).fill("QA Асқар");
   await form
@@ -224,7 +230,7 @@ test("persistent local owner: UI financial lifecycle, SQL, tenant isolation, ful
 import json,os,sys
 from pathlib import Path
 from sqlalchemy import create_engine,text
-c=json.loads((Path(os.environ['LOCALAPPDATA'])/'QadamX-local/runtime.json').read_text())
+c=json.loads((Path(os.environ.get('QADAM_ACCEPTANCE_HOME',str(Path(os.environ['LOCALAPPDATA'])/'QadamX-local')))/'runtime.json').read_text())
 with create_engine(c['database_url']).connect() as db:
  r=db.execute(text('SELECT count(*),sum(sales_delta_minor),sum(receipts_delta_minor) FROM qadam.operations WHERE business_id=CAST(:id AS uuid)'),{'id':sys.argv[1]}).one()
  print(json.dumps([int(v) for v in r]))
@@ -235,6 +241,21 @@ with create_engine(c['database_url']).connect() as db:
     ),
   );
   expect(sql).toEqual([4, 420000, 220000]);
+  await page.goto("/seller");
+  for (const [index, value] of ["4 200 ₸", "2 200 ₸", "2 000 ₸"].entries()) {
+    await expect(page.locator(".cabinet-metrics dd").nth(index)).toHaveText(
+      value,
+    );
+  }
+  const assistant = await request.post(
+    `${origin}/api/v1/businesses/${business.id}/assistant`,
+    {
+      headers,
+      data: { question: "Как дела?", locale: "ru", days: 7, ai: false },
+    },
+  );
+  expect(assistant.status()).toBe(404);
+  expect((await assistant.json()).error.code).toBe("ASSISTANT_DISABLED");
   const other = await request.post(`${origin}/auth/v1/signup`, {
     data: { email: `other-${randomUUID()}@qadam.local`, password },
   });
@@ -263,6 +284,51 @@ with create_engine(c['database_url']).connect() as db:
   await expect(
     page.getByRole("heading", { name: /Аналитика/ }).first(),
   ).toBeVisible();
+  for (const days of [30, 7]) {
+    await page
+      .getByRole("button", { name: `${days} дней`, exact: true })
+      .click();
+    const analytics = await (
+      await request.get(
+        `${origin}/api/v1/businesses/${business.id}/analytics?days=${days}`,
+        { headers },
+      )
+    ).json();
+    await expect(page.locator(".analytics-daily-bars button")).toHaveCount(
+      days,
+    );
+    for (const [index, value] of ["4 200 ₸", "2 200 ₸", "2 000 ₸"].entries()) {
+      await expect(page.locator(".analytics-kpi-value").nth(index)).toHaveText(
+        value,
+      );
+    }
+    expect(analytics.cards).toMatchObject({
+      sales_minor: 420000,
+      receipts_minor: 220000,
+      outstanding_minor: 200000,
+      sales_count: 2,
+    });
+    expect(analytics.daily).toHaveLength(days);
+    expect(
+      analytics.daily.reduce(
+        (sum: number, day: { sales_minor: number }) => sum + day.sales_minor,
+        0,
+      ),
+    ).toBe(420000);
+    await expect(
+      page.getByRole("button", { name: `${days} дней`, exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+    for (const day of [analytics.period_to]) {
+      const label = new Intl.DateTimeFormat("ru", {
+        day: "numeric",
+        month: "long",
+        timeZone: "Asia/Almaty",
+      }).format(new Date(`${day}T12:00:00Z`));
+      await expect(page.locator(".analytics-period-label")).toContainText(
+        label,
+      );
+    }
+  }
   await page.screenshot({
     path: testInfo.outputPath("persistent-analytics.png"),
     fullPage: true,
@@ -350,7 +416,105 @@ with create_engine(c['database_url']).connect() as db:
   expect(errors).toEqual([]);
   // Local convenience record, protected by the runtime directory ACL; never Git.
   writeFileSync(
-    join(process.env.LOCALAPPDATA!, "QadamX-local/acceptance-account.local"),
+    join(dataHome, "acceptance-account.local"),
     JSON.stringify({ email, password, business: business.id }, null, 2),
   );
+});
+
+test("local Whisper public audio: actual model to browser draft, no automatic money", async ({
+  page,
+  request,
+}, testInfo) => {
+  test.skip(
+    process.env.QADAM_LOCAL_ACCEPTANCE !== "1",
+    "Explicit owned runtime required",
+  );
+  const account = JSON.parse(
+    readFileSync(join(dataHome, "acceptance-account.local"), "utf8"),
+  );
+  await page.goto("/login");
+  await page
+    .getByLabel("Электронная почта", { exact: true })
+    .fill(account.email);
+  await page.getByLabel("Пароль", { exact: true }).fill(account.password);
+  const auth = page.waitForResponse((r) =>
+    r.url().includes("/auth/v1/token?grant_type=password"),
+  );
+  await page.getByRole("button", { name: "Войти", exact: true }).click();
+  const headers = {
+    Authorization: `Bearer ${(await (await auth).json()).access_token}`,
+  };
+  await expect(page.locator(".app-shell")).toBeVisible();
+  await navigateSeller(page, "sale");
+  await expect(page.getByText(/Голос → текст бесплатно/)).toBeVisible();
+  const sample = join(
+    process.env.LOCALAPPDATA!,
+    "QadamX-local/models/jfk-public-sample.wav",
+  );
+  await page.locator('input[type="file"]').setInputFiles(sample);
+  await page.getByLabel("Язык записи", { exact: true }).selectOption("auto");
+  const response = page.waitForResponse(
+    (r) => r.request().method() === "POST" && r.url().endsWith("/drafts"),
+  );
+  const started = performance.now();
+  await page
+    .getByRole("button", { name: "Подготовить черновик", exact: true })
+    .click();
+  const result = await response;
+  expect(result.status()).toBe(200);
+  const draft = await result.json();
+  expect(draft.transcript.toLowerCase()).toContain("country");
+  expect(draft).toMatchObject({
+    kind: "unknown",
+    total_minor: null,
+    received_minor: null,
+    customer_query: null,
+  });
+  await expect(page.getByText(draft.transcript, { exact: true })).toBeVisible();
+  await expect(page.getByLabel("Тип операции", { exact: true })).toHaveValue(
+    "",
+  );
+  await page.getByLabel("Тип операции", { exact: true }).selectOption("sale");
+  await expect(
+    page.getByLabel("Сумма продажи, ₸", { exact: true }),
+  ).toHaveValue("");
+  await expect(page.getByLabel("Получено, ₸", { exact: true })).toHaveValue("");
+  const summary = await (
+    await request.get(
+      `${origin}/api/v1/businesses/${account.business}/summary`,
+      { headers },
+    )
+  ).json();
+  expect(summary).toMatchObject({
+    sales_minor: 420000,
+    receipts_minor: 220000,
+    outstanding_minor: 200000,
+  });
+  const capabilities = await page.evaluate(() => ({
+    secureContext: isSecureContext,
+    mediaRecorder: typeof MediaRecorder !== "undefined",
+    microphoneApi: !!navigator.mediaDevices?.getUserMedia,
+  }));
+  expect(capabilities).toEqual({
+    secureContext: true,
+    mediaRecorder: true,
+    microphoneApi: true,
+  });
+  writeFileSync(
+    testInfo.outputPath("local-asr.json"),
+    JSON.stringify(
+      {
+        sample: "public whisper.cpp JFK English file; NOT physical microphone",
+        elapsedSeconds: (performance.now() - started) / 1000,
+        capabilities,
+        paidRequests: 0,
+      },
+      null,
+      2,
+    ),
+  );
+  await page.screenshot({
+    path: testInfo.outputPath("local-whisper-draft.png"),
+    fullPage: true,
+  });
 });

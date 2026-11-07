@@ -62,8 +62,9 @@ mock provider/HTTP interception. Новый бизнес не имеет ист�
 прогноза: ожидается insufficient_data, без придуманных MAE/RMSE и прогноза.
 Долговая оценка — rules-v1, не вероятность дефолта; срок оплаты неизвестен.
 
-AI extraction, assistant и ASR: **NOT CONFIGURED**, платных вызовов0. UI record/
-stop/playback/file/manual fallback не доказывают живое распознавание. Physical mic,
+AI extraction и assistant: **NOT CONFIGURED**, платных вызовов0. Локальный Whisper
+установлен для настоящего ASR без извлечения денежных полей. UI record/
+stop/playback/file/manual fallback сами по себе не доказывают распознавание. Physical mic,
 Android/iPhone и фактическая перезагрузка Windows: **NOT RUN**. Перезапуск runtime
 и повторный вход проверяются отдельно; Windows reboot нельзя заявлять выполненным.
 Реальная Supabase/email recovery, публичная публикация магазина, редактирование
@@ -74,3 +75,45 @@ Android/iPhone и фактическая перезагрузка Windows: **NOT
 сохранены отдельно; их перенос с доказанным владельцем — отдельная операция.
 
 Инструкция пользователя: [QADAM_LOCAL_START_GUIDE.md](QADAM_LOCAL_START_GUIDE.md).
+
+## Final local integration — 2026-11-07
+
+Own full backend run: 927 collected, 926 passed, one SCRAM fixture failure,
+zero skipped (tmp/final-verified-backend.xml). The restricted-role test previously
+created passwordless roles and inherited the admin password. It now generates
+its own temporary role password; no production permissions or pg_hba were weakened.
+Targeted repeat: 38 passed, zero skipped (tmp/final-scram-targeted.xml), including
+runtime-role, analytics and persistent Auth/voice boundaries. The new ai.env test
+uses a sentinel key and performs no provider calls. Earlier setup-only run failed
+because the fixture requires a comparison DATABASE_URL; the corrected run uses an
+unreachable sentinel plus a separate fresh *_test database. User DB is never reset.
+
+Browser repetitions exposed test-selector issues (two create-customer buttons and
+abbreviated date ranges), corrected in acceptance assertions without UI changes.
+Do not treat these failed repetitions as a full E2E pass. Final status below.
+
+Local Whisper base CPU INT8 is installed; independent public English-file smoke
+transcribed actual speech in 8.38s. Not a physical microphone or RU/KZ accuracy test.
+Three full Qwen3:0.6b extraction probes timed out; a short probe misread an amount.
+This LLM remains disconnected. ASR leaves every financial field empty for the user.
+Gemini/OpenAI and paid calls: none. Physical microphone acceptance: not run.
+
+Reproduce from repository root with the API Python:
+- scripts/verify_local_postgres.py (fresh empty *_test DB, all backend tests).
+- QADAM_LOCAL_ACCEPTANCE=1 then scripts/verify_local_windows.py (separate cluster,
+  temporary port handoff, finally restores user runtime; never run during user entry).
+Models/credentials/audio stay outside Git. Production ledger/AuthProvider unchanged.
+
+### Final acceptance result
+
+Chrome: 2/2 passed (1.4m), separate cluster tmp/local-final-acceptance-1794037541.
+UI/API/SQL agree: sales4200, receipts2200, debt2000 KZT, four ledger operations.
+Owner/customer creation, sale, partial payment, repayment/reversal, history,
+Dashboard, 7/30-day analytics, research insufficient history, debt rules,
+feedback, tenant isolation, logout/login and full STOP/START passed.
+Actual local Whisper file -> API normalization -> model -> draft -> visible UI
+passed; all financial fields stayed empty and balances unchanged. Browser supports
+secure context/MediaRecorder/getUserMedia; physical microphone not exercised.
+No cloud calls. TypeScript, targeted ESLint, API type check and project Ruff passed.
+Screenshots and actual audio timing: apps/web/test-results/persistent-local.*.
+No push, merge, deploy, shared DB change or Windows reboot.
