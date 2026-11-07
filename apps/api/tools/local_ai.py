@@ -147,3 +147,37 @@ class SpeechOnlyProvider(LocalProvider):
                 "description",
             ],
         ).model_dump_json()
+
+
+class WhisperExtractionProvider(LocalProvider):
+    """Local speech recognition followed by the existing configured text adapter.
+
+    One request-scoped provider preserves fallback/deadline state. The normalized
+    recording never leaves this laptop; only its transcript reaches the provider.
+    Outer extract() retains its deadline and all existing factual validation.
+    """
+
+    def __init__(self, home, plan):
+        super().__init__(home)
+        self.plan = plan
+
+    def for_request(self):
+        return WhisperExtractionRequest(self, self.plan.for_request())
+
+
+class WhisperExtractionRequest:
+    max_attempts = 1  # No additional paid parsing retries in this local bridge.
+
+    def __init__(self, speech, provider):
+        self.speech, self.provider = speech, provider
+
+    async def generate(self, *, text, audio, locale, retry):
+        if audio is not None:
+            async with self.speech.lock:
+                text = await self.speech.transcribe(audio, locale)
+        raw = await self.provider.generate(text=text, audio=None, locale=locale, retry=False)
+        data = strict_json_object(raw)
+        # Audio requests have no authoritative text in outer extract(). Pin STT
+        # here so a provider cannot replace what the user actually said.
+        data["transcript"] = text
+        return json.dumps(data, ensure_ascii=False)

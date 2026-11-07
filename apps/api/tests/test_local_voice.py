@@ -80,3 +80,35 @@ def test_experimental_llm_rejects_truncation_and_duplicate_keys(tmp_path, envelo
     provider = LocalProvider(tmp_path, transport=httpx.MockTransport(reply))
     with pytest.raises(ValueError):
         asyncio.run(provider.chat("unit", "unit", {}))
+
+
+def test_whisper_cloud_bridge_sends_only_authoritative_text(tmp_path):
+    import json
+    from types import SimpleNamespace
+
+    from test_ai import TEXT, VALID
+
+    from tools.local_ai import WhisperExtractionProvider
+
+    cloud = SimpleNamespace(
+        generate=AsyncMock(return_value=json.dumps({**VALID, "transcript": "forged"}))
+    )
+    bridge = WhisperExtractionProvider(tmp_path, SimpleNamespace(for_request=lambda: cloud))
+    bridge.transcribe = AsyncMock(return_value=TEXT)
+    result = asyncio.run(extract(bridge, audio=b"unit-audio", locale="ru"))
+    assert result.transcript == TEXT
+    assert (result.total_minor, result.received_minor) == (300000, 100000)
+    cloud.generate.assert_awaited_once_with(text=TEXT, audio=None, locale="ru", retry=False)
+
+
+def test_whisper_failure_never_calls_cloud(tmp_path):
+    from types import SimpleNamespace
+
+    from tools.local_ai import WhisperExtractionProvider
+
+    cloud = SimpleNamespace(generate=AsyncMock())
+    bridge = WhisperExtractionProvider(tmp_path, SimpleNamespace(for_request=lambda: cloud))
+    bridge.transcribe = AsyncMock(side_effect=ValueError("no speech"))
+    with pytest.raises(APIError):
+        asyncio.run(extract(bridge, audio=b"unit-audio"))
+    cloud.generate.assert_not_awaited()

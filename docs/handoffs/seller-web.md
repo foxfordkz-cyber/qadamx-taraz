@@ -965,3 +965,19 @@ secure context/MediaRecorder/getUserMedia; physical microphone not exercised.
 No cloud calls. TypeScript, targeted ESLint, API type check and project Ruff passed.
 Screenshots and actual audio timing: apps/web/test-results/persistent-local.*.
 No push, merge, deploy, shared DB change or Windows reboot.
+
+## 2026-11-07 — Whisper to configured cloud extraction
+
+Added request-scoped WhisperExtractionProvider in tools/local_ai.py, wired only
+by local_app when a real provider is configured and local Whisper exists. Audio
+stays local, only pinned STT text reaches existing Gemini/OpenAI adapter. Existing
+25-second deadline, strict JSON, factual grounding, memberships and explicit
+confirmation remain. No extra parsing retry. Assistant implementation already
+selects authenticated fact IDs and renders RU/KZ on server; it remains disabled
+without configuration, not falsely represented as a working live model.
+Current ai.env has no key/model. Hardware i3-1220P, 7.7GiB RAM, ~0.8GiB free;
+only downloaded Qwen3:0.6b available, prior real evaluation 3 timeouts and a wrong
+amount. No larger model installed or live cloud call made. Full AI/physical-mic
+acceptance is BLOCKED; previous Whisper-file/financial E2E does not prove it.
+New bridge tests are explicit provider doubles, not real AI measurements.
+Validation: 30 extraction/voice boundary tests and 89 assistant semantics tests passed; Ruff and diff check passed. Live provider and physical microphone not run.

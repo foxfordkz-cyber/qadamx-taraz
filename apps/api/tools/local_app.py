@@ -57,18 +57,23 @@ def local_app(home: Path):
         else bool(settings.ai_api_key and settings.ai_model)
     )
     speech_only = False
+    hybrid_voice = False
     local_config = home / "local-ai.json"
-    if local_config.is_file() and not cloud_configured:
+    if local_config.is_file():
         voice = json.loads(local_config.read_text(encoding="utf-8"))
         if (
             voice.get("mode") == "speech_only"
             and (home / "asr-venv/Scripts/python.exe").is_file()
             and (home / "models/whisper-base/model.bin").is_file()
         ):
-            from tools.local_ai import SpeechOnlyProvider
+            from tools.local_ai import SpeechOnlyProvider, WhisperExtractionProvider
 
-            app.state.ai = SpeechOnlyProvider(home)
-            speech_only = True
+            if cloud_configured:
+                app.state.ai = WhisperExtractionProvider(home, app.state.ai)
+                hybrid_voice = True
+            else:
+                app.state.ai = SpeechOnlyProvider(home)
+                speech_only = True
     store = IdentityStore(home)
     app.state.verifier = PersistentVerifier(settings, store)
     app.state.local_store = store
@@ -197,7 +202,9 @@ def local_app(home: Path):
                 auth=auth_status,
                 ai="CONFIGURED_NOT_LIVE_VERIFIED" if configured else "NOT CONFIGURED",
                 voice=(
-                    "LOCAL ASR ONLY - Whisper base - manual amounts"
+                    "LOCAL WHISPER + CLOUD EXTRACTION - NOT LIVE VERIFIED"
+                    if hybrid_voice
+                    else "LOCAL ASR ONLY - Whisper base - manual amounts"
                     if speech_only
                     else "CONFIGURED_NOT_LIVE_VERIFIED"
                     if configured
