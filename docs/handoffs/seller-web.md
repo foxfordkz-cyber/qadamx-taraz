@@ -864,3 +864,45 @@ Preview требует Vercel login, новый hosted OpenAPI probe завер�
 - Authoritative run results, environment incidents and commands: root `QADAM_FUNCTIONAL_AUDIT.md`; bug reproduction: `QADAM_BUGFIX_REPORT.md`; 40 scenario groups: `QADAM_REGRESSION_MATRIX.md`. Raw local logs in `tmp/core-audit/`; curated evidence in `docs/qa/core-functional-audit/`.
 - Customer editing is NOT IMPLEMENTED. Real Supabase/provider/device acceptance and merchant model accuracy remain NOT VERIFIED. Do not promote offline tests to live acceptance.
 - No push, PR, merge or deploy authorized in this task. Local result commit: `git log -1 --format=%H fix/qadam-core-functional-audit`. Review the reports before any later publication; no automatic integration.
+
+## 2026-11-07 — cross-device readiness candidate (local only)
+
+- Branch: `feature/qadam-cross-device-readiness`, base `f2156fa6bb92016eb455b7fc1c6abf6de5ef40a8`.
+  Verified implementation: `d4420fe6bc7d136b9f58bf737633840519491f78`; later documentation
+  commits do not change the application. Task worktree: `work/qadam-cross-device-readiness`.
+- Added `app/BusinessOnboarding.tsx`: zero-membership signup/login can create a private
+  shop, recover a lost result using the same opaque user/API-scoped key, and enter the
+  cabinet only after `/me` confirms membership. No auto-POST or local owner grant.
+- Added `features/seller/EditCustomer.tsx` and Customers dialog: normalized metadata
+  snapshots, safe same-assignment retry, conflict/refetch, returned ID/tenant/field
+  validation, Unicode limits and late-session isolation. Historical "not implemented"
+  statements above describe the earlier candidate, not this branch.
+- Owner catalog now uses authenticated `/businesses/{id}/catalog`; private shops stay
+  off public listings. API schemas/examples/generated TS are synchronized at additive
+  version0.8.0. Backend migration0010 was applied only to isolated local test databases.
+- Existing financial ledger, AuthProvider/JWT implementation, RU/KZ visual design,
+  research, feedback, public modules and mobile sources are preserved. Manual-only
+  hosting validation no longer requires optional AI/storage secrets. Runtime SQL
+  provisioning is an inert reviewed template, not an applied cloud change.
+- Actual tests: pytest911/911, final runtime-role9/9, Vitest665/665 (49 files), new-owner
+  browser11/11, strengthened layout10/10, existing full-flow browser22/22; TypeScript,
+  lint, format, build, Ruff and both contract checks passed. Initial failures and
+  exact reruns are disclosed in `QADAM_CROSS_DEVICE_TEST_RESULTS.md`.
+- New-owner financial scenario:4200 KZT sales/2200 receipts/2000 debt, four rows,
+  same-key replay, customer editing with unchanged ledger, reload, logout/login,
+  independent context and accountB denial. UI/API/SQL matched;16 restored table
+  hashes/counts matched. These use synthetic isolated Auth/AI and real PostgreSQL.
+- Screenshots: `docs/qa/cross-device/README.md` (15 curated images,360/390/768/1366/1920,
+  RU/KZ). **EMULATED**, not physical phone or second-laptop verification.
+- Reproduce from `apps/web`: `npm ci`, `npm run typecheck`, `npm run lint`,
+  `npm run build`, `npm run format:check`, `npm run check:api`,
+  `npm test -- --maxWorkers=1 --testTimeout=15000 --hookTimeout=60000`.
+  For real local SQL/browser commands and NEW EMPTY DB safety gates, follow
+  `QADAM_CROSS_DEVICE_TEST_RESULTS.md`; do not run fixture migrations against shared DBs.
+- Public NO-GO: hosted API observed0.7.2 lacks this candidate; real Supabase/email,
+  approved hosted origins/migration/runtime role, physical devices and live AI remain
+  unverified. No real or paid provider request was made. Seven moderate dev dependency
+  advisories remain; production npm audit reports zero findings.
+- Next owner step: review five root `QADAM_*` reports and approve isolated hosting,
+  exact callback/allowlist, managed DB/backup/migration and live acceptance separately.
+  No push, PR, merge, deploy or shared DB mutation is authorized or performed here.

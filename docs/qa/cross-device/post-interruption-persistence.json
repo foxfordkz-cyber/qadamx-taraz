@@ -1,0 +1,1 @@
+{"match": true, "tables": 16, "money": {"operations": 4, "sales": 420000, "receipts": 220000, "debt": 200000}, "migration": "0010_owner_onboarding"}

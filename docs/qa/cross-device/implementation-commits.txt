@@ -1,0 +1,10 @@
+94e4f9d308872470a5cb0499726e2a6b3e41a766 fix(hosting): allow manual-only staging without AI or storage secrets
+7c19fc05a7d713bb8c60671a263f8c5a49113e52 test: verify self-service ownership and cross-context ledger persistence
+4b456c1834ae0bd5e232ed12dc50f5d21a62386b feat(api): provision private owner businesses with durable recovery
+73950fa84b6bcd76fce0b421b5fbedd7f28a1455 test: guard owner onboarding and customer edit recovery boundaries
+e5071a4137a8e548ff82d25c189ab22dd7a71094 feat(api): edit customers with safe snapshot conflict detection
+0e80d41bc2e9037d53df22a44e9213c0dd50da7a test: type-safe role queries and private owner catalog coverage
+dc9ba0a6ce68b0758215fc9eb0d185d209283009 fix(api): expose private catalogs only to authorized owners
+7a3c257845533c65fb8c267a7c4c6ff2bf81e52e test(api): rehearse restricted staging runtime permissions
+787f7ab71f200eeda148ebf018d5f4a5ac732815 fix(staging): grant explicit runtime database connection rights
+d4420fe6bc7d136b9f58bf737633840519491f78 feat(web): connect private owner onboarding and safe customer editing

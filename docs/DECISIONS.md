@@ -478,3 +478,17 @@ and durable recovery protect unknown outcomes; receipts cannot restore revoked
 membership. Migration0010 refuses a downgrade that would expose or delete private
 stores. Details: packages/contracts/OWNER_ONBOARDING_API.md. Auth/JWT and monetary
 ledger invariants remain unchanged; no shared database was migrated by this work.
+
+## 2026-11-07 — owner UI confirmation and safe metadata edits
+
+The zero-membership form stores only an opaque operation key scoped to API/user.
+Business creation never unlocks the cabinet from its POST response alone: a fresh
+authenticated `/me` must include that business. Unknown outcomes retain the key;
+explicit retries preserve identity and cannot silently create another business.
+Customer edits compare the original metadata snapshot and desired state on the
+server. A conflict requires refetch/reopen; the UI validates both returned tenant/ID
+and saved fields. These edits do not recalculate or rewrite money operations.
+The authenticated owner catalog supports private shops without exposing them through
+public lists or inquiry endpoints. Publishing/invitations/catalog writes remain out
+of scope. Hosted onboarding still requires approved migration0010 and real Auth
+acceptance; loopback test credentials are not production credentials.

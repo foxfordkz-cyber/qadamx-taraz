@@ -1,0 +1,26 @@
+<testsuites id="" name="" tests="11" failures="0" skipped="0" errors="0" time="305.85217000000006">
+<testsuite name="cross-device.acceptance.ts" timestamp="2026-11-06T13:28:15.554Z" hostname="" tests="11" failures="0" skipped="0" time="235.26" errors="0">
+<testcase name="new account → owner business → confirmed ledger → independent context and tenant isolation" classname="cross-device.acceptance.ts" time="115.419">
+</testcase>
+<testcase name="Chrome viewport 360px (not physical device) › RU/KZ core pages and customer dialog: ru" classname="cross-device.acceptance.ts" time="14.178">
+</testcase>
+<testcase name="Chrome viewport 360px (not physical device) › RU/KZ core pages and customer dialog: kk" classname="cross-device.acceptance.ts" time="14.795">
+</testcase>
+<testcase name="Chrome viewport 390px (not physical device) › RU/KZ core pages and customer dialog: ru" classname="cross-device.acceptance.ts" time="12.146">
+</testcase>
+<testcase name="Chrome viewport 390px (not physical device) › RU/KZ core pages and customer dialog: kk" classname="cross-device.acceptance.ts" time="10.076">
+</testcase>
+<testcase name="Chrome viewport 768px (not physical device) › RU/KZ core pages and customer dialog: ru" classname="cross-device.acceptance.ts" time="9.991">
+</testcase>
+<testcase name="Chrome viewport 768px (not physical device) › RU/KZ core pages and customer dialog: kk" classname="cross-device.acceptance.ts" time="11.421">
+</testcase>
+<testcase name="Chrome viewport 1366px (not physical device) › RU/KZ core pages and customer dialog: ru" classname="cross-device.acceptance.ts" time="12.48">
+</testcase>
+<testcase name="Chrome viewport 1366px (not physical device) › RU/KZ core pages and customer dialog: kk" classname="cross-device.acceptance.ts" time="12.679">
+</testcase>
+<testcase name="Chrome viewport 1920px (not physical device) › RU/KZ core pages and customer dialog: ru" classname="cross-device.acceptance.ts" time="11.212">
+</testcase>
+<testcase name="Chrome viewport 1920px (not physical device) › RU/KZ core pages and customer dialog: kk" classname="cross-device.acceptance.ts" time="10.863">
+</testcase>
+</testsuite>
+</testsuites>

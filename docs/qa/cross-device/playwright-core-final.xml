@@ -1,0 +1,56 @@
+<testsuites id="" name="" tests="22" failures="0" skipped="0" errors="0" time="275.717553">
+<testsuite name="core-audit.acceptance.ts" timestamp="2026-11-07T04:04:03.794Z" hostname="" tests="3" failures="0" skipped="0" time="26.183" errors="0">
+<testcase name="login error distinction and manual health retry ru" classname="core-audit.acceptance.ts" time="7.469">
+</testcase>
+<testcase name="login error distinction and manual health retry kk" classname="core-audit.acceptance.ts" time="3.116">
+</testcase>
+<testcase name="three requested phrases: offline provider, grounded UI, no SQL write before confirmation" classname="core-audit.acceptance.ts" time="15.598">
+</testcase>
+</testsuite>
+<testsuite name="diploma.acceptance.ts" timestamp="2026-11-07T04:04:03.794Z" hostname="" tests="3" failures="0" skipped="0" time="66.345" errors="0">
+<testcase name="complete seller workflow uses real SQL and explicit offline AI boundaries" classname="diploma.acceptance.ts" time="50.285">
+</testcase>
+<testcase name="structured assistant uses current SQL facts, RU/KZ and fallback without financial writes" classname="diploma.acceptance.ts" time="6.189">
+</testcase>
+<testcase name="combined SQL research remains readable on mobile and desktop in RU/KZ" classname="diploma.acceptance.ts" time="9.871">
+</testcase>
+</testsuite>
+<testsuite name="extraction.acceptance.ts" timestamp="2026-11-07T04:04:03.794Z" hostname="" tests="3" failures="0" skipped="0" time="30.48" errors="0">
+<testcase name="Kazakh partial payment overrides faulty paid label; only confirmation writes SQL" classname="extraction.acceptance.ts" time="12.621">
+</testcase>
+<testcase name="unknown mixed-language payment stays empty with clarification on mobile KZ" classname="extraction.acceptance.ts" time="8.849">
+</testcase>
+<testcase name="duplicate JSON uses manual fallback and preserves input without ledger writes" classname="extraction.acceptance.ts" time="9.01">
+</testcase>
+</testsuite>
+<testsuite name="final.acceptance.ts" timestamp="2026-11-07T04:04:03.794Z" hostname="" tests="11" failures="0" skipped="0" time="115.453" errors="0">
+<testcase name="lost financial response: SQL commits once and explicit retry reuses exact key and body" classname="final.acceptance.ts" time="11.157">
+</testcase>
+<testcase name="lost customer response resolves through real request lookup without a duplicate POST" classname="final.acceptance.ts" time="13.014">
+</testcase>
+<testcase name="Research renders loading error retry 7/30 success and empty-business state with SQL unchanged" classname="final.acceptance.ts" time="8.858">
+</testcase>
+<testcase name="candidate layouts ru 360px and keyboard/font stress" classname="final.acceptance.ts" time="10.215">
+</testcase>
+<testcase name="candidate layouts kk 360px and keyboard/font stress" classname="final.acceptance.ts" time="8.908">
+</testcase>
+<testcase name="candidate layouts ru 390px and keyboard/font stress" classname="final.acceptance.ts" time="10.739">
+</testcase>
+<testcase name="candidate layouts kk 390px and keyboard/font stress" classname="final.acceptance.ts" time="11.471">
+</testcase>
+<testcase name="candidate layouts ru 768px and keyboard/font stress" classname="final.acceptance.ts" time="10.6">
+</testcase>
+<testcase name="candidate layouts kk 768px and keyboard/font stress" classname="final.acceptance.ts" time="11.21">
+</testcase>
+<testcase name="candidate layouts ru 1440px and keyboard/font stress" classname="final.acceptance.ts" time="9.622">
+</testcase>
+<testcase name="candidate layouts kk 1440px and keyboard/font stress" classname="final.acceptance.ts" time="9.659">
+</testcase>
+</testsuite>
+<testsuite name="stage9.acceptance.ts" timestamp="2026-11-07T04:04:03.794Z" hostname="" tests="2" failures="0" skipped="0" time="15.696" errors="0">
+<testcase name="Stage9 receipt and genitive render correctly but ambiguous customer still needs selection" classname="stage9.acceptance.ts" time="7.878">
+</testcase>
+<testcase name="Stage9 OpenAI duplicate receipt falls back without draft success or financial write" classname="stage9.acceptance.ts" time="7.818">
+</testcase>
+</testsuite>
+</testsuites>
