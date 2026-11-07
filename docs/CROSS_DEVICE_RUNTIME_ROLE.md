@@ -50,7 +50,7 @@ AuthProvider, tenant predicate, ledger arithmetic or financial contract is chang
 
 ## Permission scope and checks
 
-The generator grants schema USAGE, named-table reads/inserts and only the update
+The generator grants CONNECT only to the named database, schema USAGE, named-table reads/inserts and only the update
 columns the existing API uses. It does not grant DELETE, TRUNCATE, schema CREATE,
 role ownership, privileged role attributes or ledger amount/tenant updates.
 PostgreSQL row-locking reads require an UPDATE privilege: `operations.id`,
@@ -75,13 +75,16 @@ disposable reference DATABASE_URL. It creates uniquely named test-only LOGIN rol
 on that isolated cluster, checks a nonowner/non-BYPASSRLS session, exercises real
 FastAPI routes and PostgreSQL writes, and removes only those new roles/test rows.
 
-The probe role receives explicit receipt table SELECT/INSERT privileges but no API
+The disposable test revokes default PUBLIC CONNECT, verifies the explicit runtime connection
+grant, and restores the original database access during cleanup. The probe role receives
+its own connection grant and explicit receipt table SELECT/INSERT privileges but no API
 policy: it still sees zero rows and cannot insert. API policies must name only the
 dedicated runtime role. The test also checks no schema CREATE, ledger DELETE or
 monetary-column UPDATE privilege. This is local infrastructure evidence, not real
 Supabase login, managed cloud-role acceptance or production readiness.
 
-Actual local result: 9 passed in20.41s (8 pure safeguards,1 PostgreSQL lifecycle).
+Final local result, 2026-11-07: **9 passed in3.81s** (8 pure safeguards,1 PostgreSQL
+lifecycle), including explicit CONNECT with PUBLIC CONNECT revoked in the test DB.
 The lifecycle verified private onboarding/recovery/catalog, customer create/edit
 and recovery, sale/repayment, consented feedback save/read, livestock create/edit/read,
 and the unrelated-role deny checks. Photos/hosted Storage and paid AI were not run.

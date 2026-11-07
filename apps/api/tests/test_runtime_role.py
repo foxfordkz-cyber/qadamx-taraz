@@ -30,6 +30,7 @@ def test_runtime_sql_rejects_unapproved_targets(database, role):
 def test_runtime_sql_is_fixed_scope_without_privileged_role_changes():
     statement = render("qadam_staging_example", "qadam_api_staging")
     assert 'TO "qadam_api_staging"' in statement
+    assert 'GRANT CONNECT ON DATABASE "qadam_staging_example" TO "qadam_api_staging"' in statement
     assert "CREATE ROLE" not in statement and "ALTER ROLE" not in statement
     assert "GRANT ALL" not in statement and "GRANT DELETE" not in statement
     assert "GRANT CREATE" not in statement and "ALTER TABLE" not in statement
@@ -50,14 +51,26 @@ def test_actual_api_with_nonowner_runtime_and_default_denied_probe(ledger_api):
     untrusted = create_engine(admin.url.set(username=probe))
     assert admin.url.database.endswith("_test")
     created = []
+    public_connect = False
     try:
         with admin.begin() as db:
+            public_connect = db.scalar(
+                text(
+                    "SELECT EXISTS (SELECT 1 FROM pg_database d, "
+                    "LATERAL aclexplode(coalesce(d.datacl, acldefault('d', d.datdba))) a "
+                    "WHERE d.datname=current_database() AND a.grantee=0 "
+                    "AND a.privilege_type='CONNECT')"
+                )
+            )
+            # A hardened managed DB may revoke the default PUBLIC connection grant.
+            db.exec_driver_sql(f'REVOKE CONNECT ON DATABASE "{admin.url.database}" FROM PUBLIC')
             for name in (role, probe):
                 db.exec_driver_sql(
                     f'CREATE ROLE "{name}" LOGIN NOINHERIT NOSUPERUSER '
                     "NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS"
                 )
                 created.append(name)
+            db.exec_driver_sql(f'GRANT CONNECT ON DATABASE "{admin.url.database}" TO "{probe}"')
         with admin.connect().execution_options(isolation_level="AUTOCOMMIT") as db:
             db.exec_driver_sql(render(admin.url.database, role))
             # Reapplying the reviewed template is idempotent, still role-specific.
@@ -210,6 +223,8 @@ def test_actual_api_with_nonowner_runtime_and_default_denied_probe(ledger_api):
         runtime.dispose()
         untrusted.dispose()
         with admin.begin() as db:
+            if public_connect:
+                db.exec_driver_sql(f'GRANT CONNECT ON DATABASE "{admin.url.database}" TO PUBLIC')
             tables = ", ".join(f"qadam.{table.name}" for table in Base.metadata.sorted_tables)
             db.execute(text(f"TRUNCATE {tables} CASCADE"))
             for name in created:

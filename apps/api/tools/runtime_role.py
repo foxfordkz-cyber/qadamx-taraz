@@ -74,6 +74,7 @@ BEGIN
         RAISE EXCEPTION 'Runtime must not own the database, schema or tables';
     END IF;
 END $guard$;
+GRANT CONNECT ON DATABASE "{database}" TO "{role}";
 GRANT USAGE ON SCHEMA qadam TO "{role}";"""
     ]
     for table, privileges in GRANTS.items():
