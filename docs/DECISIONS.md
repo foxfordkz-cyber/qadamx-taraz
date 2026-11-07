@@ -492,3 +492,17 @@ The authenticated owner catalog supports private shops without exposing them thr
 public lists or inquiry endpoints. Publishing/invitations/catalog writes remain out
 of scope. Hosted onboarding still requires approved migration0010 and real Auth
 acceptance; loopback test credentials are not production credentials.
+
+## 2026-11-07 — persistent, explicitly local application runtime
+
+Replace user-facing test-fixture startup with scripts/local_runtime.py and Windows
+launchers. It serves the unchanged built React application and real FastAPI on
+one loopback origin4318, owns a separate SCRAM PostgreSQL17 cluster55445, backs up
+before additive migrations and never reseeds. Durable local Auth is explicitly
+development-only, not Supabase email verification: salted PBKDF2, ES256 JWT with
+existing issuer/audience/signature/role checks, rotating hashed refresh tokens,
+revocation, per-user memberships and loopback Host/Origin checks. Credentials/key
+live under the Windows-user ACL outside Git; local CLI recovery preserves identity.
+Cloud entrypoint/financial services/contracts remain unchanged. Old fixture DBs
+are preserved, not imported by guessing identities. AI without configuration is
+explicitly unavailable; physical recognition is distinct from component tests.

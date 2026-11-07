@@ -928,3 +928,26 @@ The earlier4314/8334 environment and its data were preserved. Background launch
 commands were policy-blocked; new servers run in managed terminal sessions and were
 left running at the user's request. Details/logs: ignored tmp/user-session-20261107/.
 No push, merge, deploy or shared database changes.
+
+## 2026-11-07 — persistent local restoration
+
+New START_QADAM/STOP_QADAM/CHECK_QADAM and RESET_QADAM_PASSWORD launch a persistent
+LOCAL DEVELOPMENT environment at http://127.0.0.1:4318/local. Real React build is
+served by FastAPI; owned PostgreSQL17/55445 stores ledger, durable SQLite stores
+local identities/hashed passwords/rotating refresh sessions, disk ES256 key keeps
+sessions valid across restart. Existing JWT claim validation and tenant membership
+remain enabled. Production AuthProvider, ledger and shared contracts unchanged.
+Files: scripts/local_runtime.py, apps/api/tools/local_auth.py, local_app.py,
+local_console.html; standalone tests/test_persistent_local_auth.py and opt-in
+web e2e/persistent-local.*. Data/credentials/models stay outside Git in
+%LOCALAPPDATA%/QadamX-local, protected by Windows user ACL. Old55444 cluster dump
+preserved in tmp/local-restoration-backup; old ephemeral identities not reassigned.
+
+Own checks: pytest11, Vitest68/6files, TypeScript/build, Ruff/targeted ESLint and
+Chrome full financial+STOP/START+SQL/tenant/research/feedback scenario1 passed
+(2.1min). UI/API/SQL matched4200/2200/2000 KZT,4 immutable operations. Initial
+temp ACL/startup/cold-build failures disclosed in QADAM_LOCAL_FUNCTIONAL_READINESS.md.
+No real AI/provider call, physical microphone or Windows reboot is claimed here.
+See QADAM_LOCAL_START_GUIDE.md. User now requests free local AI feasibility; models
+are being evaluated separately, not silently substituted for production providers.
+No push/PR/merge/deploy/shared DB changes. Leave owned runtime running for user.

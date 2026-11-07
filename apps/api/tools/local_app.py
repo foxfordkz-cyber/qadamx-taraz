@@ -1,0 +1,220 @@
+"""Dedicated LOCAL DEVELOPMENT entrypoint; real application, no test fixtures."""
+
+import json
+import os
+import sqlite3
+from pathlib import Path
+
+from fastapi import Request
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
+from sqlalchemy import text
+
+from app.main import create_app
+from tools.local_auth import IdentityStore, LocalSettings, PersistentVerifier
+
+ORIGIN = "http://127.0.0.1:4318"
+ROOT = Path(__file__).resolve().parents[3]
+
+
+def local_app(home: Path):
+    config = json.loads((home / "runtime.json").read_text())
+    if config.get("mode") != "QADAM_LOCAL_DEVELOPMENT" or os.environ.get("QADAM_LOCAL") != "1":
+        raise RuntimeError("Use START_QADAM.cmd; this is not a deployment entrypoint")
+    settings = LocalSettings(
+        _env_file=home / "ai.env",
+        database_url=config["database_url"],
+        supabase_url=ORIGIN,
+        jwt_issuer=ORIGIN + "/auth/v1",
+        jwt_audience="authenticated",
+        allowed_origins=[ORIGIN],
+        livestock_demo_mode=False,
+    )
+    app = create_app(settings)
+    store = IdentityStore(home)
+    app.state.verifier = PersistentVerifier(settings, store)
+    app.state.local_store = store
+    for middleware in app.user_middleware:
+        if "allow_headers" in middleware.kwargs:
+            middleware.kwargs["allow_headers"] += [
+                "apikey",
+                "x-client-info",
+                "x-supabase-api-version",
+            ]
+
+    @app.middleware("http")
+    async def loopback_only(request, call_next):
+        # Defend DNS rebinding and cross-site writes; forwarded headers are not trusted.
+        if request.headers.get("host") != "127.0.0.1:4318":
+            return JSONResponse({"error": "Use " + ORIGIN}, 400)
+        if request.headers.get("origin") not in {None, ORIGIN}:
+            return JSONResponse({"error": "Foreign origin is forbidden"}, 403)
+        if request.headers.get("sec-fetch-site") == "cross-site":
+            return JSONResponse({"error": "Cross-site access forbidden"}, 403)
+        response = await call_next(request)
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        return response
+
+    async def body(request):
+        if len(await request.body()) > 4096:
+            raise ValueError("Request too large")
+        value = await request.json()
+        if not isinstance(value, dict):
+            raise ValueError("Object required")
+        return value
+
+    def auth_error(message="Неверная почта или пароль", code="invalid_credentials", status=400):
+        return JSONResponse(
+            {"error": "invalid_grant", "error_description": message, "msg": message, "code": code},
+            status,
+        )
+
+    @app.get("/auth/v1/.well-known/jwks.json", include_in_schema=False)
+    def jwks():
+        return {"keys": [store.jwk]}
+
+    @app.post("/auth/v1/signup", include_in_schema=False)
+    async def signup(request: Request):
+        try:
+            data = await body(request)
+            identity = store.register(data.get("email"), data.get("password"))
+            return store.session(identity, settings.jwt_issuer)
+        except ValueError as error:
+            return auth_error(str(error), "validation_failed")
+        except sqlite3.IntegrityError:
+            return auth_error("Локальный аккаунт уже существует", "user_already_exists", 422)
+
+    @app.post("/auth/v1/token", include_in_schema=False)
+    async def token(request: Request):
+        try:
+            data = await body(request)
+        except ValueError:
+            return auth_error("Invalid request", "validation_failed")
+        if request.query_params.get("grant_type") == "refresh_token":
+            refresh = data.get("refresh_token")
+            if not isinstance(refresh, str) or len(refresh) > 512:
+                return auth_error()
+            return store.session(None, settings.jwt_issuer, refresh=refresh)
+        if request.query_params.get("grant_type") != "password":
+            return auth_error("Unsupported grant", "validation_failed")
+        identity = store.authenticate(data.get("email"), data.get("password"))
+        if not identity:
+            return auth_error()
+        return store.session(identity, settings.jwt_issuer)
+
+    @app.get("/auth/v1/user", include_in_schema=False)
+    def user(request: Request):
+        identity = app.state.verifier.verify(
+            request.headers.get("authorization", "").removeprefix("Bearer ")
+        )
+        return store.user(str(identity))
+
+    @app.post("/auth/v1/logout", include_in_schema=False)
+    def logout(request: Request):
+        identity = app.state.verifier.verify(
+            request.headers.get("authorization", "").removeprefix("Bearer ")
+        )
+        store.revoke(identity)
+        return Response(status_code=204)
+
+    @app.post("/auth/v1/recover", include_in_schema=False)
+    @app.post("/auth/v1/resend", include_in_schema=False)
+    def no_email():
+        return auth_error(
+            "LOCAL DEVELOPMENT: email delivery unavailable; use local reset command",
+            "email_provider_disabled",
+            422,
+        )
+
+    @app.get("/local/status", include_in_schema=False)
+    def status():
+        db_status = auth_status = "READY"
+        try:
+            with app.state.engine.connect() as db:
+                db.execute(text("SELECT 1 FROM qadam.businesses LIMIT 1"))
+        except Exception:
+            db_status = "DATABASE_UNAVAILABLE"
+        try:
+            with store.db() as db:
+                db.execute("SELECT count(*) FROM users").fetchone()
+        except Exception:
+            auth_status = "AUTH_UNAVAILABLE"
+        configured = (
+            bool(settings.openai_api_key and settings.openai_model)
+            if (settings.ai_provider == "openai")
+            else bool(settings.ai_api_key and settings.ai_model)
+        )
+        return JSONResponse(
+            dict(
+                mode="LOCAL DEVELOPMENT",
+                source=config.get("source"),
+                frontend="READY",
+                backend="READY",
+                database=db_status,
+                auth=auth_status,
+                ai="CONFIGURED_NOT_LIVE_VERIFIED" if configured else "NOT CONFIGURED",
+                voice=(
+                    "CONFIGURED_NOT_LIVE_VERIFIED"
+                    if configured
+                    and (settings.ai_provider == "gemini" or settings.openai_transcription_model)
+                    else "NOT CONFIGURED"
+                ),
+                assistant="ENABLED"
+                if settings.assistant_enabled and configured
+                else "NOT CONFIGURED",
+            ),
+            status_code=200 if db_status == auth_status == "READY" else 503,
+        )
+
+    @app.post("/local/shutdown", include_in_schema=False)
+    def shutdown(request: Request):
+        import hmac
+
+        if not hmac.compare_digest(
+            request.headers.get("x-qadam-control", ""), config["control_token"]
+        ):
+            return JSONResponse({"error": "Not authorized"}, 403)
+        app.state.server.should_exit = True
+        return {"status": "stopping"}
+
+    @app.get("/local", include_in_schema=False)
+    def console():
+        return FileResponse(Path(__file__).with_name("local_console.html"))
+
+    @app.get("/local/banner.js", include_in_schema=False)
+    def banner():
+        return Response(
+            """
+const b=document.createElement('aside');
+b.style.cssText='padding:8px;background:#fff3cd;color:#172a27;font:14px system-ui';
+const a=document.createElement('a');a.href='/local';
+a.textContent='LOCAL DEVELOPMENT · Локальный аккаунт / диагностика';b.append(a);
+document.body.prepend(b);
+fetch('/local/status').then(r=>r.json()).then(s=>{
+b.append(document.createTextNode(' · PostgreSQL: '+s.database+' · AI: '+s.ai+' · Voice: '+s.voice));
+}).catch(()=>b.append(document.createTextNode(' · Backend unavailable')));
+""",
+            media_type="text/javascript",
+        )
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def frontend(path: str):
+        # Serve only the locally built React bundle; no source, secrets or traversal.
+        if path.startswith(("api/", "auth/", "local/")):
+            return JSONResponse({"error": "Not found"}, 404)
+        dist = (ROOT / "apps/web/dist-local").resolve()
+        target = (dist / path).resolve()
+        if not target.is_relative_to(dist):
+            return Response(status_code=404)
+        if target.is_file() and target.name != "index.html":
+            return FileResponse(target)
+        index = dist / "index.html"
+        if not index.exists():
+            return HTMLResponse("Frontend build missing; run START_QADAM.cmd", 503)
+        html = index.read_text(encoding="utf-8")
+        return HTMLResponse(
+            html.replace("</body>", '<script src="/local/banner.js"></script></body>')
+        )
+
+    return app
