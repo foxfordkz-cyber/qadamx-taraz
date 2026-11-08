@@ -1618,3 +1618,28 @@ tests/test_assistant.py tests/test_drafts.py tests/test_runtime_role.py tests/te
 Run the Windows browser acceptance separately: set QADAM_LOCAL_ACCEPTANCE=1 and run
 `apps/api/.venv/Scripts/python.exe scripts/verify_local_windows.py`. It uses a new
 cluster and restores the user runtime; do not run concurrent PostgreSQL tests.
+
+### 2026-11-08 follow-up: actual local Qwen trial, not enabled
+
+Added reproducible tools/local_compact_eval.py (baseline/bilingual short schema),
+local_compact.py (experimental full DTO through existing extract validation),
+local_assistant_eval.py (seven synthetic fact-selection questions). Only fixed
+loopback Ollama11435 / installed qwen3:0.6b; no cloud keys, DB access or money writes.
+Raw outputs remain in ignored tmp/local-compact*.json and local-assistant-eval.json.
+Short amounts baseline: 3/4 correct; bilingual: 4/4, 0.9–5.4s. Full DTO: 2/4 amount
+matches, incorrect customer inflections/descriptions, mixed payment lost, unknown
+payment case rejected. These are exploratory cases, not held-out model performance.
+Assistant: 4/7 correct; KK receipts/customer/top-debtor selections failed. NO-GO for
+enabling this model. Experimental adapters are not imported by the runtime.
+
+Fixed active local fallback: negated receipts no longer count as payment; negated
+sale does not propose a sale; customer-prefix collisions no longer associate Асқар
+with Асқарбек. 43 focused AI/voice tests and Ruff passed. Guide now lists exact
+Gemini settings, owner authorization, remaining bridge activation and bounded-test
+requirements. No external AI requests. Final Chrome rerun: 2 passed (1.3m),
+including financial SQL/UI checks, text draft, server-facts Assistant and real
+Whisper English-file recognition. No physical RU/KZ microphone acceptance claimed.
+
+Reproduce from apps/api with the owned local Ollama instance running:
+`python -m tools.local_compact_eval`, `python -m tools.local_compact_eval --bilingual`,
+`python -m tools.local_compact`, `python -m tools.local_assistant_eval`.

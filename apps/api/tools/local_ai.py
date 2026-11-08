@@ -72,6 +72,14 @@ def _find_customer(text):
 
 
 def _find_payment(text):
+    # An amount following a negated payment is not evidence of receipt.
+    if re.search(
+        r"\bне\s+(?:получил[аи]?|оплатил[аи]?|заплатил[аи]?)\b|"
+        r"\b(?:төлемеді|алмадым)\b",
+        text,
+        re.I,
+    ):
+        return None, None
     patterns = (
         rf"(?P<evidence>(?P<amount>{AMOUNT_RE})(?:\s+(?:теңге|тенге|тг|₸))?\s+{PAYMENT_VERB})",
         rf"(?P<evidence>{PAYMENT_VERB}\s+(?P<amount>{AMOUNT_RE})(?:\s+(?:теңге|тенге|тг|₸))?)",
@@ -159,6 +167,8 @@ def parse_financial_command(text):
     text = _nfc(text)
     sale = bool(SALE_WORDS.search(text))
     repayment = bool(REPAYMENT_WORDS.search(text))
+    if re.search(r"\bне\s+(?:продал[аи]?|взял[аи]?|вернул[аи]?|погасил[аи]?)\b", text, re.I):
+        sale = repayment = False
     customer = _find_customer(text)
     if repayment and customer is None:
         named_repayment = re.match(rf"\s*(?P<name>{NAME_RE})\s+(?={AMOUNT_RE}\b)", text, re.I)
@@ -393,13 +403,20 @@ def local_facts_answer(question, facts, days, locale, shop):
     actions = []
 
     matches = [
-        fact for fact in debtors
-        if unicodedata.normalize("NFC", fact.label).casefold() in query
+        fact
+        for fact in debtors
+        if re.search(
+            r"(?<!\w)"
+            + re.escape(unicodedata.normalize("NFC", fact.label).casefold())
+            + r"(?:дың|дің|тың|тің|ның|нің)?(?!\w)",
+            query,
+        )
     ]
     if len(matches) > 1:
         return (
             "Клиентті нақтылаңыз: бірнеше сәйкестік табылды."
-            if kk else "Уточните клиента: найдено несколько совпадений.",
+            if kk
+            else "Уточните клиента: найдено несколько совпадений.",
             [AssistantAction(kind="open_debts")],
         )
     matched = matches[0] if matches else None

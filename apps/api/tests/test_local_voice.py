@@ -208,6 +208,27 @@ def _assistant_facts():
     return facts
 
 
+def test_local_rules_do_not_treat_negated_payment_as_receipt(tmp_path):
+    result = asyncio.run(
+        extract(LocalRuleProvider(tmp_path), text="Продал Марату за 7000, не получил 3000")
+    )
+    assert result.received_minor is None
+    assert "received_minor" in result.uncertain_fields
+    result = asyncio.run(extract(LocalRuleProvider(tmp_path), text="Не продал Марату за 7000"))
+    assert result.kind == "unknown"
+
+
+def test_local_facts_do_not_match_customer_name_prefix():
+    from tools.local_ai import local_facts_answer
+
+    facts = _assistant_facts()
+    facts.append(
+        AssistantFact(key="debtor", label="Асқарбек", value_minor=20000, customer_id=uuid4())
+    )
+    answer, _ = local_facts_answer("Асқарбектің қарызы қанша?", facts, 7, "kk", "Test")
+    assert "200 ₸" in answer and "нақтылаңыз" not in answer
+
+
 def test_local_facts_respect_kazakh_period_and_ambiguous_customer():
     from tools.local_ai import local_facts_answer
 
