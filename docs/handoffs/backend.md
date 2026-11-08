@@ -1580,3 +1580,41 @@ acceptance. API role policies trust the existing verified JWT/tenant predicates;
 they are not per-user DB RLS. Separate owner approval, secured role creation,
 inventory and staging-only application of SQL are still required for cloud use.
 Run `uv run pytest tests/test_runtime_role.py -q` with fresh disposable *_test DBs.
+
+## 2026-11-08 — local voice and facts acceptance
+
+Local-only entrypoint now wires the existing Whisper installation to explicit
+RU/KK rule extraction and a read-only server-facts assistant. These are not an LLM
+or live Gemini evidence. Unknown payment remains null; ambiguous matching debtor
+names require clarification. Kazakh receipt questions with an explicit period use
+period receipts, not today's receipts. Existing draft validation, membership and
+user confirmation remain authoritative. No cloud entrypoint/ledger changes.
+
+Modified modules: tools/local_ai.py, tools/local_app.py, test_local_voice.py;
+browser acceptance persistent-local.acceptance.ts; ESLint excludes built dist-local.
+QADAM_LOCAL_START_GUIDE.md describes the current mode and cloud activation blockers.
+Stored key was inspected only for presence. AI_MODEL empty, ASSISTANT_ENABLED=false,
+AI_FALLBACK_OPENAI=false; external AI requests: 0. Conditional authorization is
+at most 3 Gemini requests / $0.10 with synthetic data, pending actual confirmation
+of eligible account and key-owner permission. No OpenAI requests are authorized.
+
+Validation: 110 passed using scripts/verify_local_postgres.py against fresh
+qadam_final_1794120546193498800_test (real PostgreSQL; synthetic JWT/JWKS/provider
+fixtures where declared). 52 web assistant/registration tests passed; typecheck,
+build, ESLint and focused Ruff passed. First PostgreSQL run was interrupted by
+overlapping cluster lifecycle tests; final run was sequential. First Chrome run
+confirmed ledger SQL/dashboard 4200/2200/2000 and facts answer, then failed on an
+ambiguous close-button locator; locator corrected and full browser rerun required.
+Final Chrome rerun: 2 passed (1.6m), real isolated app/PostgreSQL without request
+interception. Financial lifecycle, SQL/dashboard, tenant isolation, full restart,
+research, facts assistant and text draft 5000/2000 passed. Real Whisper recognized
+the public JFK English audio file into a visible browser draft without money writes.
+Evidence: apps/web/test-results/persistent-local.acceptanc-*/ (ignored locally).
+Physical RU/KZ microphone acceptance and external LLM quality remain unverified.
+
+Reproduce PostgreSQL from root: `apps/api/.venv/Scripts/python.exe
+scripts/verify_local_postgres.py tests/test_local_voice.py tests/test_ai.py
+tests/test_assistant.py tests/test_drafts.py tests/test_runtime_role.py tests/test_ledger.py`.
+Run the Windows browser acceptance separately: set QADAM_LOCAL_ACCEPTANCE=1 and run
+`apps/api/.venv/Scripts/python.exe scripts/verify_local_windows.py`. It uses a new
+cluster and restores the user runtime; do not run concurrent PostgreSQL tests.

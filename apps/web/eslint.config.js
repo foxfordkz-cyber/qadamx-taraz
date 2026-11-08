@@ -7,6 +7,7 @@ export default tseslint.config(
   {
     ignores: [
       "dist/**",
+      "dist-local/**",
       "coverage/**",
       "playwright-report/**",
       "test-results/**",

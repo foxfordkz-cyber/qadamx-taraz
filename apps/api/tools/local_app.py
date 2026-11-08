@@ -51,13 +51,7 @@ def local_app(home: Path):
         livestock_demo_mode=False,
     )
     app = create_app(settings)
-    cloud_configured = (
-        bool(settings.openai_api_key and settings.openai_model)
-        if settings.ai_provider == "openai"
-        else bool(settings.ai_api_key and settings.ai_model)
-    )
-    speech_only = False
-    hybrid_voice = False
+    local_rules = False
     local_config = home / "local-ai.json"
     if local_config.is_file():
         voice = json.loads(local_config.read_text(encoding="utf-8"))
@@ -66,14 +60,13 @@ def local_app(home: Path):
             and (home / "asr-venv/Scripts/python.exe").is_file()
             and (home / "models/whisper-base/model.bin").is_file()
         ):
-            from tools.local_ai import SpeechOnlyProvider, WhisperExtractionProvider
+            from tools.local_ai import LocalFactsAssistant, LocalRuleProvider
 
-            if cloud_configured:
-                app.state.ai = WhisperExtractionProvider(home, app.state.ai)
-                hybrid_voice = True
-            else:
-                app.state.ai = SpeechOnlyProvider(home)
-                speech_only = True
+            # Local mode never activates a stored external key implicitly. Voice
+            # stays on-device and the assistant only words server-calculated facts.
+            app.state.ai = LocalRuleProvider(home)
+            app.state.assistant = LocalFactsAssistant(settings)
+            local_rules = True
     store = IdentityStore(home)
     app.state.verifier = PersistentVerifier(settings, store)
     app.state.local_store = store
@@ -200,20 +193,28 @@ def local_app(home: Path):
                 backend="READY",
                 database=db_status,
                 auth=auth_status,
-                ai="CONFIGURED_NOT_LIVE_VERIFIED" if configured else "NOT CONFIGURED",
+                ai=(
+                    "LOCAL RULE EXTRACTION - EXTERNAL PROVIDER DISABLED"
+                    if local_rules
+                    else "CONFIGURED_NOT_LIVE_VERIFIED"
+                    if configured
+                    else "NOT CONFIGURED"
+                ),
                 voice=(
-                    "LOCAL WHISPER + CLOUD EXTRACTION - NOT LIVE VERIFIED"
-                    if hybrid_voice
-                    else "LOCAL ASR ONLY - Whisper base - manual amounts"
-                    if speech_only
+                    "LOCAL WHISPER + RU/KK RULE EXTRACTION"
+                    if local_rules
                     else "CONFIGURED_NOT_LIVE_VERIFIED"
                     if configured
                     and (settings.ai_provider == "gemini" or settings.openai_transcription_model)
                     else "NOT CONFIGURED"
                 ),
-                assistant="ENABLED"
-                if settings.assistant_enabled and configured
-                else "NOT CONFIGURED",
+                assistant=(
+                    "LOCAL SERVER FACTS ONLY"
+                    if local_rules
+                    else "ENABLED"
+                    if settings.assistant_enabled and configured
+                    else "NOT CONFIGURED"
+                ),
             ),
             status_code=200 if db_status == auth_status == "READY" else 503,
         )
@@ -244,11 +245,11 @@ a.textContent='LOCAL DEVELOPMENT · Локальный аккаунт / диаг
 document.body.prepend(b);
 fetch('/local/status').then(r=>r.json()).then(s=>{
 b.append(document.createTextNode(' · PostgreSQL: '+s.database+' · AI: '+s.ai+' · Voice: '+s.voice));
-if(s.voice.startsWith('LOCAL ASR ONLY')){
+if(s.voice.startsWith('LOCAL WHISPER')){
 const note=document.createElement('p');
-note.textContent='Голос → текст бесплатно на ноутбуке. '+
-'Суммы, оплату, клиента и тип операции заполните вручную. '+
-'Дауыс → мәтін: сомалар мен клиентті өзіңіз толтырыңыз.';
+note.textContent='Локально: Whisper распознаёт речь, RU/KZ правила заполняют черновик. '+
+'Проверьте каждое поле перед сохранением. Помощник отвечает только по фактам PostgreSQL. '+
+'Сыртқы AI өшірулі; сақтау тек сіз растағаннан кейін.';
 b.append(note);}
 }).catch(()=>b.append(document.createTextNode(' · Backend unavailable')));
 """,

@@ -7,19 +7,241 @@ ledger/session/DB access, tool calls, remote fallback or automatic model downloa
 import asyncio
 import json
 import os
+import re
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 import httpx
 
+from app.assistant_schemas import AssistantAction
 from app.errors import APIError
+from app.services import assistant as assistant_service
 from app.services.ai import SYSTEM_PROMPT, Extraction
 from app.services.assistant_structured import INSTRUCTIONS, OUTPUT_SCHEMA
+from app.services.extraction_grounding import SCALES, SMALL, money_from_quote
 from app.services.strict_json import strict_json_object
 
 OLLAMA = "http://127.0.0.1:11435"
 MODEL = "qwen3:0.6b"
+
+WORD_AMOUNT = sorted({*SMALL, *SCALES, "жүз", "жарым"}, key=len, reverse=True)
+WORD_AMOUNT_RE = "(?:" + "|".join(map(re.escape, WORD_AMOUNT)) + ")"
+DIGIT_AMOUNT_RE = r"\d+(?:[ \u00a0\u202f]\d{3})*(?:[.,]\d{1,2})?"
+AMOUNT_RE = rf"(?:{DIGIT_AMOUNT_RE}|{WORD_AMOUNT_RE}(?:\s+{WORD_AMOUNT_RE}){{0,4}})"
+NAME_RE = r"[^\W\d_]{2,40}(?:[-'][^\W\d_]{1,40})?"
+
+SALE_WORDS = re.compile(
+    r"\b(?:саттым|сатты|сатылды|бердім|берді|продал[аи]?|продажа|взял[аи]?)\b",
+    re.I,
+)
+REPAYMENT_WORDS = re.compile(
+    r"\b(?:қайтарды|қайтардым|өтеді|өтедім|погасил[аи]?|вернул[аи]?|доплатил[аи]?)\b",
+    re.I,
+)
+PAYMENT_VERB = (
+    r"(?:төледі|төледім|оплатил[аи]?|заплатил[аи]?|получил[аи]?|"
+    r"внес[л]?[аи]?|берді|бердім)"
+)
+
+
+def _nfc(text):
+    return unicodedata.normalize("NFC", text).strip()
+
+
+def _amount(quote):
+    return money_from_quote(quote)
+
+
+def _find_customer(text):
+    # Kazakh dative endings identify a spoken customer without guessing an ID.
+    for match in re.finditer(rf"\b(?P<name>{NAME_RE}?)(?:ға|ге|қа|ке)\b", text, re.I):
+        name = match.group("name")
+        if name.casefold() not in {"тең", "тен", "қарыз", "сату", "төлеу"}:
+            return name
+    patterns = (
+        rf"\b(?P<name>{NAME_RE})\s+(?:взял[аи]?)\b",
+        rf"\b(?:продал[аи]?|дал[аи]?)\s+(?P<name>{NAME_RE})\b",
+    )
+    for pattern in patterns:
+        match = re.search(pattern, text, re.I)
+        if match:
+            return match.group("name")
+    return None
+
+
+def _find_payment(text):
+    patterns = (
+        rf"(?P<evidence>(?P<amount>{AMOUNT_RE})(?:\s+(?:теңге|тенге|тг|₸))?\s+{PAYMENT_VERB})",
+        rf"(?P<evidence>{PAYMENT_VERB}\s+(?P<amount>{AMOUNT_RE})(?:\s+(?:теңге|тенге|тг|₸))?)",
+    )
+    for pattern in patterns:
+        match = re.search(pattern, text, re.I)
+        if match and _amount(match.group("amount")) is not None:
+            return _amount(match.group("amount")), match.group("evidence")
+    if re.search(
+        r"\b(?:оплатил[аи]?|заплатил[аи]?|төледі|төленді)\s+(?:сразу\s+)?"
+        r"(?:полностью|все|толықтай|толығымен|түгел)\b|"
+        r"\b(?:полностью|все|толықтай|толығымен|түгел)\s+"
+        r"(?:оплатил[аи]?|заплатил[аи]?|төледі|төленді)\b",
+        text,
+        re.I,
+    ):
+        match = re.search(
+            r"(?:оплатил[аи]?|заплатил[аи]?|төледі|төленді|полностью|все|"
+            r"толықтай|толығымен|түгел)(?:\s+(?:сразу|полностью|все|толықтай|"
+            r"толығымен|түгел|оплатил[аи]?|заплатил[аи]?|төледі|төленді)){0,2}",
+            text,
+            re.I,
+        )
+        return "full", match.group(0)
+    if re.search(
+        r"\b(?:все|полностью)\s+в\s+долг\b|\b(?:бәрі|толығымен)\s+қарызға\b|"
+        r"\b(?:ничего\s+не\s+(?:оплатил[аи]?|заплатил[аи]?)|ештеңе\s+төлемеді)\b",
+        text,
+        re.I,
+    ):
+        match = re.search(
+            r"(?:все|полностью)\s+в\s+долг|(?:бәрі|толығымен)\s+қарызға|"
+            r"ничего\s+не\s+(?:оплатил[аи]?|заплатил[аи]?)|ештеңе\s+төлемеді",
+            text,
+            re.I,
+        )
+        return 0, match.group(0)
+    return None, None
+
+
+def _find_total(text, payment_evidence):
+    spans = []
+    if payment_evidence:
+        spans = [(m.start(), m.end()) for m in re.finditer(re.escape(payment_evidence), text)]
+    patterns = (
+        rf"\b(?:на|за)\s+(?P<amount>{AMOUNT_RE})",
+        rf"(?P<amount>{AMOUNT_RE})(?=\s*(?:теңге(?:ге)?|тенге|тг|₸|-\s*(?:ға|ге|қа|ке))\b)",
+        rf"\b(?:продажа|сатылым)\s+(?P<amount>{AMOUNT_RE})",
+    )
+    for pattern in patterns:
+        for match in re.finditer(pattern, text, re.I):
+            if any(start <= match.start("amount") < end for start, end in spans):
+                continue
+            quote = match.group("amount")
+            if _amount(quote) is not None:
+                return _amount(quote), quote
+    # Conservative fallback: exactly two amounts means the non-payment amount is total.
+    candidates = []
+    for match in re.finditer(AMOUNT_RE, text, re.I):
+        if any(start <= match.start() < end for start, end in spans):
+            continue
+        value = _amount(match.group(0))
+        if value is not None:
+            candidates.append((value, match.group(0)))
+    return candidates[0] if len(candidates) == 1 else (None, None)
+
+
+def _description(text):
+    match = re.search(
+        r"\b(тауар(?:лар)?|товар(?:ы|ов)?|платье|киім|одежд[ау]|азық-түлік|продукт(?:ы|ов)?)\b",
+        text,
+        re.I,
+    )
+    return match.group(1) if match else None
+
+
+def parse_financial_command(text):
+    """Conservative local RU/KK parser for one proposed transaction.
+
+    This is intentionally described as rules, not an ML model. It never queries a
+    database, chooses an ID or writes money; the normal draft and confirmation
+    boundaries remain authoritative.
+    """
+
+    text = _nfc(text)
+    sale = bool(SALE_WORDS.search(text))
+    repayment = bool(REPAYMENT_WORDS.search(text))
+    customer = _find_customer(text)
+    if repayment and customer is None:
+        named_repayment = re.match(rf"\s*(?P<name>{NAME_RE})\s+(?={AMOUNT_RE}\b)", text, re.I)
+        if named_repayment:
+            customer = named_repayment.group("name")
+    description = _description(text)
+    uncertain = []
+    if sale == repayment:  # neither or two transaction kinds
+        return Extraction(
+            transcript=text,
+            kind="unknown",
+            customer_query=customer,
+            description=description,
+            total_minor=None,
+            received_minor=None,
+            amount_minor=None,
+            payment_status="unknown",
+            total_evidence=None,
+            payment_evidence=None,
+            amount_evidence=None,
+            uncertain_fields=["kind"],
+        )
+    if repayment:
+        amounts = [
+            (match.group(0), _amount(match.group(0)))
+            for match in re.finditer(AMOUNT_RE, text, re.I)
+            if _amount(match.group(0)) is not None
+        ]
+        amount_quote, amount = amounts[0] if len(amounts) == 1 else (None, None)
+        if amount is None:
+            uncertain.append("amount_minor")
+        if customer is None:
+            uncertain.append("customer_query")
+        if description is None:
+            uncertain.append("description")
+        return Extraction(
+            transcript=text,
+            kind="repayment",
+            customer_query=customer,
+            description=description,
+            total_minor=None,
+            received_minor=None,
+            amount_minor=amount,
+            payment_status="unknown",
+            total_evidence=None,
+            payment_evidence=None,
+            amount_evidence=amount_quote,
+            uncertain_fields=uncertain,
+        )
+
+    paid, payment_evidence = _find_payment(text)
+    total, total_evidence = _find_total(text, payment_evidence)
+    if total is None:
+        uncertain.append("total_minor")
+    if paid == "full":
+        paid = total
+        status = "paid" if total is not None else "unknown"
+    elif paid is None:
+        status = "unknown"
+        uncertain.append("received_minor")
+    elif total is not None and paid > total:
+        paid, status = None, "unknown"
+        uncertain.append("received_minor")
+    else:
+        status = "debt" if paid == 0 else "paid" if paid == total else "partial"
+    if customer is None:
+        uncertain.append("customer_query")
+    if description is None:
+        uncertain.append("description")
+    return Extraction(
+        transcript=text,
+        kind="sale",
+        customer_query=customer,
+        description=description,
+        total_minor=total,
+        received_minor=paid,
+        amount_minor=None,
+        payment_status=status,
+        total_evidence=total_evidence,
+        payment_evidence=payment_evidence,
+        amount_evidence=None,
+        uncertain_fields=uncertain,
+    )
 
 
 class LocalProvider:
@@ -147,6 +369,102 @@ class SpeechOnlyProvider(LocalProvider):
                 "description",
             ],
         ).model_dump_json()
+
+
+class LocalRuleProvider(LocalProvider):
+    """Offline Whisper/text -> conservative parser; never presented as an LLM."""
+
+    async def generate(self, *, text, audio, locale, retry):
+        if audio is not None:
+            async with self.lock:
+                text = await self.transcribe(audio, locale)
+        if not isinstance(text, str) or not text.strip():
+            raise APIError(422, "AI_INVALID_INPUT", "Text or audio is required")
+        return parse_financial_command(text).model_dump_json()
+
+
+def local_facts_answer(question, facts, days, locale, shop):
+    """Answer narrow intents from authoritative facts, without a model call."""
+
+    kk = locale == "kk"
+    query = unicodedata.normalize("NFC", question).casefold().replace("ё", "е")
+    by_key = {fact.key: fact for fact in facts if fact.key != "debtor"}
+    debtors = [fact for fact in facts if fact.key == "debtor"]
+    actions = []
+
+    matches = [
+        fact for fact in debtors
+        if unicodedata.normalize("NFC", fact.label).casefold() in query
+    ]
+    if len(matches) > 1:
+        return (
+            "Клиентті нақтылаңыз: бірнеше сәйкестік табылды."
+            if kk else "Уточните клиента: найдено несколько совпадений.",
+            [AssistantAction(kind="open_debts")],
+        )
+    matched = matches[0] if matches else None
+    if matched:
+        answer = (
+            f"{matched.label} қарызы — {assistant_service.tenge(matched.value_minor)}."
+            if kk
+            else f"Долг клиента {matched.label} — {assistant_service.tenge(matched.value_minor)}."
+        )
+        actions.append(AssistantAction(kind="open_debts"))
+        return answer, actions
+
+    debt_question = any(word in query for word in ("қарыз", "долж", "долг"))
+    who_question = any(word in query for word in ("кім", "кто", "больше", "көп"))
+    if debt_question and who_question:
+        if debtors:
+            top = debtors[0]
+            answer = (
+                f"Ең көп қарыз — {top.label}: {assistant_service.tenge(top.value_minor)}."
+                if kk
+                else f"Больше всего должен {top.label}: {assistant_service.tenge(top.value_minor)}."
+            )
+        else:
+            answer = "Қазір ешкім қарыз емес." if kk else "Сейчас никто не должен."
+        actions.append(AssistantAction(kind="open_debts"))
+        return answer, actions
+
+    today = any(word in query for word in ("бүгін", "сегодня"))
+    sales = any(word in query for word in ("сат", "прод"))
+    receipts = any(word in query for word in ("түсті", "түсім", "получ", "поступ"))
+    if today and sales:
+        amount = by_key["today_sales"].value_minor
+        return (
+            f"Бүгінгі сатылым — {assistant_service.tenge(amount)}."
+            if kk
+            else f"Продажи сегодня — {assistant_service.tenge(amount)}.",
+            [AssistantAction(kind="open_history")],
+        )
+    if receipts:
+        explicit_period = bool(re.search(r"\b(?:күн|дней|дня|недел|апта)", query))
+        key = "today_receipts" if today or (kk and not explicit_period) else "receipts"
+        amount = by_key[key].value_minor
+        return (
+            f"Бүгін түскен ақша — {assistant_service.tenge(amount)}."
+            if key == "today_receipts" and kk
+            else f"Поступления сегодня — {assistant_service.tenge(amount)}."
+            if key == "today_receipts"
+            else f"Соңғы {days} күндегі түсім — {assistant_service.tenge(amount)}."
+            if kk
+            else f"Поступления за последние {days} дней — {assistant_service.tenge(amount)}.",
+            [AssistantAction(kind="open_analytics")],
+        )
+    return assistant_service.fallback(question, facts, days, locale, shop)
+
+
+class LocalFactsAssistant(assistant_service.Assistant):
+    """Read-only local assistant; its response source remains `facts`, never `ai`."""
+
+    def __init__(self, settings):
+        super().__init__(settings)
+        self.enabled = True
+
+    async def answer(self, *, question, facts, days, locale, shop):
+        answer, actions = local_facts_answer(question, facts, days, locale, shop)
+        return answer, actions, "facts"
 
 
 class WhisperExtractionProvider(LocalProvider):

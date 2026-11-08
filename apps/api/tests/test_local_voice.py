@@ -1,14 +1,22 @@
 """Offline boundary tests, not evidence of physical microphone recognition."""
 
 import asyncio
+from types import SimpleNamespace
 from unittest.mock import AsyncMock
+from uuid import uuid4
 
 import httpx
 import pytest
 
+from app.assistant_schemas import AssistantFact
 from app.errors import APIError
 from app.services.ai import extract
-from tools.local_ai import LocalProvider, SpeechOnlyProvider
+from tools.local_ai import (
+    LocalFactsAssistant,
+    LocalProvider,
+    LocalRuleProvider,
+    SpeechOnlyProvider,
+)
 
 
 def test_speech_only_never_invents_transaction_fields(tmp_path, monkeypatch):
@@ -112,3 +120,128 @@ def test_whisper_failure_never_calls_cloud(tmp_path):
     with pytest.raises(APIError):
         asyncio.run(extract(bridge, audio=b"unit-audio"))
     cloud.generate.assert_not_awaited()
+
+
+@pytest.mark.parametrize(
+    ("text", "customer", "total", "received"),
+    [
+        ("Асқарға 5000 теңгеге саттым, 2000 төледі", "Асқар", 500000, 200000),
+        ("Марат взял на 7000, заплатил 3000", "Марат", 700000, 300000),
+        ("Асанға 4500-ге бердім, 1500 оплатил", "Асан", 450000, 150000),
+        (
+            "Асқарға үш мың теңгеге тауар бердім, мыңын төледі",
+            "Асқар",
+            300000,
+            100000,
+        ),
+    ],
+)
+def test_local_rules_extract_supported_ru_kk_sales(tmp_path, text, customer, total, received):
+    result = asyncio.run(extract(LocalRuleProvider(tmp_path), text=text, locale="auto"))
+    assert result.kind == "sale"
+    assert result.customer_query == customer
+    assert (result.total_minor, result.received_minor) == (total, received)
+    assert result.payment_status == "partial"
+
+
+def test_local_rules_keep_unknown_payment_and_contradictions_for_confirmation(tmp_path):
+    missing = asyncio.run(
+        extract(
+            LocalRuleProvider(tmp_path),
+            text="Ерланға екі мың теңгеге саттым, остальное потом",
+            locale="auto",
+        )
+    )
+    assert missing.kind == "sale"
+    assert missing.total_minor == 200000
+    assert missing.received_minor is None
+    assert missing.payment_status == "unknown"
+    assert "received_minor" in missing.uncertain_fields
+
+    conflict = asyncio.run(
+        extract(
+            LocalRuleProvider(tmp_path),
+            text="Марат взял на 3000, заплатил 7000",
+            locale="ru",
+        )
+    )
+    assert conflict.total_minor == 300000
+    assert conflict.received_minor is None
+    assert "received_minor" in conflict.uncertain_fields
+
+
+def test_local_rules_prepare_repayment_but_never_choose_a_debt(tmp_path):
+    result = asyncio.run(
+        extract(
+            LocalRuleProvider(tmp_path),
+            text="Асқар 500 теңге қайтарды",
+            locale="kk",
+        )
+    )
+    assert result.kind == "repayment"
+    assert result.customer_query == "Асқар"
+    assert result.amount_minor == 50000
+    assert result.total_minor is result.received_minor is None
+
+
+def _assistant_facts():
+    values = {
+        "sales": 700000,
+        "sales_previous": 0,
+        "sales_change": 700000,
+        "receipts": 300000,
+        "outstanding": 400000,
+        "today_sales": 700000,
+        "today_receipts": 300000,
+    }
+    facts = [AssistantFact(key=key, label=key, value_minor=value) for key, value in values.items()]
+    facts += [
+        AssistantFact(key="debtors", label="debtors", count=1),
+        AssistantFact(key="sales_count", label="sales_count", count=1),
+        AssistantFact(
+            key="debtor",
+            label="Асқар",
+            value_minor=400000,
+            customer_id=uuid4(),
+        ),
+    ]
+    return facts
+
+
+def test_local_facts_respect_kazakh_period_and_ambiguous_customer():
+    from tools.local_ai import local_facts_answer
+
+    facts = _assistant_facts()
+    next(f for f in facts if f.key == "today_receipts").value_minor = 10000
+    answer, _ = local_facts_answer("Соңғы жеті күнде қанша ақша түсті?", facts, 7, "kk", "Test")
+    assert "3 000" in answer and "7" in answer and "Бүгін" not in answer
+    facts.append(AssistantFact(key="debtor", label="Асқар", value_minor=10000, customer_id=uuid4()))
+    answer, _ = local_facts_answer("Асқар қанша қарыз?", facts, 7, "kk", "Test")
+    assert "нақтылаңыз" in answer
+    assert "4 000" not in answer
+
+
+@pytest.mark.parametrize(
+    ("question", "locale", "expected"),
+    [
+        ("Бүгін қанша саттым?", "kk", "7 000"),
+        ("Қанша ақша түсті?", "kk", "3 000"),
+        ("Асқардың қарызы қанша?", "kk", "4 000"),
+        ("Кімнің қарызы көп?", "kk", "Асқар"),
+    ],
+)
+def test_local_assistant_answers_only_from_server_facts(question, locale, expected):
+    service = LocalFactsAssistant(
+        SimpleNamespace(assistant_enabled=False, assistant_daily_limit=10, ai_provider="gemini")
+    )
+    answer, _actions, source = asyncio.run(
+        service.answer(
+            question=question,
+            facts=_assistant_facts(),
+            days=7,
+            locale=locale,
+            shop="Local shop",
+        )
+    )
+    assert expected in answer
+    assert source == "facts"

@@ -92,14 +92,25 @@ test("persistent local owner: UI financial lifecycle, SQL, tenant isolation, ful
     .click();
   await expect(form).not.toBeVisible();
   await navigateSeller(page, "sale");
+  const command = "Асқарға 3000 теңгеге тауар саттым, 1000 төледі";
+  await page.getByLabel("Текст для AI", { exact: true }).fill(command);
+  const draftPromise = page.waitForResponse(
+    (r) => r.request().method() === "POST" && r.url().endsWith("/drafts"),
+  );
   await page
-    .getByRole("button", { name: "Заполнить вручную", exact: true })
+    .getByRole("button", { name: "Подготовить черновик", exact: true })
     .click();
-  await page
-    .getByLabel("Описание", { exact: true })
-    .fill("Локальная проверка · учебный товар");
-  await page.getByLabel("Сумма продажи, ₸", { exact: true }).fill("3000");
-  await page.getByLabel("Получено, ₸", { exact: true }).fill("1000");
+  expect((await draftPromise).status()).toBe(200);
+  await expect(page.getByRole("blockquote")).toHaveText(command);
+  await expect(page.getByLabel("Описание", { exact: true })).toHaveValue(
+    "тауар",
+  );
+  await expect(
+    page.getByLabel("Сумма продажи, ₸", { exact: true }),
+  ).toHaveValue("3000");
+  await expect(page.getByLabel("Получено, ₸", { exact: true })).toHaveValue(
+    "1000",
+  );
   await page
     .getByRole("button", { name: "Выбрать клиента", exact: true })
     .click();
@@ -247,6 +258,22 @@ with create_engine(c['database_url']).connect() as db:
       value,
     );
   }
+  await page.getByRole("button", { name: /Спросите Qadam/ }).click();
+  const assistantDialog = page.getByRole("dialog", { name: "Спросите Qadam" });
+  await assistantDialog
+    .getByLabel("Ваш вопрос")
+    .fill("Сколько продал сегодня?");
+  await assistantDialog
+    .getByRole("button", { name: "Спросить", exact: true })
+    .click();
+  await expect(
+    assistantDialog.getByText(/Продажи сегодня — 4 200 ₸/),
+  ).toBeVisible();
+  await expect(assistantDialog.getByText("По данным сервера")).toBeVisible();
+  await assistantDialog
+    .getByRole("button", { name: "Закрыть", exact: true })
+    .first()
+    .click();
   const assistant = await request.post(
     `${origin}/api/v1/businesses/${business.id}/assistant`,
     {
@@ -254,8 +281,8 @@ with create_engine(c['database_url']).connect() as db:
       data: { question: "Как дела?", locale: "ru", days: 7, ai: false },
     },
   );
-  expect(assistant.status()).toBe(404);
-  expect((await assistant.json()).error.code).toBe("ASSISTANT_DISABLED");
+  expect(assistant.status()).toBe(200);
+  expect((await assistant.json()).source).toBe("facts");
   const other = await request.post(`${origin}/auth/v1/signup`, {
     data: { email: `other-${randomUUID()}@qadam.local`, password },
   });
@@ -409,7 +436,20 @@ with create_engine(c['database_url']).connect() as db:
   await page
     .getByRole("button", { name: "Подготовить черновик", exact: true })
     .click();
-  expect((await unavailable).status()).toBe(503);
+  const extraction = await unavailable;
+  expect(extraction.status()).toBe(200);
+  expect(await extraction.json()).toMatchObject({
+    kind: "sale",
+    customer_query: "Асқар",
+    total_minor: 500000,
+    received_minor: 200000,
+  });
+  await expect(
+    page.getByLabel("Сумма продажи, ₸", { exact: true }),
+  ).toHaveValue("5000");
+  await expect(page.getByLabel("Получено, ₸", { exact: true })).toHaveValue(
+    "2000",
+  );
   await expect(
     page.getByRole("button", { name: "Заполнить вручную", exact: true }),
   ).toBeEnabled();
@@ -446,7 +486,7 @@ test("local Whisper public audio: actual model to browser draft, no automatic mo
   };
   await expect(page.locator(".app-shell")).toBeVisible();
   await navigateSeller(page, "sale");
-  await expect(page.getByText(/Голос → текст бесплатно/)).toBeVisible();
+  await expect(page.getByText(/Локально: Whisper/)).toBeVisible();
   const sample = join(
     process.env.LOCALAPPDATA!,
     "QadamX-local/models/jfk-public-sample.wav",
