@@ -73,6 +73,41 @@ def settings(**changes):
     )
 
 
+@pytest.mark.parametrize("model_name", ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-2.5-flash"])
+def test_gemini_fact_selection_has_bounded_thinking_and_no_retries(monkeypatch, model_name):
+    from app.services.assistant import ask_gemini
+
+    requests = []
+    client_type = httpx.AsyncClient
+
+    def reply(request):
+        requests.append(request)
+        body = json.loads(request.content)
+        config = body["generationConfig"]
+        assert config["maxOutputTokens"] == 1024
+        assert config["responseMimeType"] == "application/json"
+        assert "tools" not in body
+        if model_name in {"gemini-3.6-flash", "gemini-3.8-flash"}:
+            assert config["thinkingConfig"] == {"thinkingLevel": "low"}
+        else:
+            assert "thinkingConfig" not in config
+        assert request.headers["x-goog-api-key"] == "synthetic-unit-key"
+        assert "synthetic-unit-key" not in str(request.url)
+        return httpx.Response(503, json={"error": {"message": "Synthetic unavailable"}})
+
+    def client(**kwargs):
+        assert kwargs["timeout"] == 20
+        assert kwargs["follow_redirects"] is False
+        return client_type(transport=httpx.MockTransport(reply), **kwargs)
+
+    monkeypatch.setattr(httpx, "AsyncClient", client)
+    with pytest.raises(httpx.HTTPStatusError):
+        asyncio.run(
+            ask_gemini(settings(ai_model=model_name, ai_api_key="synthetic-unit-key"), "{}")
+        )
+    assert len(requests) == 1
+
+
 def stub(raw=None, error=None, calls=None):
     async def generate(_settings, payload):
         if calls is not None:

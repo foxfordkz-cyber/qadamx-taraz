@@ -15,7 +15,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     home = Path(os.environ["LOCALAPPDATA"]) / "QadamX-local"
+    if os.environ.get("QADAM_ACCEPTANCE_HOME"):
+        home = Path(os.environ["QADAM_ACCEPTANCE_HOME"]).resolve()
+        if not home.is_relative_to((ROOT / "tmp").resolve()):
+            raise RuntimeError(
+                "Acceptance configuration must stay in the checkout's tmp"
+            )
     cfg = json.loads((home / "runtime.json").read_text())
+    if cfg.get("mode") != "QADAM_LOCAL_DEVELOPMENT":
+        raise RuntimeError("Refusing non-local configuration")
     url = make_url(cfg["database_url"])
     if (url.host, url.port, url.database) != ("127.0.0.1", 55445, "qadam_local"):
         raise RuntimeError("Refusing unknown/shared cluster")
@@ -28,7 +36,9 @@ def main():
     print("New isolated empty test database:", name, flush=True)
     env = {
         **os.environ,
-        "TEST_DATABASE_URL": url.set(database=name).render_as_string(hide_password=False),
+        "TEST_DATABASE_URL": url.set(database=name).render_as_string(
+            hide_password=False
+        ),
         # Fixture compares names with this sentinel; it never connects to it.
         "DATABASE_URL": "postgresql+psycopg://unused:unused@127.0.0.1:1/never_connect",
     }
@@ -44,6 +54,7 @@ def main():
             str(ROOT / "tmp" / ("local-pg-" + stamp)),
             "--junitxml=" + str(ROOT / "tmp" / ("local-pg-" + stamp + ".xml")),
         ],
+        check=False,
         cwd=ROOT / "apps/api",
         env=env,
     ).returncode

@@ -210,6 +210,15 @@ async def ask_openai(settings, payload):
 async def ask_gemini(settings, payload):
     if not settings.ai_api_key or not settings.ai_model:
         raise APIError(503, "AI_UNAVAILABLE", "AI is not configured")
+    generation_config = {
+        "temperature": 0.2,
+        "maxOutputTokens": 1024,
+        "responseMimeType": "application/json",
+        "responseJsonSchema": OUTPUT_SCHEMA,
+    }
+    if settings.ai_model in {"gemini-3.6-flash", "gemini-3.8-flash"}:
+        # Fact selection needs the same bounded thinking as transaction extraction.
+        generation_config["thinkingConfig"] = {"thinkingLevel": "low"}
     with ai_stage("provider_http") as diagnostic:
         diagnostic.provider, diagnostic.model = "gemini", settings.ai_model
         diagnostic.input_chars = len(payload)
@@ -221,12 +230,7 @@ async def ask_gemini(settings, payload):
                 json={
                     "systemInstruction": {"parts": [{"text": INSTRUCTIONS}]},
                     "contents": [{"role": "user", "parts": [{"text": payload}]}],
-                    "generationConfig": {
-                        "temperature": 0.2,
-                        "maxOutputTokens": 1024,
-                        "responseMimeType": "application/json",
-                        "responseJsonSchema": OUTPUT_SCHEMA,
-                    },
+                    "generationConfig": generation_config,
                 },
             )
         diagnostic.provider_status = response.status_code

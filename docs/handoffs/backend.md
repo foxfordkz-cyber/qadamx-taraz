@@ -1643,3 +1643,39 @@ Whisper English-file recognition. No physical RU/KZ microphone acceptance claime
 Reproduce from apps/api with the owned local Ollama instance running:
 `python -m tools.local_compact_eval`, `python -m tools.local_compact_eval --bilingual`,
 `python -m tools.local_compact`, `python -m tools.local_assistant_eval`.
+
+## 2026-11-15 — real Gemini, bounded synthetic local acceptance
+
+tools/local_cloud.py and explicit gemini_acceptance mode wire the existing local
+Whisper bridge and real Assistant. Only a separate acceptance home under ignored
+tmp is eligible; ordinary user's Auth/ledger/config and production are unchanged.
+Shared durable grant reserves before requests; failures/concurrency/restart cannot
+renew it. Raw audio stays local, transcript alone goes to Gemini, no provider fallback
+or paid parsing retry. START/STOP/CHECK_QADAM_AI_TEST.cmd preserve this separate runtime.
+Assistant Flash adapters use bounded thinking. Verified model: gemini-3.5-flash-lite.
+
+Live batches: first3 failed (2.5Flash404;3.8Flash extraction25s and Assistant60s
+timeouts). Second3: metadata200, KK extractionАсқар/5000/2000 PASS2.3s, browser
+Assistant with actual synthetic PostgreSQL4200/2200 PASS in KK (46.4s browser test).
+Third owner grant10/$0.30: four used (two audio extractions across initial/final
+runs, RU and KK Assistant); six remain. Reservations are not billing evidence.
+
+Final focused backend75PASS. Initial final command used ordinary credentials
+against acceptance cluster and failed before tests; verify_local_postgres.py now
+validates/uses explicit QADAM_ACCEPTANCE_HOME, creates only a new *_test DB.
+Voice browser initially failed AFTER successful SQL verification on test locator
+«Спросить» versus actual «Спросите». Full corrected rerun PASS35.1s, no network
+interception: RU TTS file→actual Whisper→actual Gemini→editable draft→explicit save
+→SQL/UI7000/3000/4000→real RU/KK Assistant→reload. Whisper spelled Марат as Морат;
+no automatic customer association, explicit test customer choice. Physical RU/KK/mixed
+microphone acceptance remains unverified. Evidence is under ignored acceptance home.
+
+Reproduce only with a fresh owner grant (never reset counters): set
+QADAM_ACCEPTANCE_HOME to checkout/tmp/gemini-browser-20261115 and start local_runtime.
+From apps/web set QADAM_VOICE_ACCEPTANCE=1, run `npx playwright test -c
+e2e/local-gemini.playwright.config.ts -g "real Russian audio" --reporter=line`.
+Requires tmp/synthetic-sale-ru.wav (Windows Irina TTS, not microphone). The separate
+text/KK Assistant test is gated by QADAM_CLOUD_ACCEPTANCE=1. Offline backend:
+`python scripts/verify_local_postgres.py tests/test_local_cloud.py
+tests/test_local_voice.py tests/test_ai.py tests/test_assistant.py` with acceptance
+home set. Launcher, credentials location and limits: QADAM_LOCAL_START_GUIDE.md.

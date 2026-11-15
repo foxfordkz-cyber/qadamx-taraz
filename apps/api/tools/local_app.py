@@ -52,9 +52,15 @@ def local_app(home: Path):
     )
     app = create_app(settings)
     local_rules = False
+    cloud_acceptance = False
     local_config = home / "local-ai.json"
     if local_config.is_file():
         voice = json.loads(local_config.read_text(encoding="utf-8"))
+        if voice.get("mode") == "gemini_acceptance":
+            from tools.local_cloud import configure
+
+            app.state.ai, app.state.assistant = configure(home, ROOT, settings)
+            cloud_acceptance = True
         if (
             voice.get("mode") == "speech_only"
             and (home / "asr-venv/Scripts/python.exe").is_file()
@@ -189,19 +195,26 @@ def local_app(home: Path):
                 source=source,
                 working_tree_dirty_at_start=dirty,
                 initial_source=config.get("source"),
+                external_requests_remaining=(
+                    app.state.assistant.local_budget.remaining() if cloud_acceptance else 0
+                ),
                 frontend="READY",
                 backend="READY",
                 database=db_status,
                 auth=auth_status,
                 ai=(
-                    "LOCAL RULE EXTRACTION - EXTERNAL PROVIDER DISABLED"
+                    "GEMINI SYNTHETIC ACCEPTANCE - BOUNDED BUDGET"
+                    if cloud_acceptance
+                    else "LOCAL RULE EXTRACTION - EXTERNAL PROVIDER DISABLED"
                     if local_rules
                     else "CONFIGURED_NOT_LIVE_VERIFIED"
                     if configured
                     else "NOT CONFIGURED"
                 ),
                 voice=(
-                    "LOCAL WHISPER + RU/KK RULE EXTRACTION"
+                    "LOCAL WHISPER + GEMINI SYNTHETIC ACCEPTANCE"
+                    if cloud_acceptance
+                    else "LOCAL WHISPER + RU/KK RULE EXTRACTION"
                     if local_rules
                     else "CONFIGURED_NOT_LIVE_VERIFIED"
                     if configured
@@ -209,7 +222,9 @@ def local_app(home: Path):
                     else "NOT CONFIGURED"
                 ),
                 assistant=(
-                    "LOCAL SERVER FACTS ONLY"
+                    "GEMINI SYNTHETIC ACCEPTANCE - SERVER FACTS"
+                    if cloud_acceptance
+                    else "LOCAL SERVER FACTS ONLY"
                     if local_rules
                     else "ENABLED"
                     if settings.assistant_enabled and configured
@@ -245,12 +260,22 @@ a.textContent='LOCAL DEVELOPMENT · Локальный аккаунт / диаг
 document.body.prepend(b);
 fetch('/local/status').then(r=>r.json()).then(s=>{
 b.append(document.createTextNode(' · PostgreSQL: '+s.database+' · AI: '+s.ai+' · Voice: '+s.voice));
-if(s.voice.startsWith('LOCAL WHISPER')){
+if(s.voice==='LOCAL WHISPER + RU/KK RULE EXTRACTION'){
 const note=document.createElement('p');
 note.textContent='Локально: Whisper распознаёт речь, RU/KZ правила заполняют черновик. '+
 'Проверьте каждое поле перед сохранением. Помощник отвечает только по фактам PostgreSQL. '+
 'Сыртқы AI өшірулі; сақтау тек сіз растағаннан кейін.';
 b.append(note);}
+if(s.ai.startsWith('GEMINI SYNTHETIC')){
+const note=document.createElement('p');
+note.textContent='Только синтетическая приёмка Gemini: лимит общий для голоса и помощника. '+
+'Whisper работает локально; текст отправляется Google только по вашему действию. '+
+'После исчерпания лимита внешние вызовы заблокированы. Сохранение — только после подтверждения.';
+b.append(note);
+if(s.external_requests_remaining===0){
+const exhausted=document.createElement('p');
+exhausted.textContent='Лимит AI исчерпан / AI лимиті аяқталды. '+
+'Новые внешние запросы отключены. Ручной ввод доступен.';b.append(exhausted);}}
 }).catch(()=>b.append(document.createTextNode(' · Backend unavailable')));
 """,
             media_type="text/javascript",

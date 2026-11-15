@@ -515,3 +515,16 @@ failed deadline/amount checks. Cloud Gemini configuration remains server-only in
 ai.env and is not live-verified. Acceptance uses a separate owned cluster and
 restores the persistent user runtime. SCRAM role tests now use generated passwords
 instead of relying on trust authentication. Production Auth and ledger unchanged.
+
+## 2026-11-15 — explicit bounded Gemini acceptance, separate from user data
+
+The owner's synthetic-only grant does not authorize unlimited cloud use on real
+merchant records. Keep the ordinary persistent runtime unchanged; enable existing
+Whisper→Gemini and fact-binding Assistant only in the separate acceptance home.
+Use durable shared SQLite grants, reserve before sending, no automatic reset/retry
+or provider fallback. Only an explicitly renewed owner grant may replenish calls.
+Gemini3.5-flash-lite was verified against real synthetic PostgreSQL in Chrome;
+physical microphone and general RU/KK quality are not implied by these small tests.
+The pricing basis for conservative per-call reservation is the verified standard
+text rate at https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite;
+the reservation is not a claim about actual billed cost.
