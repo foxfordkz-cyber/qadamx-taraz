@@ -16,6 +16,16 @@ describe("official Taraz reference stays separate from the shop ledger", () => {
     ).toBeVisible();
     expect(screen.getByText("161,5 млрд ₸")).toBeVisible();
     expect(screen.getByText("Береке")).toBeVisible();
+    expect(screen.getByText("Ауыл Береке")).toBeVisible();
+    expect(
+      screen.getByText(/Точная дата городских показателей не указана/),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("link", { name: /Источник городских данных/ }),
+    ).toHaveAttribute(
+      "href",
+      "https://www.gov.kz/org/zhambyl-kasipkerlik/activities/67953",
+    );
     expect(
       screen.getByRole("link", { name: /Официальный источник/ }),
     ).toHaveAttribute(

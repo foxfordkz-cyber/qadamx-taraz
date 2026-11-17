@@ -1,5 +1,5 @@
 {
-  "dataset_id": "taraz-public-trade-reference-20250528",
+  "dataset_id": "taraz-public-trade-reference-20261117",
   "provenance": "official_public_reference",
   "checked_on": "2026-11-17",
   "source": {
@@ -7,13 +7,32 @@
     "url": "https://www.gov.kz/org/zhambyl-kasipkerlik/press/news/details/1006056?lang=ru",
     "published_on": "2025-05-28"
   },
+  "city_source": {
+    "publisher": "Управление предпринимательства и индустриально-инновационного развития акимата Жамбылской области",
+    "url": "https://www.gov.kz/org/zhambyl-kasipkerlik/activities/67953",
+    "published_on": null,
+    "context": "Historical page discussing 2024 results and 2023–2025 modernization plans; exact publication and statistics reference dates are not stated."
+  },
   "markets": [
     { "name": "Береке", "city": "Тараз" },
     { "name": "Жібек жолы", "city": "Тараз" },
     { "name": "Салтанат", "city": "Тараз" },
-    { "name": "Якка сарай", "city": "Тараз" }
+    { "name": "Якка сарай", "city": "Тараз" },
+    { "name": "Ақсай", "city": "Тараз" },
+    { "name": "Нұралы", "city": "Тараз" },
+    { "name": "Ауыл Береке", "city": "Тараз" }
   ],
-  "market_context": "Markets named in the official 2025 modernization plan. This is not a complete registry or confirmation of current operation, partnership or completed modernization.",
+  "market_context": "Seven markets named in city_source's 2023–2025 modernization discussion; the first four also appear in source's 2025 plan. Not a complete registry or confirmation of current operation, partnership or completed modernization.",
+  "city_statistics": {
+    "geography": "Тараз",
+    "source_field": "city_source",
+    "as_of": null,
+    "markets_total": 14,
+    "specialized_markets": 4,
+    "universal_markets": 10,
+    "market_area_square_metres": 355914,
+    "trading_places": 9200
+  },
   "regional_statistics": {
     "geography": "Жамбылская область",
     "period_start": "2025-01-01",
@@ -26,6 +45,7 @@
     "Regional aggregates are not Taraz city totals or merchant transactions.",
     "No personal customer, sales, payment, debt, address or contact data is supplied.",
     "Not an input to shop forecasts, financial ledger or customer risk assessment.",
-    "A historical source snapshot, not a live feed or a current market survey."
+    "A historical source snapshot, not a live feed or a current market survey.",
+    "City statistics have no exact reference date in the source; they are not verified 2026 totals."
   ]
 }

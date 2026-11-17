@@ -1042,3 +1042,23 @@ advice tab and voice sale tab left open. Background Chrome auto-login helper was
 blocked by automatic approval review; used regular browser UI without a helper.
 No microphone was activated by agent. Physical audio acceptance remains user's
 next check; displayed evidence comes from real model calls plus synthetic WAV.
+
+## 2026-11-17 — expanded official Taraz reference
+
+Research reference now includes seven named markets (added Ақсай, Нұралы,
+Ауыл Береке) and city infrastructure totals: 14 markets, 4 specialized / 10
+universal, 9,200 trading places, 355,914 m². Source:
+https://www.gov.kz/org/zhambyl-kasipkerlik/activities/67953 . The source describes
+2024 results and 2023–2025 plans but does not date the city counts precisely;
+JSON uses null dates and both languages explicitly warn these are not 2026 totals.
+Existing regional figures and dated source remain unchanged. No ledger, forecast,
+customer, backend or Auth data changed; downloadable JSON retains provenance.
+
+Verified: reference component 1 PASS, TypeScript and targeted ESLint PASS,
+local frontend build PASS (existing large-chunk warning), diff check PASS.
+Running local app verified in browser in RU and KK with all seven names,
+city totals and historical scope visible. Updated old local-tools E2E's market
+count; did not run that exhausted-budget scenario against an active allowance.
+Backend/database/Auth report READY. No model requests made in this task;
+status at verification showed 3 remaining calls (previous task snapshot was 5).
+Do not treat this allowance as a Google quota or replenish it by replacing a key.

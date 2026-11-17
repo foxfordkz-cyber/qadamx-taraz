@@ -44,7 +44,7 @@ test("real local Whisper file, exhausted cloud allowance and public Taraz refere
     readFileSync((await (await download).path())!, "utf8"),
   );
   expect(downloaded.provenance).toBe("official_public_reference");
-  expect(downloaded.markets).toHaveLength(4);
+  expect(downloaded.markets).toHaveLength(7);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole("button", { name: "KZ", exact: true }).click();
   await expect(reference).toContainText("Тараз: ашық деректер");
