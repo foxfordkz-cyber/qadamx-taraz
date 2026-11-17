@@ -161,7 +161,24 @@ function Session({
     </AssistantContext.Provider>
   );
 }
-/** Remount synchronously on identity, membership, period or language changes. */
+const ModeContext = createContext<{
+  adviceMode: boolean;
+  setAdviceMode: (value: boolean) => void;
+} | null>(null);
+function Modes({ children }: { children: ReactNode }) {
+  const [adviceMode, setAdviceMode] = useState(false);
+  return (
+    <ModeContext.Provider value={{ adviceMode, setAdviceMode }}>
+      {children}
+    </ModeContext.Provider>
+  );
+}
+export function useAssistantMode() {
+  const value = useContext(ModeContext);
+  if (!value) throw new Error("AssistantProvider required");
+  return value;
+}
+/** Clear private content on language changes, preserve only the selected UI tab. */
 export function AssistantProvider({
   days = 7,
   children,
@@ -178,14 +195,16 @@ export function AssistantProvider({
   const { locale } = useI18n();
   const { expired, demo } = useAuth();
   return (
-    <Session
-      key={`${scope}:${business.id}:${days}:${locale}:${expired}:${demo}`}
-      days={days}
-      autoSummary={autoSummary}
-      demoSnapshot={demoSnapshot}
-    >
-      {children}
-    </Session>
+    <Modes key={`${scope}:${business.id}:${expired}:${demo}`}>
+      <Session
+        key={`${scope}:${business.id}:${days}:${locale}:${expired}:${demo}`}
+        days={days}
+        autoSummary={autoSummary}
+        demoSnapshot={demoSnapshot}
+      >
+        {children}
+      </Session>
+    </Modes>
   );
 }
 export function useAssistant() {

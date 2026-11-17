@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -166,6 +166,33 @@ test("real Russian audio file → Whisper → Gemini → editable sale → Postg
     .locator('input[type="file"]')
     .setInputFiles(join(root, "tmp/synthetic-sale-ru.wav"));
   await page.getByLabel("Язык записи", { exact: true }).selectOption("ru");
+  if (process.env.QADAM_EDIT_TRANSCRIPT_ACCEPTANCE === "1") {
+    const recognized = page.waitForResponse((r) =>
+      r.url().endsWith("/local-ai/transcribe"),
+    );
+    await page
+      .getByRole("button", { name: "Распознать речь бесплатно", exact: true })
+      .click();
+    const speechResponse = await recognized;
+    expect(speechResponse.status()).toBe(200);
+    const speech = await speechResponse.json();
+    expect(speech).toMatchObject({
+      source: "local_whisper",
+      external_requests: 0,
+    });
+    await expect(page.getByLabel("Текст для AI", { exact: true })).toHaveValue(
+      speech.transcript,
+    );
+    // Explicit human-style correction of this known synthetic speaker's name;
+    // keep the recognized financial wording and amounts unchanged.
+    await page
+      .getByLabel("Текст для AI", { exact: true })
+      .fill(speech.transcript.replace(/Морат/gi, "Марат"));
+    writeFileSync(
+      info.outputPath("whisper-transcript.json"),
+      JSON.stringify(speech, null, 2),
+    );
+  }
   const drafted = page.waitForResponse(
     (r) => r.request().method() === "POST" && r.url().endsWith("/drafts"),
   );
@@ -301,4 +328,93 @@ with create_engine(c['database_url']).connect() as db:
   await expect(page.locator(".cabinet-metrics dd").first()).toHaveText(
     "7 000 ₸",
   );
+});
+
+test("real Gemini business advice in Kazakh and Russian, without financial writes", async ({
+  page,
+  request,
+}, info) => {
+  test.skip(
+    process.env.QADAM_ADVICE_ACCEPTANCE !== "1",
+    "Separate owner grant required; two calls",
+  );
+  const home = process.env.QADAM_ACCEPTANCE_HOME!;
+  const account = JSON.parse(
+    readFileSync(join(home, "acceptance-account.local"), "utf8"),
+  );
+  const status = await (await request.get("/local/status")).json();
+  const selectedLocale = process.env.QADAM_ADVICE_LOCALE;
+  if (selectedLocale && !["ru", "kk"].includes(selectedLocale))
+    throw new Error("Expected ru or kk");
+  const expectedCalls = selectedLocale ? 1 : 2;
+  expect(status.external_requests_remaining).toBeGreaterThanOrEqual(
+    expectedCalls,
+  );
+  const writes: string[] = [];
+  page.on("request", (r) => {
+    if (
+      r.method() === "POST" &&
+      /\/(operations|drafts)$/.test(new URL(r.url()).pathname)
+    )
+      writes.push(r.url());
+  });
+  await page.goto("/login");
+  await page
+    .getByLabel("Электронная почта", { exact: true })
+    .fill(account.email);
+  await page.getByLabel("Пароль", { exact: true }).fill(account.password);
+  await page.getByRole("button", { name: "Войти", exact: true }).click();
+  await expect(page).toHaveURL(/\/seller/);
+  await page.getByRole("button", { name: /^Спросите Qadam/ }).click();
+  const panel = page.getByRole("dialog");
+  await panel
+    .getByRole("button", { name: "Бизнес-совет от AI", exact: true })
+    .click();
+  for (const [locale, question, label, button] of [
+    [
+      "ru",
+      "Учебный пример: как небольшому магазину выбрать ассортимент? Дай три коротких практических совета на русском, без выдуманных данных магазина.",
+      "Вопрос о бизнесе",
+      "Получить совет",
+    ],
+    [
+      "kk",
+      "Оқу мысалы: шағын дүкен жаңа сатып алушыларды қалай тарта алады? Қазақша үш қысқа нақты кеңес бер. Дүкен көрсеткіштерін ойдан шығарма.",
+      "Бизнес туралы сұрақ",
+      "Кеңес алу",
+    ],
+  ] as const) {
+    if (selectedLocale && selectedLocale !== locale) continue;
+    if (locale === "kk")
+      await panel.getByRole("button", { name: "KZ", exact: true }).click();
+    await panel.getByLabel(label, { exact: true }).fill(question);
+    const answered = page.waitForResponse(
+      (r) =>
+        r.url().endsWith("/local-ai/advice") && r.request().method() === "POST",
+    );
+    await panel.getByRole("button", { name: button, exact: true }).click();
+    const http = await answered;
+    const answer = await http.json();
+    writeFileSync(
+      info.outputPath(`real-advice-${locale}.json`),
+      JSON.stringify({ status: http.status(), answer }, null, 2),
+    );
+    expect(http.status()).toBe(200);
+    expect(answer).toMatchObject({
+      source: "ai_advice",
+      uses_shop_facts: false,
+    });
+    expect(answer.answer.length).toBeGreaterThan(80);
+    if (locale === "kk") expect(answer.answer).toMatch(/[әғқңөұүһі]/i);
+    await expect(panel.getByText(answer.answer, { exact: true })).toBeVisible();
+    await page.screenshot({
+      path: info.outputPath(`real-advice-${locale}.png`),
+      fullPage: true,
+    });
+  }
+  expect(writes).toEqual([]);
+  expect(
+    (await (await request.get("/local/status")).json())
+      .external_requests_remaining,
+  ).toBe(status.external_requests_remaining - expectedCalls);
 });

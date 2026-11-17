@@ -247,6 +247,41 @@ RU/KZ справка и JSON,390px, настоящий Whisper WAV→редак�
 Два первых запуска браузерного теста завершились на ошибке тестового locator;
 полный исправленный сценарий повторён успешно. Физический микрофон не проверен.
 
+## 2026-11-17 — новый разрешённый live grant и завершённые проверки
+
+Этот раздел обновляет статус0 выше: владелец явно разрешил ещё10 запросов с
+потолком$0.30, только синтетические данные. Создан отдельный grant
+owner-20261117-10-authorized (старый счётчик не сброшен). Выполнено5 внешних
+запросов:1 extraction,2 фактических Assistant(RU/KK),2 общих совета(RU/KK).
+После проверки осталось5. Зарезервировано$0.15, это не фактический счёт Google;
+данных billing нет. Самовольного продления/другого провайдера нет.
+
+Реальная цепочка в Chrome: Windows Irina WAV→локальный Whisper(«Морат»)
+→явное исправление имени«Марат» в транскрипте→Gemini→клиент-кандидатМарат,
+продажа7000/оплата3000→описание и выбор клиента→явное подтверждение→PostgreSQL.
+API, Dashboard и SQL совпали:7000/3000/4000KZT. AI-черновик денег не записал.
+RU/KK фактические ответы имеют source=ai и соответствуют7000/3000; reload PASS.
+Это отдельный новый синтетический аккаунт; прежние аккаунты/магазины сохранены.
+В открытом ранее браузере может оставаться другой тестовый аккаунт, поэтому
+его сегодняшний Dashboard не обязан показывать суммы нового теста.
+
+Новый общий бизнес-совет реально вернулся от Gemini на RU и KK (HTTP200,
+source=ai_advice, uses_shop_facts=false), виден в браузере. Это рекомендации модели,
+не расчёт фактического баланса. При переключении языка на главной сохраняется
+вкладка совета, но вопрос/ответ очищаются. Смена аккаунта/точки сбрасывает режим.
+
+Итог этапа:33 component tests PASS; TypeScript/ESLint/build/contracts PASS.
+Voice financial E2E1PASS53.9s; initial combined advice test showed RU successfully
+then failed on language mode reset BEFORE another cloud request. Defect fixed;
+KK-only live continuation1PASS18.0s, RU not resent to avoid unnecessary costs.
+This is not a claim that the original two-language combined test passed unchanged.
+Evidence: tmp/gemini-browser-20261115/evidence-20261117 and evidence-20261117-kk.
+Run live tests only with an existing remaining owner allowance. Flags:
+QADAM_VOICE_ACCEPTANCE=1, QADAM_EDIT_TRANSCRIPT_ACCEPTANCE=1 for voice flow(3calls);
+QADAM_ADVICE_ACCEPTANCE=1 for advice(2calls), QADAM_ADVICE_LOCALE=kk restricts to1.
+Physical microphone and broad Kazakh/mixed-speech accuracy remain unverified.
+The app is local, Whisper is local; Gemini requires Internet and consumes allowance.
+
 ### Историческая живая приёмка15.11.2026 (не новые вызовы)
 
 Проверено: KK-текст Асқар/5000/2000 (2.3с); Chrome Assistant на PostgreSQL4200/2200;

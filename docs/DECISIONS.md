@@ -545,3 +545,12 @@ merchant transactions. Four markets named in the regional administration's dated
 with provenance in taraz-open-data.json. Regional totals are not Taraz city totals.
 Display RU/KK and download alongside Research, never as forecast/training or ledger
 inputs. No private data, inferred addresses, claimed partnership or current status.
+
+## 2026-11-17 — advice mode survives locale changes, content does not
+
+Actual live RU advice succeeded, but switching to KK remounted the Assistant card
+and silently selected shop facts. Preserve only the non-sensitive selected mode
+outside the locale-keyed Session, still keyed by account/business/auth state.
+Questions, answers, pending work and financial context keep their existing reset
+boundaries. No changes to Auth or ledger. Renewed owner grant10/$0.30 used5 real
+synthetic-only model calls; reserve and remaining allowance persist outside Git.

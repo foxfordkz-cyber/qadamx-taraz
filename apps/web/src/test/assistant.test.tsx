@@ -51,12 +51,29 @@ function setup(
   enabled = true,
   demo = false,
   factsHandler: Handler = defaultHandler,
+  route = "/seller/analytics",
 ) {
   vi.stubEnv("VITE_ASSISTANT_ENABLED", String(enabled));
   const ask = vi.fn(handler);
   const facts = vi.fn(factsHandler);
   const fetcher = vi.fn<typeof fetch>((input, init) => {
-    const url = new URL(String(input));
+    const url = new URL(String(input), "http://localhost");
+    if (url.pathname === "/local/status")
+      return Promise.resolve(
+        json({
+          mode: "LOCAL DEVELOPMENT",
+          external_requests_remaining: 3,
+          local_tools: { advice: true },
+        }),
+      );
+    if (url.pathname.endsWith("/local-ai/advice"))
+      return Promise.resolve(
+        json({
+          answer: "Synthetic advice response",
+          source: "ai_advice",
+          uses_shop_facts: false,
+        }),
+      );
     if (url.pathname.endsWith("/assistant"))
       return (JSON.parse(String(init?.body)).ai ? ask : facts)(input, init);
     if (url.pathname.endsWith("/analytics"))
@@ -73,7 +90,7 @@ function setup(
   });
   return {
     ...renderQa({
-      route: demo ? "/login" : "/seller/analytics",
+      route: demo ? "/login" : route,
       fetcher,
       initial: demo ? null : session(),
     }),
@@ -100,6 +117,40 @@ async function ask() {
 async function result() {
   return screen.findByRole("region", { name: "Ответ Qadam" });
 }
+
+it("keeps the local advice tab on language change while clearing private question and answer", async () => {
+  vi.stubEnv("VITE_LOCAL_AI", "true");
+  setup(defaultHandler, true, false, defaultHandler, "/seller");
+  await userEvent.click(
+    await screen.findByRole("button", { name: /^Спросите Qadam/ }),
+  );
+  const dialog = await screen.findByRole("dialog");
+  await userEvent.click(
+    within(dialog).getByRole("button", { name: "Бизнес-совет от AI" }),
+  );
+  await userEvent.type(
+    within(dialog).getByLabelText("Вопрос о бизнесе"),
+    "Учебный вопрос",
+  );
+  await userEvent.click(
+    within(dialog).getByRole("button", { name: "Получить совет" }),
+  );
+  expect(
+    await within(dialog).findByText("Synthetic advice response"),
+  ).toBeVisible();
+  await userEvent.click(within(dialog).getByRole("button", { name: "KZ" }));
+  expect(
+    await within(await screen.findByRole("dialog")).findByLabelText(
+      "Бизнес туралы сұрақ",
+    ),
+  ).toHaveValue("");
+  expect(
+    within(dialog).getByRole("button", { name: "AI бизнес-кеңесі" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  expect(
+    within(dialog).queryByText("Synthetic advice response"),
+  ).not.toBeInTheDocument();
+});
 
 describe("assistant contract validation", () => {
   const expected = {

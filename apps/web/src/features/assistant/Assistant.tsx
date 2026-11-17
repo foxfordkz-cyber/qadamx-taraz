@@ -7,7 +7,7 @@ import { useLedgerCustomers } from "../ledger/customers";
 import { useI18n, type TranslationKey } from "../../shared/i18n";
 import { Alert, Button, Card, ErrorState, Spinner } from "../../shared/ui";
 import { debtLink, type AssistantRequest } from "./model";
-import { AssistantProvider, useAssistant } from "./state";
+import { AssistantProvider, useAssistant, useAssistantMode } from "./state";
 import "./assistant.css";
 import { localAIEnabled, localText } from "../../shared/localAI";
 import { LocalAdvice } from "./LocalAdvice";
@@ -86,7 +86,7 @@ export function AssistantCard({
   const state = useAssistant();
   const { t, locale } = useI18n();
   const [question, setQuestion] = useState(initialQuestion ?? "");
-  const [adviceMode, setAdviceMode] = useState(false);
+  const { adviceMode, setAdviceMode } = useAssistantMode();
   const started = useRef(false);
   const answerRef = useRef<HTMLElement>(null);
   const { ask, available } = state;
@@ -176,15 +176,17 @@ export function AssistantCard({
         </span>
         <div>
           <h2 id={`${id}-title`}>
-            {t(
-              summary
-                ? state.days === 7
-                  ? "assistantWeekTitle"
-                  : "assistantPeriodTitle"
-                : "assistantTitle",
-            )}
+            {adviceMode
+              ? localText(locale, "advice")
+              : t(
+                  summary
+                    ? state.days === 7
+                      ? "assistantWeekTitle"
+                      : "assistantPeriodTitle"
+                    : "assistantTitle",
+                )}
           </h2>
-          <p>{t("assistantIntro")}</p>
+          {!adviceMode && <p>{t("assistantIntro")}</p>}
         </div>
       </div>
       {state.demo && <Alert>{t("assistantDemo")}</Alert>}

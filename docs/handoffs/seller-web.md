@@ -1015,3 +1015,30 @@ assistant/advice POSTs and unchanged cloud allowance. No product failure is hidd
 by a targeted rerun. Screenshots remain ignored under apps/web/test-results.
 Physical microphone not exercised; audio is
 the existing Windows Irina synthetic WAV, processed by real offline Whisper.
+
+## 2026-11-17 — actual paid model acceptance under renewed owner grant
+
+Owner explicitly renewed10calls/$0.30 synthetic-only. Added optional editable
+Whisper transcript path and RU/KK advice live acceptance in local-gemini.acceptance.ts.
+No key in source; allowance outside Git. Five actual calls used,5left; $0.15 reserved,
+actual billing unavailable. All five provider calls succeeded; no paid auto-retries.
+Voice full browser/API/SQL7,000/3,000/4,000 KZT PASS53.9s, including post-ASR name
+correction Морат→Марат, real Gemini candidate selection, explicit save, fact-bound
+RU/KK Assistant and reload. This synthetic account is separate from the previously
+open user's test account; all prior records remain.
+
+Real general RU advice was displayed; initial combined live test then found a
+product defect: locale remount reset the advice tab. Preserve the selected tab in
+identity/business-scoped ModeContext outside the locale-keyed private Session.
+Private question/answer still clear on locale change; identity/business resets mode.
+Remove fact-only intro in advice mode. Added Dashboard regression;33component tests
+PASS, TypeScript/lint/build/contracts PASS. First new test had a test-only TypeScript
+option error and then targeted Analytics (whose panel closes on locale change);
+corrected Dashboard regression passes. KK-only live continuation PASS18s, no RU
+resend. Combined two-language test was not rerun; don't report a clean full suite.
+
+Local runtime remains ready; chat browser has existing signed-in AI TEST account,
+advice tab and voice sale tab left open. Background Chrome auto-login helper was
+blocked by automatic approval review; used regular browser UI without a helper.
+No microphone was activated by agent. Physical audio acceptance remains user's
+next check; displayed evidence comes from real model calls plus synthetic WAV.
