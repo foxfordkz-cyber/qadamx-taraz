@@ -528,3 +528,20 @@ physical microphone and general RU/KK quality are not implied by these small tes
 The pricing basis for conservative per-call reservation is the verified standard
 text rate at https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite;
 the reservation is not a claim about actual billed cost.
+
+## 2026-11-17 — local speech tools and independently sourced public reference
+
+Provide a separate authenticated local-only transcription endpoint: Whisper returns
+editable text without a cloud call. Keep extraction and saving explicit. A separate
+bounded Gemini advice mode receives only the user's question/locale, no shop facts,
+and cannot write money. Preserve the existing fact-binding Assistant; expose exhausted
+local allowance as LOCAL_AI_LIMIT rather than swallowing it into a facts fallback.
+No new cloud grant or live call in this change. Production entrypoint/OpenAPI,
+Auth, ledger and migrations unchanged.
+
+The requested real Taraz data is a historical public reference, not fabricated
+merchant transactions. Four markets named in the regional administration's dated
+2025-05-28 publication and two Jan–Apr2025 regional trade aggregates are versioned
+with provenance in taraz-open-data.json. Regional totals are not Taraz city totals.
+Display RU/KK and download alongside Research, never as forecast/training or ledger
+inputs. No private data, inferred addresses, claimed partnership or current status.

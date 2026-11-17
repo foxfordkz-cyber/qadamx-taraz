@@ -1679,3 +1679,24 @@ text/KK Assistant test is gated by QADAM_CLOUD_ACCEPTANCE=1. Offline backend:
 `python scripts/verify_local_postgres.py tests/test_local_cloud.py
 tests/test_local_voice.py tests/test_ai.py tests/test_assistant.py` with acceptance
 home set. Launcher, credentials location and limits: QADAM_LOCAL_START_GUIDE.md.
+
+## 2026-11-17 — local free ASR and bounded advice
+
+Added tools/local_ai_routes.py, installed only by tools/local_app.py (hidden from
+production OpenAPI): authenticated member-only /businesses/{id}/local-ai/transcribe
+returns actual local Whisper text, external_requests0; /advice sends only question
+and locale to the existing verified Gemini model under the shared durable allowance.
+Advice is labelled ai_advice/uses_shop_facts:false, no ledger tools, no retry/fake
+success on provider error. Membership is rechecked after processing. Production
+app, Auth/JWT, financial services, migrations and generated contracts unchanged.
+BoundedAssistant reserves outside the fallback handler so exhausted allowance
+reaches the UI as LOCAL_AI_LIMIT instead of looking like a facts-only model answer.
+
+Current owner grant exhausted0; no new grant or external call. Free ASR remains
+available. Test-only provider/ASR doubles in test_local_ai_routes.py are not live
+model evidence. Focused suite:79PASS (local_ai_routes, local_cloud, local_voice,
+ai, assistant), including new isolated PostgreSQL tenant/no-write cases. Initial
+attempt before local cluster startup timed out; after owned startup all passed.
+One dependency Starlette/httpx deprecation warning. Ruff/format/contracts pass.
+Guide: QADAM_LOCAL_START_GUIDE.md. Remaining: fresh owner allowance for live advice,
+physical microphone/RU-KK quality acceptance; no assertion of full LLM readiness.

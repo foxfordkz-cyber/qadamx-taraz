@@ -74,6 +74,11 @@ def local_app(home: Path):
             app.state.assistant = LocalFactsAssistant(settings)
             local_rules = True
     store = IdentityStore(home)
+    from tools.local_ai_routes import router_for
+
+    app.include_router(
+        router_for(home, settings, getattr(app.state.assistant, "local_budget", None))
+    )
     app.state.verifier = PersistentVerifier(settings, store)
     app.state.local_store = store
     for middleware in app.user_middleware:
@@ -198,6 +203,7 @@ def local_app(home: Path):
                 external_requests_remaining=(
                     app.state.assistant.local_budget.remaining() if cloud_acceptance else 0
                 ),
+                local_tools={"transcription": True, "advice": cloud_acceptance},
                 frontend="READY",
                 backend="READY",
                 database=db_status,

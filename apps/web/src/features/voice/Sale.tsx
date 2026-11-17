@@ -34,6 +34,11 @@ import { clarifiedText, validText } from "./draftInput";
 import { AnalysisError } from "./AnalysisError";
 import { useVoiceText } from "./i18n";
 import { ApiError } from "../../shared/api/client";
+import {
+  localAIEnabled,
+  localText,
+  useLocalAIStatus,
+} from "../../shared/localAI";
 import "../ledger/ledger.css";
 export function Sale() {
   const { scope } = useRuntime(),
@@ -41,6 +46,9 @@ export function Sale() {
   return <SaleForm key={`${scope}:${business.id}`} />;
 }
 function SaleForm() {
+  const localStatus = useLocalAIStatus();
+  const [transcriptReady, setTranscriptReady] = useState(false);
+  const [transcribing, setTranscribing] = useState(false);
   const textLabelId = useId(),
     reviewId = useId();
   const { api, gateway } = useRuntime(),
@@ -125,7 +133,7 @@ function SaleForm() {
         amountMinor <= balance;
   const disabled =
     write.busy || !!write.pending || parsing || gateway.mode !== "live";
-  async function parse(override?: string) {
+  async function parse(override?: string, transcriptionOnly = false) {
     const sourceFile = override === undefined ? file : null;
     const sourceText = override ?? text;
     if (
@@ -141,6 +149,8 @@ function SaleForm() {
     }
     parseLock.current = true;
     setParsing(true);
+    setTranscribing(transcriptionOnly);
+    setTranscriptReady(false);
     setParseError(null);
     setParseNotice(null);
     setTextInvalid(false);
@@ -164,6 +174,30 @@ function SaleForm() {
       if (sourceFile) form.append("audio", sourceFile);
       else form.append("text", sourceText.trim());
       form.append("locale", inputLocale ?? locale);
+      if (transcriptionOnly) {
+        const result = await api.request(
+          `/businesses/${business.id}/local-ai/transcribe`,
+          {
+            method: "POST",
+            body: form,
+            signal: request.controller.signal,
+          },
+        );
+        if (activeParse.current !== request) return;
+        if (
+          !result ||
+          typeof result !== "object" ||
+          !("transcript" in result) ||
+          typeof result.transcript !== "string" ||
+          !validText(result.transcript)
+        )
+          throw new ApiError(502, "INVALID_RESPONSE");
+        setText(result.transcript);
+        setFile(null);
+        setDraft(null);
+        setTranscriptReady(true);
+        return;
+      }
       const d = readDraft(
         await api.request(`/businesses/${business.id}/drafts`, {
           method: "POST",
@@ -191,6 +225,8 @@ function SaleForm() {
         activeParse.current = null;
         parseLock.current = false;
         setParsing(false);
+        setTranscribing(false);
+        if (localAIEnabled()) void localStatus.refetch();
       }
     }
   }
@@ -217,6 +253,7 @@ function SaleForm() {
     void parse(combined);
   }
   function sourceChanged() {
+    setTranscriptReady(false);
     setTextInvalid(false);
     setParseError(null);
     setParseNotice(null);
@@ -410,6 +447,25 @@ function SaleForm() {
                   <option value="ru">Русский</option>
                   <option value="kk">Қазақша</option>
                 </Select>
+                {localAIEnabled() && (
+                  <>
+                    <p>{localText(locale, "transcriptionHint")}</p>
+                    <Button
+                      variant="secondary"
+                      disabled={disabled || capturing || !file}
+                      onClick={() => void parse(undefined, true)}
+                    >
+                      {localText(locale, "transcribe")}
+                    </Button>
+                    {localStatus.data?.advice && (
+                      <p role="status">Gemini: {localStatus.data.remaining}</p>
+                    )}
+                    {localStatus.data?.advice &&
+                      localStatus.data.remaining === 0 && (
+                        <p role="alert">{localText(locale, "limit")}</p>
+                      )}
+                  </>
+                )}
                 <Button
                   variant={primary === "prepare" ? "primary" : "secondary"}
                   onClick={() => void parse()}
@@ -423,9 +479,16 @@ function SaleForm() {
                   {v("textLimit")}
                 </p>
               )}
+              {transcriptReady && (
+                <p role="status">{localText(locale, "transcriptHint")}</p>
+              )}
               {parsing && (
                 <div className="voice-actions">
-                  <p role="status">{v("analysing")}</p>
+                  <p role="status">
+                    {transcribing
+                      ? localText(locale, "transcribing")
+                      : v("analysing")}
+                  </p>
                   <Button variant="secondary" onClick={cancelAnalysis}>
                     {v("cancelAnalysis")}
                   </Button>

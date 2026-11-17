@@ -12,7 +12,7 @@ from pathlib import Path
 
 from app.errors import APIError
 from app.services.ai import GeminiProvider
-from app.services.assistant import Assistant, ask_gemini
+from app.services.assistant import Assistant, ask_gemini, model_payload
 from tools.local_ai import WhisperExtractionProvider
 
 MODEL = "gemini-3.5-flash-lite"
@@ -54,7 +54,7 @@ class AcceptanceBudget:
                 (RESERVE_MICRO_USD, self.grant_id, RESERVE_MICRO_USD),
             ).rowcount
             if changed != 1:
-                raise APIError(429, "ASSISTANT_LIMIT", "Approved local AI budget exhausted")
+                raise APIError(429, "LOCAL_AI_LIMIT", "Approved local AI budget exhausted")
 
     def remaining(self):
         with sqlite3.connect(self.path) as db:
@@ -86,6 +86,24 @@ class BoundedGemini:
         return await self.provider.generate(text=text, audio=None, locale=locale, retry=False)
 
 
+class BoundedAssistant(Assistant):
+    """Budget failures must reach the UI, not become a generic facts fallback."""
+
+    def __init__(self, settings, budget):
+        super().__init__(settings, generate=ask_gemini)
+        self.enabled = True
+        self.local_budget = budget
+
+    async def answer(self, *, question, facts, days, locale, shop):
+        payload = model_payload(question, facts, days, locale)
+        if len(payload.encode("utf-8")) > 16_000:
+            raise APIError(503, "AI_UNAVAILABLE", "Acceptance input too large")
+        self.local_budget.reserve()
+        return await super().answer(
+            question=question, facts=facts, days=days, locale=locale, shop=shop
+        )
+
+
 def configure(home: Path, root: Path, settings):
     accepted = os.environ.get("QADAM_ACCEPTANCE_HOME")
     if not accepted or Path(accepted).resolve() != home.resolve():
@@ -98,16 +116,5 @@ def configure(home: Path, root: Path, settings):
         raise ValueError("Provider fallback is not permitted")
     budget = AcceptanceBudget(home)
 
-    async def generate(config, payload):
-        # At most 16k payload bytes + short system/schema, 1024 output tokens.
-        # Extraction is <=4k text chars + schema, 4096 output tokens. At the
-        # verified standard price both fit the conservative $0.03 reservation.
-        if len(payload.encode("utf-8")) > 16_000:
-            raise APIError(503, "AI_UNAVAILABLE", "Acceptance input too large")
-        budget.reserve()
-        return await ask_gemini(config, payload)
-
-    assistant = Assistant(settings, generate=generate)
-    assistant.enabled = True
-    assistant.local_budget = budget
+    assistant = BoundedAssistant(settings, budget)
     return WhisperExtractionProvider(home, BoundedPlan(settings, budget)), assistant

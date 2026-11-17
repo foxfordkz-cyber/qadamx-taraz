@@ -1,0 +1,31 @@
+{
+  "dataset_id": "taraz-public-trade-reference-20250528",
+  "provenance": "official_public_reference",
+  "checked_on": "2026-11-17",
+  "source": {
+    "publisher": "Управление предпринимательства и индустриально-инновационного развития акимата Жамбылской области",
+    "url": "https://www.gov.kz/org/zhambyl-kasipkerlik/press/news/details/1006056?lang=ru",
+    "published_on": "2025-05-28"
+  },
+  "markets": [
+    { "name": "Береке", "city": "Тараз" },
+    { "name": "Жібек жолы", "city": "Тараз" },
+    { "name": "Салтанат", "city": "Тараз" },
+    { "name": "Якка сарай", "city": "Тараз" }
+  ],
+  "market_context": "Markets named in the official 2025 modernization plan. This is not a complete registry or confirmation of current operation, partnership or completed modernization.",
+  "regional_statistics": {
+    "geography": "Жамбылская область",
+    "period_start": "2025-01-01",
+    "period_end": "2025-04-30",
+    "unit": "billion_KZT",
+    "retail_trade": 161.5,
+    "wholesale_trade": 108.1
+  },
+  "limitations": [
+    "Regional aggregates are not Taraz city totals or merchant transactions.",
+    "No personal customer, sales, payment, debt, address or contact data is supplied.",
+    "Not an input to shop forecasts, financial ledger or customer risk assessment.",
+    "A historical source snapshot, not a live feed or a current market survey."
+  ]
+}

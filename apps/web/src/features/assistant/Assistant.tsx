@@ -9,6 +9,8 @@ import { Alert, Button, Card, ErrorState, Spinner } from "../../shared/ui";
 import { debtLink, type AssistantRequest } from "./model";
 import { AssistantProvider, useAssistant } from "./state";
 import "./assistant.css";
+import { localAIEnabled, localText } from "../../shared/localAI";
+import { LocalAdvice } from "./LocalAdvice";
 
 const suggestions: TranslationKey[] = [
   "assistantSuggestDebts",
@@ -84,6 +86,7 @@ export function AssistantCard({
   const state = useAssistant();
   const { t, locale } = useI18n();
   const [question, setQuestion] = useState(initialQuestion ?? "");
+  const [adviceMode, setAdviceMode] = useState(false);
   const started = useRef(false);
   const answerRef = useRef<HTMLElement>(null);
   const { ask, available } = state;
@@ -185,105 +188,134 @@ export function AssistantCard({
         </div>
       </div>
       {state.demo && <Alert>{t("assistantDemo")}</Alert>}
-      {summary && (
-        <Button
-          disabled={state.pending || limited}
-          onClick={() => void state.ask(t("assistantSummaryQuestion"))}
-        >
-          {t("assistantExplain")}
-        </Button>
+      {localAIEnabled() && !state.demo && (
+        <div className="assistant-suggestions">
+          <Button
+            variant="secondary"
+            aria-pressed={!adviceMode}
+            onClick={() => setAdviceMode(false)}
+          >
+            {localText(locale, "facts")}
+          </Button>
+          <Button
+            variant="secondary"
+            aria-pressed={adviceMode}
+            onClick={() => setAdviceMode(true)}
+          >
+            {localText(locale, "advice")}
+          </Button>
+        </div>
       )}
-      {summary ? (
-        <details className="assistant-questions">
-          <summary>{t("assistantOtherQuestion")}</summary>
-          {questions}
-        </details>
+      {adviceMode ? (
+        <LocalAdvice />
       ) : (
-        questions
-      )}
-      {state.pending && <Spinner />}
-      {limited ? (
-        <Alert tone="error">{t("assistantLimit")}</Alert>
-      ) : state.error ? (
-        <ErrorState error={state.error} retry={() => void state.retry()} />
-      ) : null}
-      {result && (
-        <section
-          ref={answerRef}
-          tabIndex={-1}
-          className="assistant-result"
-          aria-label={t("assistantAnswer")}
-          aria-live="polite"
-        >
-          <p className="assistant-answer">{result.answer}</p>
-          {empty && <p>{t("assistantEmpty")}</p>}
-          {result.facts.length > 0 && (
-            <details className="assistant-facts-details">
-              <summary>{t("assistantFacts")}</summary>
-              {result.facts.length ? (
-                <dl className="assistant-facts">
-                  {result.facts.map((fact, index) => (
-                    <div key={`${fact.key}:${index}`}>
-                      <dt>{fact.label}</dt>
-                      <dd>
-                        {fact.value_minor != null
-                          ? formatKZT(fact.value_minor, locale)
-                          : fact.count}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              ) : null}
-            </details>
+        <>
+          {summary && (
+            <Button
+              disabled={state.pending || limited}
+              onClick={() => void state.ask(t("assistantSummaryQuestion"))}
+            >
+              {t("assistantExplain")}
+            </Button>
           )}
-          <div className="assistant-actions">
-            {result.actions.map((action, index) =>
-              action.kind === "reminder_draft" ? (
-                <Reminder
-                  key={`${index}:${action.text}`}
-                  text={action.text!}
-                  customerId={action.customer_id}
-                />
-              ) : (
-                <Link
-                  className="button button-secondary"
-                  key={`${action.kind}:${index}`}
-                  to={
-                    action.kind === "open_debts"
-                      ? debtLink(action.customer_id)
-                      : destinations[action.kind]
-                  }
-                >
-                  {t(actionLabels[action.kind])}
-                </Link>
-              ),
-            )}
-          </div>
-          <p className="assistant-source">
-            {t(
-              state.demo
-                ? "assistantDemo"
-                : result.source === "ai"
-                  ? "assistantSourceAI"
-                  : result.source === "facts"
-                    ? "assistantSourceFacts"
-                    : "assistantSourceFallback",
-            )}
-          </p>
-          <small className="muted">
-            {t("analyticsAsOf")}:{" "}
-            <time dateTime={result.as_of}>
-              {new Intl.DateTimeFormat("ru-KZ", {
-                timeZone: result.timezone,
-                year: "numeric",
-                month: "2-digit",
-                day: "2-digit",
-                hour: "2-digit",
-                minute: "2-digit",
-              }).format(new Date(result.as_of))}
-            </time>
-          </small>
-        </section>
+          {summary ? (
+            <details className="assistant-questions">
+              <summary>{t("assistantOtherQuestion")}</summary>
+              {questions}
+            </details>
+          ) : (
+            questions
+          )}
+          {state.pending && <Spinner />}
+          {limited ? (
+            <Alert tone="error">
+              {state.error instanceof ApiError &&
+              state.error.code === "LOCAL_AI_LIMIT"
+                ? localText(locale, "limit")
+                : t("assistantLimit")}
+            </Alert>
+          ) : state.error ? (
+            <ErrorState error={state.error} retry={() => void state.retry()} />
+          ) : null}
+          {result && (
+            <section
+              ref={answerRef}
+              tabIndex={-1}
+              className="assistant-result"
+              aria-label={t("assistantAnswer")}
+              aria-live="polite"
+            >
+              <p className="assistant-answer">{result.answer}</p>
+              {empty && <p>{t("assistantEmpty")}</p>}
+              {result.facts.length > 0 && (
+                <details className="assistant-facts-details">
+                  <summary>{t("assistantFacts")}</summary>
+                  {result.facts.length ? (
+                    <dl className="assistant-facts">
+                      {result.facts.map((fact, index) => (
+                        <div key={`${fact.key}:${index}`}>
+                          <dt>{fact.label}</dt>
+                          <dd>
+                            {fact.value_minor != null
+                              ? formatKZT(fact.value_minor, locale)
+                              : fact.count}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  ) : null}
+                </details>
+              )}
+              <div className="assistant-actions">
+                {result.actions.map((action, index) =>
+                  action.kind === "reminder_draft" ? (
+                    <Reminder
+                      key={`${index}:${action.text}`}
+                      text={action.text!}
+                      customerId={action.customer_id}
+                    />
+                  ) : (
+                    <Link
+                      className="button button-secondary"
+                      key={`${action.kind}:${index}`}
+                      to={
+                        action.kind === "open_debts"
+                          ? debtLink(action.customer_id)
+                          : destinations[action.kind]
+                      }
+                    >
+                      {t(actionLabels[action.kind])}
+                    </Link>
+                  ),
+                )}
+              </div>
+              <p className="assistant-source">
+                {t(
+                  state.demo
+                    ? "assistantDemo"
+                    : result.source === "ai"
+                      ? "assistantSourceAI"
+                      : result.source === "facts"
+                        ? "assistantSourceFacts"
+                        : "assistantSourceFallback",
+                )}
+              </p>
+              <small className="muted">
+                {t("analyticsAsOf")}:{" "}
+                <time dateTime={result.as_of}>
+                  {new Intl.DateTimeFormat("ru-KZ", {
+                    timeZone: result.timezone,
+                    year: "numeric",
+                    month: "2-digit",
+                    day: "2-digit",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  }).format(new Date(result.as_of))}
+                </time>
+              </small>
+            </section>
+          )}
+        </>
       )}
     </Card>
   );

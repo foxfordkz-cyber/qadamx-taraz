@@ -981,3 +981,37 @@ amount. No larger model installed or live cloud call made. Full AI/physical-mic
 acceptance is BLOCKED; previous Whisper-file/financial E2E does not prove it.
 New bridge tests are explicit provider doubles, not real AI measurements.
 Validation: 30 extraction/voice boundary tests and 89 assistant semantics tests passed; Ruff and diff check passed. Live provider and physical microphone not run.
+
+## 2026-11-17 — editable free Whisper text, advice mode and Taraz reference
+
+Local build only: VITE_LOCAL_AI gates free transcription and a separate labelled
+Gemini business-advice tab. Existing shop-fact mode stays intact. Quota0 is explicit;
+no automatic request/retry/save. Advice clears/cancels on business/account/locale
+change. Local status fetch has5s deadline and retry UI. START offers synthetic AI
+runtime versus original offline runtime, never merges their data.
+
+Research includes TarazReference.tsx and downloadable taraz-open-data.json:
+4 Taraz markets from the regional administration's publication28.05.2025;
+retail161.5/wholesale108.1 billionKZT are Jan–Apr2025 Zhambyl REGION aggregates,
+not Taraz city or shop totals. Source and check date17.11.2026 shown in RU/KK.
+No private merchant transactions, assumed addresses, partner claims, seed writes
+or forecast input. Exact source is recorded in JSON and QADAM_LOCAL_START_GUIDE.md.
+
+65 focused frontend tests PASS across6files; final advice/reference edits rechecked
+5/5. TypeScript, targeted ESLint, API contract check PASS. Local production build
+PASS, existing >500kB chunk warning. Backend79PASS. No new live Gemini calls;
+the prior grant is exhausted, local money operations remain available.
+Browser reproduction (synthetic existing account, no money writes/cloud calls):
+set QADAM_LOCAL_TOOLS_HOME to checkout/tmp/gemini-browser-20261115, then from
+apps/web run `npx playwright test -c e2e/local-tools.playwright.config.ts`.
+First run passed reference/download/RU-KK/Whisper, then failed because the test
+looked for the Dashboard assistant trigger on Sale. Corrected test navigates to
+/seller before opening the panel. Second run exposed an overly exact accessible
+name (the actual Dashboard button includes its description); fixed the locator.
+Full corrected Chrome rerun:1PASS/23.2s (35.3s including startup). Verified real
+login, RU/KK reference, JSON download,390px no horizontal overflow, real Whisper
+file→editable transcript, correction, quota0 disabled advice, zero draft/financial/
+assistant/advice POSTs and unchanged cloud allowance. No product failure is hidden
+by a targeted rerun. Screenshots remain ignored under apps/web/test-results.
+Physical microphone not exercised; audio is
+the existing Windows Irina synthetic WAV, processed by real offline Whisper.

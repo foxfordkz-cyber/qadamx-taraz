@@ -222,7 +222,7 @@ def build_frontend():
         WEB / "index.html",
     ]
     digest = hashlib.sha256()
-    digest.update((ORIGIN + "|local-frontend-v1|assistant|customer-ids").encode())
+    digest.update((ORIGIN + "|local-frontend-v2|assistant|customer-ids|local-ai").encode())
     for path in sorted(inputs):
         if path.is_file():
             digest.update(path.relative_to(ROOT).as_posix().encode())
@@ -242,6 +242,7 @@ def build_frontend():
         VITE_SUPABASE_PUBLISHABLE_KEY="sb_publishable_local_development",
         VITE_ASSISTANT_ENABLED="true",
         VITE_CUSTOMER_IDS_ENABLED="true",
+        VITE_LOCAL_AI="true",
     )
     run(["node", "node_modules/typescript/bin/tsc", "-b"], cwd=WEB, env=env)
     run(
