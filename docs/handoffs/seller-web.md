@@ -1062,3 +1062,11 @@ count; did not run that exhausted-budget scenario against an active allowance.
 Backend/database/Auth report READY. No model requests made in this task;
 status at verification showed 3 remaining calls (previous task snapshot was 5).
 Do not treat this allowance as a Google quota or replenish it by replacing a key.
+
+## 2026-11-17 — hide local diagnostic banner
+
+At the user's request, local_app no longer injects /local/banner.js into React
+pages. Diagnostics remain at /local; model budgets, confirmation, Auth and data
+are unchanged. Python compile and diff check passed. Restarted the same owned
+synthetic runtime; frontend/backend/database/Auth READY, 3 AI calls remaining.
+Browser dashboard verified without the yellow strip; screenshot tmp/banner-removed.jpg.

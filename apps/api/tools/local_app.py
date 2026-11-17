@@ -302,8 +302,7 @@ exhausted.textContent='Лимит AI исчерпан / AI лимиті аяқт
         if not index.exists():
             return HTMLResponse("Frontend build missing; run START_QADAM.cmd", 503)
         html = index.read_text(encoding="utf-8")
-        return HTMLResponse(
-            html.replace("</body>", '<script src="/local/banner.js"></script></body>')
-        )
+        # Diagnostics stay available at /local without covering the seller UI.
+        return HTMLResponse(html)
 
     return app
