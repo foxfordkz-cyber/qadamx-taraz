@@ -1070,3 +1070,20 @@ pages. Diagnostics remain at /local; model budgets, confirmation, Auth and data
 are unchanged. Python compile and diff check passed. Restarted the same owned
 synthetic runtime; frontend/backend/database/Auth READY, 3 AI calls remaining.
 Browser dashboard verified without the yellow strip; screenshot tmp/banner-removed.jpg.
+
+## 2026-11-23 — local coursework laboratory
+
+Open /seller/research#coursework-lab with the local seller account. The local API
+replays the approved GRU-42 checkpoint on the UK holdout (7/30 days), compares
+weekly naive and observed gross sales in GBP, and serves the aggregate workbook.
+The extension covers Dec 2009–Nov 2010 from Chen, Online Retail II (CC BY 4.0).
+It is disjoint from the 373 coursework dates and excluded from model training.
+Rebuild aggregates with scripts/build_coursework_data.py using the approved
+Coursework_Submission.zip and the UCI-502 archive. Source DOI links and filter
+definitions are in the workbook. Qwen3:0.6b uses Ollama on localhost:11434 and
+selects sentences from retrieved public research passages in RU/KK. When Ollama
+is unavailable, the UI labels retrieved passages separately. Start Ollama on
+Windows before the local Qadam launcher. No Gemini budget is required.
+Three backend regressions passed; signed-in Chrome acceptance (30-day chart,
+table, local generation and Excel download) passed. All 738 exported workbook
+rows were reconciled with the processed CSV.

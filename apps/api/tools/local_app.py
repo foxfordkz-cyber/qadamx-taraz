@@ -255,6 +255,11 @@ def local_app(home: Path):
     def console():
         return FileResponse(Path(__file__).with_name("local_console.html"))
 
+    @app.get("/local/research-dataset.xlsx", include_in_schema=False)
+    def research_dataset():
+        return FileResponse(Path(__file__).with_name("research_data") / "Qadam_UCI_738.xlsx",
+                            filename="Qadam_UCI_738.xlsx")
+
     @app.get("/local/banner.js", include_in_schema=False)
     def banner():
         return Response(

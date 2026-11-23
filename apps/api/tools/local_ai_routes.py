@@ -99,6 +99,24 @@ def router_for(home, settings, budget=None):
     router = APIRouter(prefix="/api/v1/businesses/{id}/local-ai", include_in_schema=False)
     speech = LocalProvider(home)
 
+    @router.get("/coursework/{horizon}")
+    def coursework_forecast(id: UUID, horizon: int, db: DB, user: User):
+        from tools.coursework_lab import forecast
+
+        authorize_then_release(db, id, user)
+        if horizon not in (7, 30):
+            raise APIError(422, "INVALID_HORIZON", "Choose 7 or 30 days")
+        return forecast(horizon)
+
+    @router.post("/coursework")
+    async def coursework_answer(id: UUID, payload: AdviceQuestion, db: DB, user: User):
+        from tools.coursework_lab import answer
+
+        await run_in_threadpool(authorize_then_release, db, id, user)
+        result = await answer(payload.question, payload.locale)
+        await run_in_threadpool(authorize_then_release, db, id, user)
+        return result
+
     @router.post("/transcribe")
     async def transcribe(id: UUID, request: Request, db: DB, user: User):
         await run_in_threadpool(authorize_then_release, db, id, user)

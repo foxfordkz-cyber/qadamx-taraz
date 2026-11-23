@@ -16,6 +16,8 @@ import {
 } from "../../../shared/ui";
 import { FeedbackForm } from "./FeedbackForm";
 import { TarazReference } from "./TarazReference";
+import { CourseworkLab } from "./CourseworkLab";
+import { localAIEnabled } from "../../../shared/localAI";
 import {
   demoForecast,
   demoRisk,
@@ -396,6 +398,9 @@ function ResearchScreen() {
     <section className="research-page">
       <PageHeader title={r("title")} subtitle={r("intro")} />
       {auth.demo && <Alert>{r("demo")}</Alert>}
+      {localAIEnabled() && auth.session && !auth.expired && !auth.demo && (
+        <CourseworkLab />
+      )}
       <TarazReference />
       <nav className="actions" aria-label={r("title")}>
         <a href="#forecast">{r("forecast")}</a>
