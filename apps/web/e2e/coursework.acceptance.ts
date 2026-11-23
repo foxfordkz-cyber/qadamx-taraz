@@ -23,14 +23,15 @@ test("signed-in coursework demo runs GRU and grounded local generation", async (
   await expect(lab).toContainText(/14\s?245,04/);
   await lab.getByText("Сравнить по дням", { exact: true }).click();
   await expect(lab.getByRole("row")).toHaveCount(31);
-  await lab.getByRole("button", { name: "Какие продажи за 2010-05?" }).click();
+  await lab.getByRole("textbox", { name: "Вопрос" }).fill("Как определяется возраст долга?");
   await lab.getByRole("button", { name: "Получить ответ" }).click();
   await expect(lab.getByRole("status")).toContainText("Qwen3", {
     timeout: 90000,
   });
   await expect(
-    lab.getByRole("link", { name: "UCI · 2010-05" }),
-  ).toHaveAttribute("href", "https://doi.org/10.24432/C5CG6D");
+    lab.getByRole("link", { name: "ANALYTICS_API.md" }).first(),
+  ).toHaveAttribute("href", "/local/research-sources/analytics");
+  await expect(lab.getByRole("status")).toContainText(/продаж/i);
   const download = page.waitForEvent("download");
   await lab.getByRole("link", { name: /Excel/ }).click();
   expect((await download).suggestedFilename()).toBe("Qadam_UCI_738.xlsx");

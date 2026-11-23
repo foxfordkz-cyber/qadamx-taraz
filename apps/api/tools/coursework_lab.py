@@ -82,24 +82,6 @@ def forecast(horizon: Literal[7, 30]):
 def passages(locale):
     kk = locale == "kk"
     yield (
-        "model",
-        "модель болжам прогноз gru нейрон горизонт лаг терезе әдіс архитектура",
-        "GRU (seed 42) алдыңғы 28 күн мен апта күнін пайдаланып, 7 немесе 30 күнге рекурсивті болжам жасайды."
-        if kk
-        else "GRU (seed 42) строит рекурсивный прогноз на 7 или 30 дней по предыдущим 28 дням и дню недели.",
-        "PDF · §2.6, §3",
-        UCI,
-    )
-    yield (
-        "clean",
-        "дайында тазала нөл нул обработ очист данн дерек деректер фильтр",
-        "UK сатылымынан қайталанған жолдар, күшін жойған шоттар, саны не бағасы оң емес жолдар алынды. Жазбасыз күндерге 0 GBP қойылды."
-        if kk
-        else "В британской выборке исключены дубликаты, отмены и строки с неположительным количеством или ценой. Дни без подходящих записей заполнены 0 GBP.",
-        "PDF · §2.2",
-        UCI,
-    )
-    yield (
         "market",
         "тараз базар нарық рынок рынк орын мест инфрақұрылым",
         "Ресми тарихи шолуда Таразда 14 базар мен 9 200 сауда орны көрсетілген. Есеп күні нақтыланбаған."
@@ -154,17 +136,10 @@ def retrieve(question, locale):
         return (
             selected[:4] if set(dates) == {p[0] for p in selected} and len(set(dates)) <= 4 else []
         )
-    words = re.findall(r"[\w]+", question.lower())
-    scored = []
-    for p in corpus(locale)[:5]:
-        keys = p[1].split()
-        score = sum(
-            1 for w in words if any(w == k or (len(k) >= 3 and w.startswith(k)) for k in keys)
-        )
-        if score:
-            scored.append((score, p))
-    scored.sort(key=lambda x: -x[0])
-    return [p for s, p in scored[:3] if s == scored[0][0]]
+    from tools.research_library import ranked
+
+    extra = [p for p in corpus(locale) if p[0].startswith("metrics") or p[0] == "market"]
+    return ranked(question, extra)
 
 
 async def answer(question, locale):
@@ -172,58 +147,54 @@ async def answer(question, locale):
     refs = [dict(text=p[2], source=p[3], url=p[4]) for p in docs]
     if not docs:
         return dict(mode="empty", sources=[], answer="")
-    # Constrained generation: the small model composes its answer by choosing
-    # evidence sentences. All displayed amounts and citations come from the corpus.
-    options = [str(i + 1) for i in range(len(docs))]
-    schema = {
-        "type": "object",
-        "properties": {
-            "evidence": {
-                "type": "array",
-                "items": {"type": "string", "enum": options},
-                "minItems": 1,
-                "maxItems": len(options),
-            }
-        },
-        "required": ["evidence"],
-    }
+    language = "Kazakh" if locale == "kk" else "Russian"
+    evidence = [{"id": i, "passage": r["text"]} for i, r in enumerate(refs, 1)]
+    prompt = (
+        f"Answer the user's question in {language} in one or two clear sentences. "
+        "Explain in your own words using only the supplied sources. Copy figures exactly. Use at most 45 words. "
+        "If the sources do not answer the question respond with INSUFFICIENT. "
+        "Return plain text. No lists, JSON or source IDs."
+    )
     body = dict(
-        model="qwen3:0.6b",
+        model="qwen3:1.7b",
         stream=False,
         think=False,
-        format=schema,
-        options=dict(temperature=0, num_ctx=1024, num_predict=64, num_thread=3),
+        options=dict(temperature=0, num_ctx=3072, num_predict=180, num_thread=3),
         messages=[
-            dict(
-                role="system",
-                content="Select supporting evidence sentence IDs to answer the question. Include every requested date. Return JSON.",
-            ),
-            dict(
-                role="user",
-                content=json.dumps(
-                    {
-                        "question": question,
-                        "evidence": dict(zip(options, [x["text"] for x in refs])),
-                    },
-                    ensure_ascii=False,
+            {"role": "system", "content": prompt},
+            {
+                "role": "user",
+                "content": json.dumps(
+                    {"sources": evidence, "question": question}, ensure_ascii=False
                 ),
-            ),
+            },
         ],
     )
     try:
-        async with httpx.AsyncClient(trust_env=False, timeout=75) as client:
+        async with httpx.AsyncClient(trust_env=False, timeout=145) as client:
+            tags = await client.get("http://127.0.0.1:11434/api/tags")
+            tags.raise_for_status()
+            if body["model"] not in {m["name"] for m in tags.json()["models"]}:
+                body["model"] = "qwen3:0.6b"
             response = await client.post("http://127.0.0.1:11434/api/chat", json=body)
             response.raise_for_status()
-        ids = json.loads(response.json()["message"]["content"])["evidence"]
-        if not isinstance(ids, list) or not ids or not all(i in options for i in ids):
-            raise ValueError("Invalid evidence")
-        if any(p[0][:1].isdigit() for p in docs) and set(ids) != set(options):
-            raise ValueError("Incomplete date coverage")
-        selected = list(dict.fromkeys(ids))
-        return dict(
-            mode="qwen3:0.6b",
-            sources=refs,
-            answer=" ".join(refs[int(i) - 1]["text"] for i in selected),
-        )
+        msg = response.json()
+        if msg.get("done_reason") == "length":
+            raise ValueError("Incomplete generation")
+        answer_text = msg["message"]["content"].strip()
+        if not answer_text or "INSUFFICIENT" in answer_text.upper():
+            return dict(mode="retrieval", sources=refs, answer="")
+        cited = refs
+
+        def numbers(s):
+            return set(
+                re.findall(
+                    r"\d+(?:\.\d+)?", re.sub(r"(?<=\d),(?=\d{3}\b)", "", s).replace(",", ".")
+                )
+            )
+
+        if numbers(answer_text) - numbers(" ".join(r["text"] for r in cited)):
+            raise ValueError("Unverified figure")
+        return dict(mode=body["model"], sources=cited, answer=answer_text.strip())
     except (httpx.HTTPError, ValueError, TypeError, KeyError):
         return dict(mode="retrieval", sources=refs, answer="")

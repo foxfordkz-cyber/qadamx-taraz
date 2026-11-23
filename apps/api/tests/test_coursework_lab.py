@@ -27,3 +27,15 @@ def test_evidence_filters_date_level_and_reports_missing_evidence():
     assert retrieve("2026-05-12", "ru") == []
     assert retrieve("погода", "ru") == []
     assert retrieve("30 күндік болжам қатесі қандай?", "kk")[0][0] == "metrics30"
+
+
+def test_documents_are_retrieved_across_languages_and_topics():
+    for q, prefix in [
+        ("Қарыздың жасы қалай есептеледі?", "analytics-"),
+        ("Как проверить результат повторного создания клиента?", "customers-"),
+        ("Как при валидации исключили утечку будущего?", "page-15-"),
+        ("Дауыс нобайы қалай расталады?", "voice-"),
+    ]:
+        docs = retrieve(q, "kk")
+        assert any(p[0].startswith(prefix) for p in docs)
+        assert all(p[4].startswith("/local/research-sources/") for p in docs)

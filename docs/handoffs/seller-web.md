@@ -1087,3 +1087,14 @@ Windows before the local Qadam launcher. No Gemini budget is required.
 Three backend regressions passed; signed-in Chrome acceptance (30-day chart,
 table, local generation and Excel download) passed. All 738 exported workbook
 rows were reconciled with the processed CSV.
+
+## Local research assistant — 2026-11-23
+
+The research lab now indexes excerpts from 18 approved coursework pages, four
+repository contracts and public data. Loopback Ollama Qwen3 1.7B generates prose
+from ranked passages. Evidence opens locally by document ID. Unsupported figures,
+incomplete or missing responses show excerpts only. The small models can still
+misinterpret a source; Kazakh debt-age acceptance returned excerpts only.
+Four backend checks passed. Signed-in Chrome typed a free-form debt-age question,
+received a Qwen answer referring to the sale, verified the analytics source and
+downloaded the workbook (52.9s). Cloud counter stayed at two.

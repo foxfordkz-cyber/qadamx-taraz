@@ -458,7 +458,7 @@ function SaleForm() {
                       {localText(locale, "transcribe")}
                     </Button>
                     {localStatus.data?.advice && (
-                      <p role="status">Gemini: {localStatus.data.remaining}</p>
+                      <p role="status">{locale === "kk" ? "Gemini тест сұрауларының қалдығы" : "Остаток тестовых запросов Gemini"}: {localStatus.data.remaining}</p>
                     )}
                     {localStatus.data?.advice &&
                       localStatus.data.remaining === 0 && (
