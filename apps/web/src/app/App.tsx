@@ -1,3 +1,4 @@
+import { NeuralLab } from "../features/seller/research/NeuralLab";
 import { useEffect, useState } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useAuth } from "./auth";
@@ -155,6 +156,7 @@ export function App({
           <Route path="customers" element={<CustomersPage />} />
           <Route path="catalog" element={<CatalogPage />} />
           <Route path="analytics" element={<AnalyticsPage />} />
+          <Route path="deep-learning" element={<NeuralLab />} />
           <Route path="research" element={<ResearchPage />} />
           {(["sale", "debts", "history", "summary"] as const).map((key) => (
             <Route

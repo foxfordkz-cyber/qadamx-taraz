@@ -4,9 +4,6 @@ import { useBusiness, useRuntime } from "../../../app/runtime";
 import { useI18n } from "../../../shared/i18n";
 import { Button, Card } from "../../../shared/ui";
 
-type Day = { date: string; actual: number; gru: number; weekly: number };
-type Metric = { mae: number; rmse: number };
-type Report = { rows: Day[]; gru: Metric; weekly: Metric };
 type Reply = {
   mode: string;
   answer: string;
@@ -20,15 +17,8 @@ function Lab({ kk }: { kk: boolean }) {
   const { api, scope } = useRuntime();
   const { business } = useBusiness();
   const base = `/businesses/${business.id}/local-ai/coursework`;
-  const [h, setH] = useState(7);
   const [question, setQuestion] = useState("");
   const [asked, setAsked] = useState("");
-  const forecast = useQuery({
-    queryKey: [scope, base, h],
-    retry: false,
-    queryFn: async ({ signal }) =>
-      (await api.request(base + "/" + h, { signal })) as Report,
-  });
   const reply = useQuery({
     queryKey: [scope, base, "rag", kk, asked],
     enabled: !!asked,
@@ -39,134 +29,33 @@ function Lab({ kk }: { kk: boolean }) {
       (await api.request(base, {
         method: "POST",
         signal,
-        body: JSON.stringify({ question: asked, locale: kk ? "kk" : "ru" }),
+        body: JSON.stringify({
+          question: asked,
+          coursework_only: true,
+          locale: kk ? "kk" : "ru",
+        }),
       })) as Reply,
   });
-  const fmt = (n: number) =>
-    n.toLocaleString(kk ? "kk-KZ" : "ru-KZ", { maximumFractionDigits: 2 });
   const examples = kk
     ? [
-        "2010-05 айындағы сатылым қанша?",
-        "30 күндік болжам қатесі қандай?",
-        "Деректер қалай тазаланды?",
+        "GRU мен LSTM жады қалай ерекшеленеді?",
         "Валидацияда болашақ ақпараттың әсері қалай шектелді?",
-        "Қарыздың жасы қалай есептеледі?",
-        "Клиентті қайта сақтасам не болады?",
+        "30 күндік болжам қатесі қандай?",
       ]
     : [
-        "Какие продажи за 2010-05?",
-        "Какова ошибка за 30 дней?",
-        "Как очищены данные?",
+        "Чем различается память GRU и LSTM?",
         "Как при валидации исключили утечку будущего?",
-        "Как определяется возраст долга?",
-        "Как проверить результат повторного создания клиента?",
+        "Какова ошибка за 30 дней?",
       ];
-  const r = forecast.data;
-  const labels = [kk ? "Нақты" : "Факт", "GRU", "Seasonal Naive"];
-  const series = ["actual", "gru", "weekly"] as const;
-  const colors = ["#165947", "#905312", "#4c63a6"];
-  const max = r
-    ? Math.max(1, ...r.rows.flatMap((d) => series.map((k) => d[k])))
-    : 1;
   return (
-    <Card id="coursework-lab">
+    <Card id="research-rag">
       <h2>
-        {kk ? "Сатылымды болжау зертханасы" : "Лаборатория прогноза продаж"}
+        {kk ? "Курстық жұмыс бойынша сұрақ" : "Вопрос по курсовой работе"}
       </h2>
       <p>
-        UCI Online Retail · UK · GBP.{" "}
         {kk
-          ? "2011 жылғы 9 қарашадан бастап нақты сатылымды GRU және өткен аптаның болжамымен салыстырыңыз."
-          : "Сравните реальные продажи с прогнозом GRU и повторением прошлой недели начиная с 9 ноября 2011 года."}
-      </p>
-      <div className="actions">
-        {[7, 30].map((n) => (
-          <Button
-            key={n}
-            variant={h === n ? "primary" : "secondary"}
-            aria-pressed={h === n}
-            onClick={() => setH(n)}
-          >
-            {n} {kk ? "күн" : "дней"}
-          </Button>
-        ))}
-      </div>
-      {forecast.isPending && (
-        <p role="status">{kk ? "Есептелуде…" : "Расчёт…"}</p>
-      )}
-      {forecast.isError && (
-        <Button onClick={() => void forecast.refetch()}>
-          {kk ? "Болжамды қайта жүктеу" : "Повторить загрузку прогноза"}
-        </Button>
-      )}
-      {r && (
-        <>
-          <p>
-            {labels.map((l, i) => (
-              <strong key={l} style={{ color: colors[i], marginRight: "1em" }}>
-                {l}
-              </strong>
-            ))}
-          </p>
-          <svg
-            viewBox="0 0 600 150"
-            role="img"
-            aria-label={labels.join(" / ")}
-            style={{ width: "100%", maxHeight: 220 }}
-          >
-            {series.map((key, j) => (
-              <polyline
-                key={key}
-                fill="none"
-                stroke={colors[j]}
-                strokeWidth="2.4"
-                strokeDasharray={j === 2 ? "5 4" : undefined}
-                points={r.rows
-                  .map(
-                    (d, i) =>
-                      `${4 + (i * 592) / (h - 1)},${145 - (140 * d[key]) / max}`,
-                  )
-                  .join(" ")}
-              />
-            ))}
-          </svg>
-          <p>
-            GRU · MAE {fmt(r.gru.mae)} GBP · RMSE {fmt(r.gru.rmse)} GBP
-            <br />
-            Seasonal Naive · MAE {fmt(r.weekly.mae)} GBP · RMSE{" "}
-            {fmt(r.weekly.rmse)} GBP
-          </p>
-          <details>
-            <summary>
-              {kk ? "Күндер бойынша салыстыру" : "Сравнить по дням"}
-            </summary>
-            <table>
-              <thead>
-                <tr>
-                  {[kk ? "Күні" : "Дата", ...labels].map((l) => (
-                    <th key={l}>{l}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {r.rows.map((d) => (
-                  <tr key={d.date}>
-                    <td>{d.date}</td>
-                    {series.map((k) => (
-                      <td key={k}>{fmt(d[k])}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </details>
-        </>
-      )}
-      <h3 id="research-rag">{kk ? "Дереккөзден сұрау · RAG" : "Спросить по источникам · RAG"}</h3>
-      <p>
-        {kk
-          ? "Жергілікті Qwen · Gemini сұрауын жұмсамайды. Болжам, модельді бағалау, төлем, қарыз, клиент немесе дауыс нобайы туралы сұраңыз. UCI сатылымын күн (YYYY-MM-DD) немесе ай (YYYY-MM) бойынша іздеуге болады."
-          : "Локальная Qwen · без расхода запросов Gemini. Спросите о прогнозе, оценке моделей, оплате, долгах, клиентах или голосовых черновиках. Продажи UCI можно искать по дню (YYYY-MM-DD) и месяцу (YYYY-MM)."}
+          ? "Жергілікті Qwen жауапты табылған үзінділерге сүйеніп құрастырады. Әр үзіндінің дереккөзін аша аласыз."
+          : "Локальная Qwen составляет ответ по найденным фрагментам. У каждого фрагмента можно открыть источник."}
       </p>
       <div className="actions">
         {examples.map((q) => (
@@ -230,11 +119,6 @@ function Lab({ kk }: { kk: boolean }) {
           </>
         )
       )}
-      <a href="/local/research-dataset.xlsx" download>
-        {kk
-          ? "738 күндік деректерді жүктеу (Excel)"
-          : "Скачать данные за 738 дней (Excel)"}
-      </a>
     </Card>
   );
 }

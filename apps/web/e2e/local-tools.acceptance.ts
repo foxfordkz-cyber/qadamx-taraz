@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-test("real local Whisper file, exhausted cloud allowance and public Taraz reference", async ({
+test("real local Whisper file, exhausted cloud allowance and local research navigation", async ({
   page,
   request,
 }, info) => {
@@ -33,32 +33,8 @@ test("real local Whisper file, exhausted cloud allowance and public Taraz refere
   await page.getByRole("button", { name: "Войти", exact: true }).click();
   await expect(page).toHaveURL(/\/seller/);
   await page.goto("/seller/research");
-  const reference = page.locator("#taraz-open-data");
-  await expect(
-    reference.getByRole("heading", { name: "Тараз: открытые данные" }),
-  ).toBeVisible();
-  await expect(reference).toContainText("161,5 млрд ₸");
-  const download = page.waitForEvent("download");
-  await reference.getByRole("link", { name: /Скачать данные/ }).click();
-  const downloaded = JSON.parse(
-    readFileSync((await (await download).path())!, "utf8"),
-  );
-  expect(downloaded.provenance).toBe("official_public_reference");
-  expect(downloaded.markets).toHaveLength(7);
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole("button", { name: "KZ", exact: true }).click();
-  await expect(reference).toContainText("Тараз: ашық деректер");
-  await expect(reference).toContainText("дүкеніңіздің сатылымдары");
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= window.innerWidth,
-    ),
-  ).toBe(true);
-  await reference.screenshot({
-    path: info.outputPath("taraz-real-reference-kk.png"),
-  });
-  await page.getByRole("button", { name: "RU", exact: true }).click();
-  await page.setViewportSize({ width: 1366, height: 900 });
+  await expect(page.locator("#risk")).toBeVisible();
+  await expect(page.locator("#taraz-open-data, #feedback")).toHaveCount(0);
   await page.goto("/seller/sale");
   await page
     .locator('input[type="file"]')

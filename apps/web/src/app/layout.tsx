@@ -1,3 +1,4 @@
+import { localAIEnabled } from "../shared/localAI";
 import { useState } from "react";
 import {
   Link,
@@ -30,7 +31,7 @@ const primaryLinks: SellerLink[] = [
   { path: "analytics", label: "analytics", icon: "summary" },
   { path: "inquiries", label: "inquiries", icon: "inquiries" },
 ];
-const secondaryLinks: SellerLink[] = [
+const businessLinks: SellerLink[] = [
   { path: "customers", label: "customers", icon: "customers" },
   { path: "catalog", label: "catalog", icon: "catalog" },
   { path: "history", label: "history", icon: "history" },
@@ -40,6 +41,13 @@ const secondaryLinks: SellerLink[] = [
 export function SellerLayout() {
   const { t } = useI18n();
   const auth = useAuth();
+  const secondaryLinks: SellerLink[] =
+    localAIEnabled() && !auth.demo
+      ? [
+          ...businessLinks,
+          { path: "deep-learning", label: "neuralLab", icon: "summary" },
+        ]
+      : businessLinks;
   const { drafts } = useRuntime();
   const { business, businesses, selectBusiness } = useBusiness();
   const navigate = useNavigate();

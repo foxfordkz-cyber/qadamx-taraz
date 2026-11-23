@@ -29,6 +29,10 @@ class AdviceQuestion(BaseModel):
     locale: Literal["ru", "kk"]
 
 
+class CourseworkQuestion(AdviceQuestion):
+    coursework_only: bool = False
+
+
 class AdviceAnswer(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     answer: Annotated[str, Field(min_length=1, max_length=4000)]
@@ -108,12 +112,81 @@ def router_for(home, settings, budget=None):
             raise APIError(422, "INVALID_HORIZON", "Choose 7 or 30 days")
         return forecast(horizon)
 
+    @router.get("/deep-learning/shop-pattern")
+    def shop_pattern(id: UUID, db: DB, user: User):
+        from app.services import ledger
+        from app.services.research import FORECAST_QUERY
+        from tools.shop_studio import scan_shop
+
+        ledger.require_membership(db, id, user)
+        rows = (
+            db.execute(FORECAST_QUERY, {"business_id": id, "as_of": None})
+            .mappings()
+            .one()["history"]
+        )
+        db.rollback()
+        result = scan_shop(rows)
+        authorize_then_release(db, id, user)
+        return result
+
+    @router.post("/deep-learning/plan")
+    async def plan(id: UUID, payload: AdviceQuestion, db: DB, user: User):
+        from tools.shop_studio import interpret_plan
+
+        await run_in_threadpool(authorize_then_release, db, id, user)
+        result = await interpret_plan(payload.question)
+        await run_in_threadpool(authorize_then_release, db, id, user)
+        return result
+
+    @router.get("/deep-learning/compare/{horizon}")
+    def compare(id: UUID, horizon: int, db: DB, user: User):
+        from tools.neural_lab import backtest
+
+        authorize_then_release(db, id, user)
+        if horizon not in (7, 30):
+            raise APIError(422, "INVALID_HORIZON", "Choose 7 or 30 days")
+        return backtest(horizon)
+
+    @router.get("/deep-learning/scenario")
+    def simulate(
+        id: UUID,
+        model: Literal["MLP", "GRU", "LSTM"],
+        horizon: int,
+        span: int,
+        percent: int,
+        db: DB,
+        user: User,
+    ):
+        from tools.neural_lab import scenario
+
+        authorize_then_release(db, id, user)
+        try:
+            return scenario(model, horizon, span, percent)
+        except ValueError as exc:
+            raise APIError(422, "INVALID_SCENARIO", str(exc)) from exc
+
+    @router.get("/deep-learning/anomalies")
+    def anomalies(id: UUID, db: DB, user: User):
+        from tools.retail_autoencoder import anomaly_report
+
+        authorize_then_release(db, id, user)
+        return anomaly_report()
+
+    @router.get("/deep-learning/memory/{model}")
+    def memory(id: UUID, model: Literal["MLP", "GRU", "LSTM"], db: DB, user: User):
+        from tools.neural_lab import occlusion
+
+        authorize_then_release(db, id, user)
+        return occlusion(model)
+
     @router.post("/coursework")
-    async def coursework_answer(id: UUID, payload: AdviceQuestion, db: DB, user: User):
+    async def coursework_answer(id: UUID, payload: CourseworkQuestion, db: DB, user: User):
         from tools.coursework_lab import answer
 
         await run_in_threadpool(authorize_then_release, db, id, user)
-        result = await answer(payload.question, payload.locale)
+        result = await answer(
+            payload.question, payload.locale, coursework_only=payload.coursework_only
+        )
         await run_in_threadpool(authorize_then_release, db, id, user)
         return result
 

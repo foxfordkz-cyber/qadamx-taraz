@@ -87,8 +87,11 @@ def index():
     return chunks
 
 
-def ranked(question, extra):
-    entries = [*extra, *index()]
+def ranked(question, extra, *, coursework_only=False):
+    docs = index()
+    if coursework_only:
+        docs = [p for p in docs if p[0].startswith("page-") and not p[0].startswith("page-11-")]
+    entries = [*extra, *docs]
     # Bilingual subject vocabulary routes a question to a document collection;
     # the response itself comes from retrieved text, never from these tags.
     domains = [

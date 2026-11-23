@@ -2,10 +2,8 @@
 
 import csv
 import json
-import math
 import re
 from collections import defaultdict
-from datetime import date
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -28,55 +26,19 @@ def days():
 def forecast(horizon: Literal[7, 30]):
     if horizon not in (7, 30):
         raise ValueError("Unsupported horizon")
-    m = json.loads((DATA / "gru42.json").read_text())
-    wi, wh, bi, bh, head, bias = m["weights"]
-    history = [float(r["sales_gbp"]) for r in days() if r["period"] in ("train", "validation")]
-    test = [r for r in days() if r["period"] == "test"][:horizon]
-    weekly = history[-7:]
-    result = []
-    for k, row in enumerate(test):
-        state = [0.0] * 32
-        for observation in history[-28:]:
-            x = (observation - m["mean"]) / m["std"]
-            recurrent = [
-                b + sum(a * v for a, v in zip(wh[i * 32 : (i + 1) * 32], state))
-                for i, b in enumerate(bh)
-            ]
-            inputs = [b + w * x for b, w in zip(bi, wi)]
+    from tools.neural_lab import backtest
 
-            def gate(i):
-                return 1 / (1 + math.exp(-inputs[i] - recurrent[i]))
-
-            updated = []
-            for j in range(32):
-                z = gate(j + 32)
-                candidate = math.tanh(inputs[j + 64] + gate(j) * recurrent[j + 64])
-                updated.append((1 - z) * candidate + z * state[j])
-            state = updated
-        weekday = date.fromisoformat(row["date"]).weekday()
-        val = max(
-            0.0,
-            (sum(a * b for a, b in zip(head, state)) + head[32 + weekday] + bias[0]) * m["std"]
-            + m["mean"],
+    result = backtest(horizon)
+    rows = [
+        dict(
+            date=d,
+            actual=result["actual"][i],
+            gru=result["forecasts"]["GRU"][i],
+            weekly=result["forecasts"]["Seasonal Naive"][i],
         )
-        history.append(val)
-        result.append(
-            dict(
-                date=row["date"],
-                actual=float(row["sales_gbp"]),
-                gru=round(val, 2),
-                weekly=weekly[k % 7],
-            )
-        )
-
-    def metrics(key):
-        errors = [r[key] - r["actual"] for r in result]
-        return dict(
-            mae=round(sum(map(abs, errors)) / horizon, 2),
-            rmse=round(math.sqrt(sum(e * e for e in errors) / horizon), 2),
-        )
-
-    return dict(rows=result, gru=metrics("gru"), weekly=metrics("weekly"))
+        for i, d in enumerate(result["dates"])
+    ]
+    return dict(rows=rows, gru=result["metrics"]["GRU"], weekly=result["metrics"]["Seasonal Naive"])
 
 
 def passages(locale):
@@ -129,7 +91,7 @@ def corpus(locale):
     return list(passages(locale))
 
 
-def retrieve(question, locale):
+def retrieve(question, locale, *, coursework_only=False):
     dates = re.findall(r"\b\d{4}-\d{2}(?:-\d{2})?\b", question)
     if dates:
         selected = [p for p in corpus(locale) if p[0] in dates]
@@ -138,12 +100,16 @@ def retrieve(question, locale):
         )
     from tools.research_library import ranked
 
-    extra = [p for p in corpus(locale) if p[0].startswith("metrics") or p[0] == "market"]
-    return ranked(question, extra)
+    extra = [
+        p
+        for p in corpus(locale)
+        if p[0].startswith("metrics") or (not coursework_only and p[0] == "market")
+    ]
+    return ranked(question, extra, coursework_only=coursework_only)
 
 
-async def answer(question, locale):
-    docs = retrieve(question, locale)
+async def answer(question, locale, *, coursework_only=False):
+    docs = retrieve(question, locale, coursework_only=coursework_only)
     refs = [dict(text=p[2], source=p[3], url=p[4]) for p in docs]
     if not docs:
         return dict(mode="empty", sources=[], answer="")

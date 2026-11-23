@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../../app/auth";
 import { useBusiness, useRuntime } from "../../../app/runtime";
 import { formatKZT } from "../../../shared/format";
@@ -14,15 +14,11 @@ import {
   Select,
   Spinner,
 } from "../../../shared/ui";
-import { FeedbackForm } from "./FeedbackForm";
-import { TarazReference } from "./TarazReference";
-import { CourseworkLab } from "./CourseworkLab";
 import { localAIEnabled } from "../../../shared/localAI";
 import {
   demoForecast,
   demoRisk,
   downloadResearch,
-  readFeedbackPage,
   readForecast,
   readRisk,
   researchQuery,
@@ -341,13 +337,12 @@ export function ResearchPage() {
 }
 function ResearchScreen() {
   const auth = useAuth();
+  const { hash } = useLocation();
   const { business } = useBusiness();
-  const { api, scope, drafts } = useRuntime();
+  const { api, scope } = useRuntime();
   const { r } = useResearchText();
   const [horizon, setHorizon] = useState<7 | 30>(7);
   const [riskCursor, setRiskCursor] = useState("");
-  const [feedbackCursor, setFeedbackCursor] = useState("");
-  const [review, setReview] = useState(false);
   const enabled =
     !auth.expired &&
     (auth.demo ||
@@ -377,35 +372,22 @@ function ResearchScreen() {
       read: (v) => readRisk(v, business.id),
     }),
   );
-  const feedback = useQuery(
-    researchQuery({
-      ...shared,
-      enabled: enabled && !auth.demo && review,
-      resource: "feedback",
-      params: {
-        limit: "25",
-        ...(feedbackCursor ? { cursor: feedbackCursor } : {}),
-      },
-      sample: () => ({
-        business_id: business.id,
-        items: [],
-        next_cursor: null,
-      }),
-      read: (v) => readFeedbackPage(v, business.id),
-    }),
-  );
+  if (
+    localAIEnabled() &&
+    (hash === "#coursework-lab" || hash === "#research-rag")
+  ) {
+    return <Navigate replace to={`/seller/deep-learning${hash}`} />;
+  }
   return (
     <section className="research-page">
       <PageHeader title={r("title")} subtitle={r("intro")} />
       {auth.demo && <Alert>{r("demo")}</Alert>}
-      {localAIEnabled() && auth.session && !auth.expired && !auth.demo && (
-        <CourseworkLab />
-      )}
-      <TarazReference />
       <nav className="actions" aria-label={r("title")}>
         <a href="#forecast">{r("forecast")}</a>
         <a href="#risk">{r("risk")}</a>
-        <a href="#feedback">{r("feedback")}</a>
+        {localAIEnabled() && !auth.demo && (
+          <Link to="/seller/deep-learning">{r("neuralLab")}</Link>
+        )}
         <Link to="/seller/analytics">{r("analytics")}</Link>
       </nav>
       {!enabled ? (
@@ -462,79 +444,6 @@ function ResearchScreen() {
                 </Button>
               )}
             </div>
-          </Card>
-          <Card id="feedback">
-            <h2>{r("feedback")}</h2>
-            <FeedbackForm
-              api={api}
-              businessId={business.id}
-              enabled={enabled && !auth.demo}
-              drafts={drafts}
-              scope={scope}
-            />
-            {!auth.demo && (
-              <details>
-                <summary>{r("myResponses")}</summary>
-                <Button
-                  variant="secondary"
-                  onClick={() => {
-                    if (review) void feedback.refetch();
-                    else setReview(true);
-                  }}
-                >
-                  {r("review")}
-                </Button>
-                {review &&
-                  (feedback.isPending ? (
-                    <Spinner />
-                  ) : feedback.isError ? (
-                    <ErrorState
-                      error={feedback.error}
-                      retry={() => void feedback.refetch()}
-                    />
-                  ) : (
-                    <>
-                      {!feedback.data.items.length && (
-                        <p>{r("emptyResponses")}</p>
-                      )}
-                      <ul>
-                        {feedback.data.items.map((item) => (
-                          <li key={item.id}>
-                            {item.created_at.slice(0, 10)}: {item.improve_first}
-                          </li>
-                        ))}
-                      </ul>
-                      <Button
-                        variant="secondary"
-                        onClick={() =>
-                          downloadResearch(
-                            feedback.data,
-                            "qadam-my-feedback-page.json",
-                          )
-                        }
-                      >
-                        {r("download")}
-                      </Button>
-                      <div className="actions">
-                        {feedbackCursor && (
-                          <Button onClick={() => setFeedbackCursor("")}>
-                            {r("first")}
-                          </Button>
-                        )}
-                        {feedback.data.next_cursor && (
-                          <Button
-                            onClick={() =>
-                              setFeedbackCursor(feedback.data.next_cursor!)
-                            }
-                          >
-                            {r("next")}
-                          </Button>
-                        )}
-                      </div>
-                    </>
-                  ))}
-              </details>
-            )}
           </Card>
         </>
       )}

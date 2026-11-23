@@ -130,7 +130,7 @@ test("SQL → signed owner → real API → 7/30 UI, loading/error/retry and emp
   expect(errors).toEqual([]);
 });
 
-test("feedback commits despite lost response; explicit replay has one DB row, reload and private review", async ({
+test("retained feedback API replays once and remains private after removal of collection UI", async ({
   page,
   request,
 }) => {
@@ -139,163 +139,49 @@ test("feedback commits despite lost response; explicit replay has one DB row, re
   const token = await login(page);
   await page.getByLabel("Торговая точка").selectOption(info.business);
   await navigateSeller(page, "research");
-  await page.getByText("Мои сохранённые ответы", { exact: true }).click();
-  await page.getByRole("button", { name: "Загрузить мои ответы" }).click();
-  await expect(
-    page.getByText("Сохранённых ответов нет.", { exact: true }),
-  ).toBeVisible();
-  const priority =
-    "QA PostgreSQL: синтетический отзыв, не участник исследования";
-  await page.getByLabel(/Что улучшить первым/).fill(priority);
-  await page.getByRole("button", { name: "Отправить отзыв" }).click();
-  await expect(page.getByText(/Проверьте согласие и длину/)).toBeVisible();
-  expect(sqlEvidence().feedback).toHaveLength(before.feedback.length);
-  await page.getByLabel(/Согласен на описанную/).check();
-  const bodies: unknown[] = [];
-  let receipt: { id: string; client_request_id: string } | undefined;
-  await page.route("**/research/feedback", async (route) => {
-    if (route.request().method() !== "POST") return route.continue();
-    bodies.push(route.request().postDataJSON());
-    const response = await route.fetch(); // Actual FastAPI commits to PostgreSQL.
-    expect(response.status()).toBe(201);
-    receipt = await response.json();
-    if (bodies.length === 1) return route.abort("connectionfailed");
-    return route.fulfill({ response });
-  });
-  await page.getByRole("button", { name: "Отправить отзыв" }).dblclick();
-  await expect(page.getByText(/Результат отправки неизвестен/)).toBeVisible();
-  expect(bodies).toHaveLength(1);
-  await expect(page.getByLabel(/Что улучшить первым/)).toHaveValue(priority);
-  // The unknown intent survives SPA navigation and a different business.
-  await navigateSeller(page, "customers");
-  await navigateSeller(page, "research");
-  await page.getByLabel("Торговая точка").selectOption(info.empty);
-  await expect(page.getByLabel(/Что улучшить первым/)).toHaveValue("");
-  await page.getByLabel("Торговая точка").selectOption(info.business);
-  await expect(page.getByLabel(/Что улучшить первым/)).toHaveValue(priority);
-  expect(bodies).toHaveLength(1);
-  await page.getByRole("button", { name: "Повторить тот же ответ" }).click();
-  await expect(page.getByText(/Ответ сохранён сервером/)).toContainText(
-    receipt!.id,
-  );
-  expect(bodies).toHaveLength(2);
-  expect(bodies[0]).toEqual(bodies[1]);
-  const persisted = sqlEvidence();
-  expect(persisted.feedback).toHaveLength(before.feedback.length + 1);
+  await expect(page.locator("#risk")).toBeVisible();
+  await expect(page.locator("#feedback")).toHaveCount(0);
+  const url = `${origin}/api/v1/businesses/${info.business}/research/feedback`;
+  const headers = { Authorization: `Bearer ${token}` };
+  const data = {
+    client_request_id: crypto.randomUUID(),
+    language: "ru",
+    consent: true,
+    consent_version: "v1",
+    features_used: [],
+    sales_debt_clarity: null,
+    forecast_usefulness: null,
+    risk_clarity: null,
+    improve_first: "Synthetic API regression",
+  };
+  const first = await request.post(url, { headers, data });
+  expect(first.status()).toBe(201);
+  const receipt = await first.json();
+  const repeated = await request.post(url, { headers, data });
+  expect(repeated.ok()).toBe(true);
+  expect((await repeated.json()).id).toBe(receipt.id);
   expect(
-    persisted.feedback.find((r: { id: string }) => r.id === receipt!.id)
+    (
+      await request.post(url, {
+        headers,
+        data: { ...data, improve_first: "changed" },
+      })
+    ).status(),
+  ).toBe(409);
+  const after = sqlEvidence();
+  expect(after.feedback).toHaveLength(before.feedback.length + 1);
+  expect(
+    after.feedback.find((row: { id: string }) => row.id === receipt.id)
       ?.consent,
   ).toBe(true);
-  expect(persisted.migration).toBe("0009_research_feedback");
-  expect(persisted.ledger).toEqual(before.ledger);
-  const changed = await request.post(
-    `${origin}/api/v1/businesses/${info.business}/research/feedback`,
-    {
-      headers: { Authorization: `Bearer ${token}` },
-      data: { ...(bodies[0] as object), improve_first: "changed" },
-    },
-  );
-  expect(changed.status()).toBe(409);
-  await page.reload();
-  await expect(page.getByLabel("Торговая точка")).toHaveValue(info.business);
-  await page.getByText("Мои сохранённые ответы", { exact: true }).click();
-  await page.getByRole("button", { name: "Загрузить мои ответы" }).click();
-  await expect(page.locator("#feedback li")).toContainText(priority);
-  await page.screenshot({
-    path: `${evidence}/postgres-feedback-persisted.png`,
-    fullPage: true,
-  });
+  expect(after.ledger).toEqual(before.ledger);
   await page.getByRole("button", { name: "Выйти", exact: true }).click();
-  await expect(page.locator("#feedback")).toHaveCount(0);
-  const otherToken = await login(page, "b");
-  await expect(page.getByLabel("Торговая точка")).not.toHaveValue(
-    info.business,
-  );
-  await navigateSeller(page, "research");
-  await expect(page.getByText(priority, { exact: true })).toHaveCount(0);
-  const foreign = await request.get(
-    `${origin}/api/v1/businesses/${info.business}/research/feedback`,
-    {
-      headers: { Authorization: `Bearer ${otherToken}` },
-    },
-  );
-  expect(foreign.status()).toBe(404);
-  await page.getByRole("button", { name: "Выйти", exact: true }).click();
-  await login(page);
-  await expect(page.getByLabel("Торговая точка")).toHaveValue(info.business);
-  await navigateSeller(page, "research");
-  await expect(page.getByLabel(/Что улучшить первым/)).toHaveValue("");
-});
-
-test("unsaved feedback remains in session memory; reload/logout warn, discard is explicit", async ({
-  page,
-  request,
-}) => {
-  const info = await (await request.get(`${origin}/__qa/info`)).json();
-  const before = sqlEvidence();
-  let posts = 0;
-  page.on("request", (r) => {
-    if (r.method() === "POST" && r.url().includes("/research/feedback"))
-      posts++;
-  });
-  await login(page);
-  await page.getByLabel("Торговая точка").selectOption(info.business);
-  await navigateSeller(page, "research");
-  const text = "Unsubmitted synthetic QA draft, never a research participant";
-  await page.getByLabel(/Что улучшить первым/).fill(text);
-  await page.getByLabel(/Согласен на описанную/).check();
-  await navigateSeller(page, "debts");
-  await expect(
-    page.getByRole("heading", { name: "Мне должны", exact: true }),
-  ).toBeVisible();
-  // Route change closes the secondary menu. Wait for that UI
-  // transition before deciding whether the Research link is already visible.
-  await expect(page.locator(".seller-secondary-nav")).not.toHaveAttribute(
-    "open",
-  );
-  await navigateSeller(page, "research");
-  await expect(page.getByLabel(/Что улучшить первым/)).toHaveValue(text);
-  await expect(page.getByLabel(/Согласен на описанную/)).toBeChecked();
-  const storage = await page.evaluate(() =>
-    JSON.stringify({
-      local: { ...localStorage },
-      session: { ...sessionStorage },
-    }),
-  );
-  expect(storage.includes(text)).toBe(false); // Never print auth storage in failures/artifacts.
-  const reloadDialog = page.waitForEvent("dialog");
-  // A cancelled reload has no navigation to await. Trigger the real browser
-  // action, then observe its beforeunload dialog and the still-present form.
-  await page.evaluate(() => {
-    window.setTimeout(() => window.location.reload(), 0);
-  });
-  const dialog = await reloadDialog;
-  expect(dialog.type()).toBe("beforeunload");
-  await dialog.dismiss();
-  await expect(page.getByLabel(/Что улучшить первым/)).toHaveValue(text);
-  const logoutDialog = page.waitForEvent("dialog");
-  const logout = page
-    .getByRole("button", { name: "Выйти", exact: true })
-    .click();
-  const confirmation = await logoutDialog;
-  expect(confirmation.message()).toContain("несохранённый отзыв");
-  await confirmation.dismiss();
-  await logout;
-  await expect(page.getByLabel(/Что улучшить первым/)).toHaveValue(text);
-  await page.getByRole("button", { name: "KZ", exact: true }).click();
-  await expect(page.getByText(/Серверде сақталмаған/)).toBeVisible();
-  await page.screenshot({
-    path: `${evidence}/research-unsaved-kk.png`,
-    fullPage: true,
-  });
-  page.once("dialog", (d) => d.accept());
-  await page.getByRole("button", { name: "Жобаны жою", exact: true }).click();
-  await expect(page.getByLabel(/Алдымен нені жақсарту/)).toHaveValue("");
-  await page.reload(); // Clean draft no longer registers a beforeunload warning.
-  await expect(page.getByLabel("Сауда нүктесі")).toHaveValue(info.business);
-  expect(posts).toBe(0);
-  expect(sqlEvidence().feedback).toEqual(before.feedback);
-  expect(sqlEvidence().ledger).toEqual(before.ledger);
+  const other = await login(page, "b");
+  expect(
+    (
+      await request.get(url, { headers: { Authorization: `Bearer ${other}` } })
+    ).status(),
+  ).toBe(404);
 });
 
 test("real verifier rejects absent/tampered tokens and foreign businesses; consent is enforced server-side", async ({

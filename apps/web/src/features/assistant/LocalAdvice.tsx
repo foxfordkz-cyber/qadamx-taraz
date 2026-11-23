@@ -88,7 +88,7 @@ function AdviceForm() {
       <p role="status">
         {locale === "kk" ? "Gemini тест сұрауларының қалдығы" : "Остаток тестовых запросов Gemini"}: {status.data?.remaining ?? "…"}
       </p>
-      <a href="/seller/research#research-rag">
+      <a href="/seller/deep-learning#research-rag">
         {locale === "kk" ? "Құжаттар бойынша жергілікті AI · Gemini лимитін жұмсамайды" : "Локальный AI по документам · без расхода Gemini"}
       </a>
       {status.data?.advice && status.data.remaining === 0 && (

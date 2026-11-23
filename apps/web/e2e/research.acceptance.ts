@@ -48,7 +48,7 @@ for (const width of [360, 390, 768, 1440]) {
     await expect(page.locator("#forecast")).toContainText("30 дней");
     await expect(
       page.getByRole("button", { name: "Отправить отзыв" }),
-    ).toBeDisabled();
+    ).toHaveCount(0);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
@@ -60,7 +60,7 @@ for (const width of [360, 390, 768, 1440]) {
       });
     await page.getByRole("button", { name: "KZ", exact: true }).click();
     await expect(
-      page.getByRole("heading", { name: "Болжам және кері байланыс" }),
+      page.getByRole("heading", { name: "Болжам және қарыз" }),
     ).toBeVisible();
     await expect(
       page.getByText(/Бұл — ережелер, оқытылған модель емес/),
@@ -174,25 +174,13 @@ test("live-contract failure/retry, insufficient other business and no stale grap
   await expect(page.locator(".research-chart")).toHaveCount(0);
   expect(auth.unexpected).toEqual([]);
 });
-test("feedback saves once and private review displays confirmed response", async ({
+test("research shows forecast and debt tools without collecting responses", async ({
   page,
 }) => {
-  const { state, auth } = await researchServer(page);
+  const { state } = await researchServer(page);
   await login(page);
   await navigateSeller(page, "research");
-  await page
-    .getByLabel(/Что улучшить первым/)
-    .fill("Тестовая оценка навигации");
-  await page.getByLabel(/Согласен на описанную/).check();
-  await page.getByRole("button", { name: "Отправить отзыв" }).click();
-  await expect(page.getByText(/Ответ сохранён сервером/)).toBeVisible();
-  expect(state.posts).toHaveLength(1);
-  await page.getByText("Мои сохранённые ответы", { exact: true }).click();
-  await page.getByRole("button", { name: "Загрузить мои ответы" }).click();
-  await expect(page.locator("#feedback li")).toContainText(
-    "Тестовая оценка навигации",
-  );
-  await page.getByRole("button", { name: "Выйти", exact: true }).click();
-  await expect(page.locator("#feedback")).toHaveCount(0);
-  expect(auth.unexpected).toEqual([]);
+  await expect(page.locator("#risk")).toBeVisible();
+  await expect(page.locator("#feedback, #taraz-open-data")).toHaveCount(0);
+  expect(state.posts).toHaveLength(0);
 });

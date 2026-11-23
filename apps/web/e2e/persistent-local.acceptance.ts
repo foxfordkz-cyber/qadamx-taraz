@@ -391,26 +391,7 @@ with create_engine(c['database_url']).connect() as db:
     overdue_status: "unknown_no_due_dates",
   });
   expect(risk.items[0].balance_minor).toBe(200000);
-  await page
-    .getByLabel("Что улучшить первым? (обязательно, до 500 символов)", {
-      exact: true,
-    })
-    .fill("QA synthetic acceptance — exclude from research participants");
-  await page
-    .getByLabel(
-      "Согласен на описанную обработку ответа для исследования (версия v1).",
-      { exact: true },
-    )
-    .check();
-  const feedbackResponse = page.waitForResponse(
-    (r) =>
-      r.request().method() === "POST" && r.url().endsWith("/research/feedback"),
-  );
-  await page
-    .getByRole("button", { name: "Отправить отзыв", exact: true })
-    .click();
-  expect((await feedbackResponse).status()).toBe(201);
-  await expect(page.getByText(/Ответ сохранён сервером/).first()).toBeVisible();
+  await expect(page.locator("#feedback")).toHaveCount(0);
   await page.screenshot({
     path: testInfo.outputPath("persistent-research.png"),
     fullPage: true,

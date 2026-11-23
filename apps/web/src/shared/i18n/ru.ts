@@ -15,7 +15,8 @@ export const ru = {
   businessCheck: "Проверить создание магазина",
   businessStorage:
     "Браузер не сохраняет ключ попытки. Разрешите локальное хранилище, чтобы безопасно создать магазин.",
-  research: "Прогноз и обратная связь",
+  research: "Прогноз и долги",
+  neuralLab: "Студия продаж",
   whatsappSend: "Отправить в WhatsApp",
   whatsappRemind: "Напомнить в WhatsApp",
   whatsappHint: "Сообщение отправляете вы сами из WhatsApp",

@@ -1098,3 +1098,13 @@ misinterpret a source; Kazakh debt-age acceptance returned excerpts only.
 Four backend checks passed. Signed-in Chrome typed a free-form debt-age question,
 received a Qwen answer referring to the sale, verified the analytics source and
 downloaded the workbook (52.9s). Cloud counter stayed at two.
+
+## 2026-11-23 · Local shop studio
+
+Open `/seller/deep-learning` in a signed-in local cabinet. The first screen plans today's receipts from the active shop's server summary. The seller can describe a target, new sales and expected debt collections to loopback Qwen3 1.7B, review its proposed amounts, edit the payment share and inspect the remaining gap. This is a read-only calculation. The language model receives the entered text and candidate amounts. It does not need store balances or a Gemini allowance.
+
+The shop-pattern tool trains a 7→3→7 autoencoder on up to 180 complete days from that specific ledger. It reserves 28 days for threshold calibration and seven days for scoring. Weekday medians come exclusively from training. Fewer than 91 days or insufficient training variation produce an explicit data requirement. Flags indicate unusual windows and require human interpretation.
+
+The optional benchmark uses public UK sales in GBP. MLP, LSTM and GRU replay seed-42 checkpoints, with a seasonal reference, editable history, weekly occlusion and held-out error inspection. A separate public-data autoencoder has its own weights. Download the existing workbook from that section. Feedback collection and the public Taraz panel were removed from the research screen. The feedback API and stored records remain available to existing clients.
+
+Verified locally: 11 backend tests, 27 related component tests, TypeScript, lint of the new screens and React build. Two signed-in Chrome scenarios exercised shop planning, model comparison, counterfactuals, memory, anomaly thresholds, RU/KZ, 390 px, source retrieval and dataset download. A further Chrome run parsed “25 мың / 15 мың” using local Qwen into 25000 / 15000 before applying and editing the plan. Two separate browser regressions exercised business research navigation and errors. Model performance on a merchant population has not been evaluated.

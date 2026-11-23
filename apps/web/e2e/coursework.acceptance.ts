@@ -1,10 +1,8 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-test("signed-in coursework demo runs GRU and grounded local generation", async ({
-  page,
-}) => {
+async function signIn(page: Page) {
   const home = process.env.QADAM_LOCAL_TOOLS_HOME;
   test.skip(!home, "Requires local synthetic test runtime");
   const account = JSON.parse(
@@ -17,22 +15,128 @@ test("signed-in coursework demo runs GRU and grounded local generation", async (
   await page.getByLabel("Пароль", { exact: true }).fill(account.password);
   await page.getByRole("button", { name: "Войти", exact: true }).click();
   await expect(page).toHaveURL(/\/seller/);
-  await page.goto("/seller/research#coursework-lab");
-  const lab = page.locator("#coursework-lab");
-  await lab.getByRole("button", { name: "30 дней", exact: true }).click();
-  await expect(lab).toContainText(/14\s?245,04/);
-  await lab.getByText("Сравнить по дням", { exact: true }).click();
-  await expect(lab.getByRole("row")).toHaveCount(31);
-  await lab.getByRole("textbox", { name: "Вопрос" }).fill("Как определяется возраст долга?");
-  await lab.getByRole("button", { name: "Получить ответ" }).click();
-  await expect(lab.getByRole("status")).toContainText("Qwen3", {
-    timeout: 90000,
-  });
+}
+
+test("local neural experiments use real checkpoints, threshold and source documents", async ({
+  page,
+}, info) => {
+  await signIn(page);
+  await page.goto("/seller/research");
+  await expect(page.locator("#forecast")).toBeVisible();
+  await expect(page.locator("#taraz-open-data, #feedback")).toHaveCount(0);
+  await page
+    .locator(".research-page")
+    .getByRole("link", { name: "Студия продаж" })
+    .click();
+  const lab = page.locator(".neural-lab");
+  await expect(lab.getByRole("heading", { level: 1 })).toHaveText(
+    "Студия продаж",
+  );
   await expect(
-    lab.getByRole("link", { name: "ANALYTICS_API.md" }).first(),
-  ).toHaveAttribute("href", "/local/research-sources/analytics");
-  await expect(lab.getByRole("status")).toContainText(/продаж/i);
+    lab.getByRole("heading", { name: "Денежный план дня" }),
+  ).toBeVisible();
+  await lab.getByLabel("Цель поступлений за сегодня, ₸").fill("20000");
+  await lab.getByLabel("План дополнительных продаж, ₸").fill("12000");
+  await lab.getByLabel("Доля оплаты при продаже").selectOption("50");
+  const receipts = Number(
+    (
+      await lab
+        .locator(".neural-values")
+        .first()
+        .locator("strong")
+        .nth(1)
+        .innerText()
+    )
+      .replace(/[^0-9,]/g, "")
+      .replace(",", "."),
+  );
+  const expected = Math.max(0, 20000 - receipts - 6000);
+  const gap = await lab
+    .getByText("До цели осталось", { exact: true })
+    .locator("..")
+    .locator("strong")
+    .innerText();
+  expect(Number(gap.replace(/[^0-9,]/g, "").replace(",", "."))).toBe(expected);
+  await page.screenshot({
+    path: info.outputPath("shop-plan.png"),
+    fullPage: true,
+  });
+  await lab.getByRole("button", { name: "Ритм продаж", exact: true }).click();
+  await expect(lab).toContainText(/Доступно дней|Дней обучения/);
+  await lab.getByRole("button", { name: "Испытать модели" }).click();
+  await lab.getByLabel("Горизонт").selectOption("30");
+  await expect(lab.getByRole("row", { name: /LSTM/ })).toContainText(
+    /12\s?825,92/,
+  );
+  await lab.getByText(/Дни с наибольшей ошибкой/).click();
+  await expect(lab.locator("ol li")).toHaveCount(5);
+  await lab.getByRole("button", { name: "Сценарий", exact: true }).click();
+  await lab.getByLabel("Изменение продаж").selectOption("0");
+  await expect(lab.locator(".neural-values strong").last()).toHaveText("0 £");
+  await lab.getByLabel("Изменение продаж").selectOption("-25");
+  await expect(lab.locator(".neural-values strong").last()).toHaveText(/[1-9]/);
+  await lab.getByLabel("Модель", { exact: true }).selectOption("MLP");
+  await expect(lab.locator(".neural-values strong").last()).toHaveText(/[1-9]/);
+  await page.screenshot({
+    path: info.outputPath("scenario.png"),
+    fullPage: true,
+  });
+  await lab.getByRole("button", { name: "Память модели" }).click();
+  await expect(lab.locator("ol li")).toHaveCount(4);
+  await lab.getByRole("button", { name: "Необычные периоды" }).click();
+  await expect(lab.locator(".neural-values strong").first()).toHaveText(
+    "0 / 30",
+  );
+  await lab.getByLabel("Перцентиль валидации").selectOption("90");
+  await expect(lab.locator(".neural-values strong").first()).toHaveText(
+    /^[1-9]\d* \/ 30$/,
+  );
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "KZ", exact: true }).click();
+  await expect(
+    lab.getByRole("heading", { name: "Ерекше кезеңдер" }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+  await page.screenshot({
+    path: info.outputPath("autoencoder-kk-mobile.png"),
+    fullPage: true,
+  });
   const download = page.waitForEvent("download");
-  await lab.getByRole("link", { name: /Excel/ }).click();
+  await lab.getByRole("link", { name: /Деректерді жүктеу/ }).click();
   expect((await download).suggestedFilename()).toBe("Qadam_UCI_738.xlsx");
+  await page.goto("/seller/research#research-rag");
+  await expect(page).toHaveURL(/deep-learning#research-rag/);
+  await lab.getByRole("button", { name: /Валидацияда болашақ/ }).click();
+  await lab.getByRole("button", { name: "Жауап алу" }).click();
+  await expect(
+    lab.getByRole("link", { name: /PDF 1[45]/ }).first(),
+  ).toBeVisible({ timeout: 145000 });
+});
+
+test("seller describes a Kazakh plan to the local model and edits the proposed amounts", async ({
+  page,
+}) => {
+  await signIn(page);
+  await page.goto("/seller/deep-learning");
+  await page.getByRole("button", { name: "KZ", exact: true }).click();
+  const lab = page.locator(".neural-lab");
+  await lab
+    .getByLabel(/Жоспарды өз сөзіңізбен/)
+    .fill("Бүгінгі мақсат 25 мың теңге. Қосымша сатылым жоспары 15 мың теңге.");
+  await lab.getByRole("button", { name: "Жоспарды талдау" }).click();
+  const apply = lab.getByRole("button", { name: "Есепке қолдану" });
+  await expect(apply).toBeVisible({ timeout: 125000 });
+  const goal = lab.getByLabel("Бүгінгі түсім мақсаты, ₸", { exact: true });
+  await expect(goal).toHaveValue("");
+  await apply.click();
+  await expect(goal).toHaveValue("25000");
+  await expect(lab.getByLabel("Қосымша сатылым жоспары, ₸")).toHaveValue(
+    "15000",
+  );
+  await goal.fill("30000");
+  await expect(
+    lab.getByText("Мақсатқа жетпейді", { exact: true }),
+  ).toBeVisible();
 });

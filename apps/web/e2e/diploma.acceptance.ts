@@ -264,30 +264,15 @@ test("complete seller workflow uses real SQL and explicit offline AI boundaries"
     "open",
   );
   await navigateSeller(page, "research");
-  const feedback = "Synthetic Stage6 workflow — not a participant response";
-  await page.getByLabel(/Что улучшить первым/).fill(feedback);
-  await page.getByLabel(/Согласен на описанную/).check();
-  await page
-    .getByRole("button", { name: "Отправить отзыв", exact: true })
-    .click();
-  await expect(page.getByText(/Ответ сохранён сервером/)).toBeVisible();
-  expect(sql().feedback).toBe(1);
+  await expect(page.locator("#feedback")).toHaveCount(0);
+  expect(sql().feedback).toBe(0);
   await page.reload();
   await expect(page.getByLabel("Торговая точка")).toHaveValue(info.empty);
-  await page.getByText("Мои сохранённые ответы", { exact: true }).click();
-  await page
-    .getByRole("button", { name: "Загрузить мои ответы", exact: true })
-    .click();
-  await expect(page.locator("#feedback li")).toContainText(feedback);
-  await page.screenshot({
-    path: `${evidence}/feedback-sql-ru-1280.png`,
-    fullPage: true,
-  });
   await page.getByRole("button", { name: "Выйти", exact: true }).click();
   await login(page, "b");
   await expect(page.getByLabel("Торговая точка")).not.toHaveValue(info.empty);
   await navigateSeller(page, "research");
-  await expect(page.getByText(feedback, { exact: true })).toHaveCount(0);
+  await expect(page.locator("#feedback")).toHaveCount(0);
   await page.getByRole("button", { name: "Выйти", exact: true }).click();
   await expect(page).toHaveURL(/\/login$/);
   await writeFile(
