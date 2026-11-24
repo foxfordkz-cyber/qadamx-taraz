@@ -140,3 +140,61 @@ test("seller describes a Kazakh plan to the local model and edits the proposed a
     lab.getByText("Мақсатқа жетпейді", { exact: true }),
   ).toBeVisible();
 });
+
+test("Conv1D compares local store history and held-out UCI sales", async ({
+  page,
+}, info) => {
+  await signIn(page);
+  const response = page.waitForResponse((r) =>
+    r.url().includes("/deep-learning/week?source=shop"),
+  );
+  await page.goto("/seller/deep-learning#week");
+  const data = await (await response).json();
+  const panel = page.locator("#weekly-forecast");
+  await expect(
+    panel.getByRole("heading", { name: "Продажи на ближайшие семь дней" }),
+  ).toBeVisible();
+  expect(data.currency).toBe("KZT");
+  if (data.state === "short") {
+    await expect(panel.getByRole("status")).toContainText(
+      data.available + " / 112",
+    );
+  } else if (data.state === "ready") {
+    await expect(panel.getByRole("row").first()).toContainText("Conv1D");
+  } else {
+    expect(data.state).toBe("sparse");
+    await expect(panel.getByRole("status")).toBeVisible();
+  }
+  const replay = page.waitForResponse((r) =>
+    r.url().includes("/deep-learning/week?source=uci"),
+  );
+  await panel.getByRole("button", { name: "Проверить на данных UCI" }).click();
+  const pub = await (await replay).json();
+  expect(pub.validation_end).toBe("2011-11-08");
+  await expect(panel.getByRole("row", { name: /2011-11-09/ })).toContainText(
+    /63\s?535,71/,
+  );
+  await page.getByRole("button", { name: "KZ", exact: true }).click();
+  await expect(
+    panel.getByRole("heading", { name: /Тест аптасындағы қате/ }),
+  ).toBeVisible();
+  await expect(
+    panel
+      .locator("table")
+      .nth(1)
+      .getByRole("row", { name: /Conv1D/ }),
+  ).toContainText(/13\s?043,74/);
+  await panel.getByText("Модель қалай таңдалды?", { exact: true }).click();
+  await expect(panel.locator("details")).toContainText("315");
+  await page.setViewportSize({ width: 1366, height: 1800 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await panel.screenshot({ path: info.outputPath("conv1d-uci-kk.png") });
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+  await panel.getByRole("button", { name: "Менің дүкенім" }).click();
+  await expect(panel).not.toContainText("2011-11-09");
+  await expect(panel).toContainText("KZT");
+  console.log("Store history:", data.state, data.available, "days");
+});

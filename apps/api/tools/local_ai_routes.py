@@ -10,7 +10,7 @@ from typing import Annotated, Literal
 from uuid import UUID
 
 import httpx
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile
@@ -112,11 +112,9 @@ def router_for(home, settings, budget=None):
             raise APIError(422, "INVALID_HORIZON", "Choose 7 or 30 days")
         return forecast(horizon)
 
-    @router.get("/deep-learning/shop-pattern")
-    def shop_pattern(id: UUID, db: DB, user: User):
+    def shop_history(id: UUID, db: DB, user: User):
         from app.services import ledger
         from app.services.research import FORECAST_QUERY
-        from tools.shop_studio import scan_shop
 
         ledger.require_membership(db, id, user)
         rows = (
@@ -125,7 +123,28 @@ def router_for(home, settings, budget=None):
             .one()["history"]
         )
         db.rollback()
-        result = scan_shop(rows)
+        return rows
+
+    @router.get("/deep-learning/shop-pattern")
+    def shop_pattern(id: UUID, db: DB, user: User):
+        from tools.shop_studio import scan_shop
+
+        result = scan_shop(shop_history(id, db, user))
+        authorize_then_release(db, id, user)
+        return result
+
+    @router.get("/deep-learning/week")
+    def forecast_week(
+        id: UUID, db: DB, user: User, response: Response, source: Literal["shop", "uci"] = "shop"
+    ):
+        from tools.weekly_cnn import evaluate_week, public_replay
+
+        response.headers["Cache-Control"] = "private, no-store"
+        if source == "shop":
+            result = evaluate_week(shop_history(id, db, user), "KZT")
+        else:
+            authorize_then_release(db, id, user)
+            result = public_replay()
         authorize_then_release(db, id, user)
         return result
 

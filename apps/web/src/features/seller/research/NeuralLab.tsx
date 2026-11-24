@@ -1,4 +1,5 @@
 import { CashPlan, ShopPattern } from "./ShopStudio";
+import { WeekForecast } from "./WeekForecast";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "react-router-dom";
@@ -16,6 +17,7 @@ type Method = Model | "Seasonal Naive";
 type Tab =
   | "plan"
   | "pattern"
+  | "week"
   | "compare"
   | "simulate"
   | "memory"
@@ -82,7 +84,9 @@ function Experiments() {
       ? "sources"
       : hash === "#coursework-lab"
         ? "compare"
-        : "plan",
+        : hash === "#week"
+          ? "week"
+          : "plan",
   );
   const [model, setModel] = useState<Model>("LSTM");
   const [h, setH] = useState(7);
@@ -127,7 +131,7 @@ function Experiments() {
   const issue = relevant.find((q) => q.isError);
   const waiting = relevant.some((q) => q.isPending);
   const label = tabs.find(([k]) => k === tab)?.[1];
-  const benchmark = tab !== "plan" && tab !== "pattern";
+  const benchmark = tab !== "plan" && tab !== "pattern" && tab !== "week";
   const dayText = t("күн", "дн.");
   const intro: Record<Model, string> = {
     MLP: t(
@@ -169,6 +173,13 @@ function Experiments() {
         </button>
         <button
           type="button"
+          aria-pressed={tab === "week"}
+          onClick={() => setTab("week")}
+        >
+          {t("Апта болжамы", "Прогноз недели")}
+        </button>
+        <button
+          type="button"
           aria-pressed={tab === "pattern"}
           onClick={() => setTab("pattern")}
         >
@@ -184,6 +195,8 @@ function Experiments() {
       </nav>
       {tab === "plan" ? (
         <CashPlan />
+      ) : tab === "week" ? (
+        <WeekForecast />
       ) : tab === "pattern" ? (
         <ShopPattern />
       ) : (
