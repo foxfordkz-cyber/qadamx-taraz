@@ -17,6 +17,90 @@ async function signIn(page: Page) {
   await expect(page).toHaveURL(/\/seller/);
 }
 
+test("risk studio calculates cash stress and opens real debt and neural reports", async ({
+  page,
+}, info) => {
+  await signIn(page);
+  await page.goto("/seller/deep-learning");
+  await expect(
+    page.getByRole("heading", { name: "Риски бизнеса", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Дополнить корзину|Планирование запаса/ }),
+  ).toHaveCount(0);
+  await expect(page.locator(".risk-results")).toHaveCount(0);
+  for (const [label, value] of [
+    ["Деньги на руках сейчас", "10000"],
+    ["Ожидаемые продажи за 7 дней", "40000"],
+    ["Постоянные расходы за 7 дней", "12000"],
+    ["Себестоимость этих продаж", "20000"],
+    ["Ожидаемые погашения за 7 дней", "5000"],
+  ])
+    await page.getByLabel(label + ", ₸", { exact: true }).fill(value);
+  await page.getByLabel("Доля немедленной оплаты").selectOption("50");
+  const result = page.locator(".risk-results");
+  await expect(
+    result.getByRole("heading", { name: "Есть зависимость от погашений" }),
+  ).toBeVisible();
+  await expect(
+    result.getByRole("row", { name: /Деньги к концу недели/ }),
+  ).toContainText(/3\s?000/);
+  await expect(
+    result.getByRole("row", { name: /Остаток без погашений/ }),
+  ).toContainText(/-2\s?000/);
+  await page.getByLabel("Доля немедленной оплаты").selectOption("0");
+  await expect(
+    result.getByRole("heading", { name: "В сценарии не хватает денег" }),
+  ).toBeVisible();
+  await expect(result).toContainText(/13\s?000/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+  await page.getByRole("button", { name: "KZ", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Бизнес тәуекелдері", exact: true }),
+  ).toBeVisible();
+  await page.screenshot({
+    path: info.outputPath("risk-kk-mobile.png"),
+    fullPage: true,
+  });
+  const response = page.waitForResponse((r) =>
+    r.url().includes("/research/debt-risk"),
+  );
+  await page.getByRole("button", { name: "Қарыздар", exact: true }).click();
+  expect((await response).ok()).toBeTruthy();
+  await expect(
+    page.getByRole("heading", { name: "Қай қарызды бірінші тексеру керек" }),
+  ).toBeVisible();
+  const patternResponse = page.waitForResponse((r) =>
+    r.url().includes("/deep-learning/shop-pattern"),
+  );
+  await page
+    .getByRole("button", { name: "Сатылымдағы ауытқу", exact: true })
+    .click();
+  const pattern = await patternResponse;
+  expect(pattern.ok()).toBeTruthy();
+  expect(["ready", "short", "sparse"]).toContain((await pattern.json()).state);
+  await expect(
+    page.getByRole("heading", { name: "Дүкеннің сату ырғағы" }),
+  ).toBeVisible();
+  const forecastResponse = page.waitForResponse((r) =>
+    r.url().includes("/deep-learning/week?source=shop"),
+  );
+  await page
+    .getByRole("button", { name: "7 күндік болжам", exact: true })
+    .click();
+  const forecast = await forecastResponse;
+  expect(forecast.ok()).toBeTruthy();
+  expect(["ready", "short", "sparse"]).toContain((await forecast.json()).state);
+  await expect(
+    page.getByRole("button", { name: "UCI дерегінде тексеру" }),
+  ).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByLabel("Қазір қолдағы ақша, ₸")).toHaveValue("");
+});
+
 test("research assistant answers open questions, cites the project and reads a Kazakh note", async ({
   page,
 }) => {
@@ -89,7 +173,7 @@ test("stock studio runs both trained models and plans quantities", async ({
   page,
 }, info) => {
   await signIn(page);
-  await page.goto("/seller/deep-learning");
+  await page.goto("/seller/deep-learning#plan");
   await page.getByRole("link", { name: /Планирование запаса/ }).click();
   await expect(page).toHaveURL(/deep-learning\/stock$/);
   await page.getByRole("button", { name: "KZ", exact: true }).click();
@@ -133,7 +217,7 @@ test("basket studio ranks products and reveals a held-out receipt", async ({
   page,
 }, info) => {
   await signIn(page);
-  await page.goto("/seller/deep-learning");
+  await page.goto("/seller/deep-learning#plan");
   await page.getByRole("link", { name: /Дополнить корзину/ }).click();
   await expect(page).toHaveURL(/deep-learning\/basket$/);
   await page.getByRole("button", { name: "KZ", exact: true }).click();
@@ -183,8 +267,9 @@ test("local neural experiments use real checkpoints, threshold and source docume
   await expect(page.locator("#taraz-open-data, #feedback")).toHaveCount(0);
   await page
     .locator(".research-page")
-    .getByRole("link", { name: "Студия продаж" })
+    .getByRole("link", { name: "Риски бизнеса" })
     .click();
+  await page.goto("/seller/deep-learning#plan");
   const lab = page.locator(".neural-lab");
   await expect(lab.getByRole("heading", { level: 1 })).toHaveText(
     "Студия продаж",
@@ -276,7 +361,7 @@ test("seller describes a Kazakh plan to the local model and edits the proposed a
   page,
 }) => {
   await signIn(page);
-  await page.goto("/seller/deep-learning");
+  await page.goto("/seller/deep-learning#plan");
   await page.getByRole("button", { name: "KZ", exact: true }).click();
   const lab = page.locator(".neural-lab");
   await lab

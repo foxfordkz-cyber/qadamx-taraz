@@ -28,7 +28,11 @@ type Report =
       test_metrics?: Metrics;
     };
 
-export function WeekForecast() {
+export function WeekForecast({
+  allowPublic = true,
+}: {
+  allowPublic?: boolean;
+}) {
   const { scope, api } = useRuntime();
   const { business } = useBusiness();
   const { locale } = useI18n();
@@ -86,25 +90,27 @@ export function WeekForecast() {
           "Conv1D читает последние 14 дней и прогнозирует продажи на каждый день недели. Для плана выбирается метод с меньшей средней абсолютной ошибкой за четыре предыдущие недели.",
         )}
       </p>
-      <nav
-        className="neural-tabs"
-        aria-label={t("Болжам дерегі", "Данные прогноза")}
-      >
-        <button
-          type="button"
-          aria-pressed={!publicData}
-          onClick={() => setSource("shop")}
+      {allowPublic && (
+        <nav
+          className="neural-tabs"
+          aria-label={t("Болжам дерегі", "Данные прогноза")}
         >
-          {t("Менің дүкенім", "Мой магазин")}
-        </button>
-        <button
-          type="button"
-          aria-pressed={publicData}
-          onClick={() => setSource("uci")}
-        >
-          {t("UCI дерегінде тексеру", "Проверить на данных UCI")}
-        </button>
-      </nav>
+          <button
+            type="button"
+            aria-pressed={!publicData}
+            onClick={() => setSource("shop")}
+          >
+            {t("Менің дүкенім", "Мой магазин")}
+          </button>
+          <button
+            type="button"
+            aria-pressed={publicData}
+            onClick={() => setSource("uci")}
+          >
+            {t("UCI дерегінде тексеру", "Проверить на данных UCI")}
+          </button>
+        </nav>
+      )}
       <p>
         <strong>
           {publicData

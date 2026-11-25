@@ -101,6 +101,12 @@
 .neural-table {
   overflow-x: auto;
 }
+.risk-results .neural-table table {
+  min-width: 500px;
+}
+.risk-results .neural-table td {
+  white-space: nowrap;
+}
 .neural-table table {
   width: 100%;
   border-collapse: collapse;

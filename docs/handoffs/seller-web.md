@@ -1144,3 +1144,15 @@ Open `/seller/deep-learning#research-rag` after signing in. Auto mode searches t
 Two signed-in Chrome scenarios passed with local Qwen3 1.7B. The assistant cited the basket evaluation on 1,685 receipts, explained day and night in Russian, and selected the Kazakh club schedule from two files. The coursework validation source remained accessible. A separate general-knowledge question about lunar phases in Kazakh produced an inaccurate explanation. Use the source excerpts to check important claims. Live web search is unavailable.
 
 The seven related backend test modules passed all 48 tests in the isolated local PostgreSQL test run, including membership and file limits. TypeScript, the local Vite build, targeted ESLint and Python Ruff passed.
+
+## 2026-11-25 · Risk-focused seller studio
+
+The default /seller/deep-learning screen now opens Business risks, with cash stress, debt priorities, sales anomalies and a seven-day forecast. Experimental comparisons, basket recommendations and the research assistant are absent from this screen's navigation. Existing direct routes remain accessible. The Research entry is labelled Business risks in RU/KZ.
+
+The new seven-day cash scenario uses five explicit seller inputs: current available cash, expected sales, fixed payments, variable cost of those sales, and expected debt collections. Receipts depend on the selected immediate-payment share. A 10/20/30/50% sales decline scales revenue and variable costs while keeping fixed payments constant. Results show operating contribution after the entered costs, closing cash, cash without debt collections and break-even sales when contribution margin is positive. Inputs stay in component memory, reset on reload and business/session changes, and never become ledger writes. Existing ledger totals are displayed separately. No current cash balance is inferred from today's receipts.
+
+Debt priorities reuse the validated, paginated server debt-risk response and existing rule explanations. Neural anomaly detection and forecasts use existing business-scoped endpoints with their data sufficiency states. The scenario is arithmetic using seller assumptions. Default probability, a trained loss model and guaranteed profit are unverified. Costs are assumed paid within seven days, collection amounts are hypothetical, and intraweek due dates, inventory timing and omitted costs limit interpretation.
+
+Validation: 18 unit/contract-reader tests passed, plus TypeScript, targeted ESLint and the local Vite build. Signed-in Chrome checked a 20% sales reduction, collection dependency, a 13,000 KZT cash shortage at zero immediate payment, RU/KZ, 390 px layout, debt API and reload clearing.
+
+Final Chrome run passed all three scenarios: the risk screen (including real anomaly/forecast API responses), existing stock planning and basket recommendations. Build retains the existing large-chunk advisory.

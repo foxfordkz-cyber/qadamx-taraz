@@ -9,6 +9,7 @@ import { useI18n } from "../../../shared/i18n";
 import { localAIEnabled } from "../../../shared/localAI";
 import { Card, ErrorState, Select, Spinner } from "../../../shared/ui";
 import { CourseworkLab } from "./CourseworkLab";
+import { RiskStudio } from "./RiskStudio";
 import "./neural-lab.css";
 
 const BasketStudio = lazy(() => import("./BasketStudio"));
@@ -57,6 +58,7 @@ function useExperiment<T>(path: string, active: boolean) {
 }
 
 export function NeuralLab({ tool }: { tool?: "basket" | "stock" }) {
+  const { hash } = useLocation();
   const { demo, session, expired } = useAuth();
   const { scope } = useRuntime();
   const { business } = useBusiness();
@@ -84,6 +86,8 @@ export function NeuralLab({ tool }: { tool?: "basket" | "stock" }) {
         )}
       </Suspense>
     );
+  if (!hash || hash === "#risk")
+    return <RiskStudio key={scope + business.id} />;
   return <Experiments key={scope + business.id} />;
 }
 
