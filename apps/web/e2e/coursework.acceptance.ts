@@ -17,6 +17,51 @@ async function signIn(page: Page) {
   await expect(page).toHaveURL(/\/seller/);
 }
 
+test("basket studio ranks products and reveals a held-out receipt", async ({
+  page,
+}, info) => {
+  await signIn(page);
+  await page.goto("/seller/deep-learning");
+  await page.getByRole("link", { name: /Дополнить корзину/ }).click();
+  await expect(page).toHaveURL(/deep-learning\/basket$/);
+  await page.getByRole("button", { name: "KZ", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Себетті толықтыру" }),
+  ).toBeVisible();
+  const cards = page.locator(".basket-ranked li");
+  await expect(cards).toHaveCount(3);
+  await expect(cards.nth(2)).toContainText("Door mat new england", {
+    ignoreCase: true,
+  });
+  await page.getByRole("button", { name: "Нақты чекпен салыстыру" }).click();
+  await expect(cards.nth(2)).toContainText("Чекте бар");
+  await expect(page.locator(".basket-proof")).toContainText(
+    "Сәйкестік табылды",
+  );
+  await page.setViewportSize({ width: 1440, height: 1600 });
+  await page
+    .locator(".basket-studio")
+    .screenshot({ path: info.outputPath("qadam-basket-kk.png") });
+  await page.getByRole("button", { name: /Келесі тест чегі/ }).click();
+  await expect(page.locator(".basket-proof")).toHaveCount(0);
+  const remove = page.getByRole("button", { name: /^Алып тастау/ });
+  while (await remove.count()) await remove.first().click();
+  await expect(cards).toHaveCount(0);
+  await page.getByLabel("Каталогтан қосу").selectOption("0");
+  await expect(cards).toHaveCount(3);
+  await expect(
+    page.getByRole("button", { name: "Нақты чекпен салыстыру" }),
+  ).toHaveCount(0);
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+  await page.reload();
+  await expect(
+    page.getByRole("heading", { name: "Себетті толықтыру" }),
+  ).toBeVisible();
+});
+
 test("local neural experiments use real checkpoints, threshold and source documents", async ({
   page,
 }, info) => {

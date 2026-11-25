@@ -1,6 +1,6 @@
 import { CashPlan, ShopPattern } from "./ShopStudio";
 import { WeekForecast } from "./WeekForecast";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../../app/auth";
@@ -11,6 +11,7 @@ import { Card, ErrorState, Select, Spinner } from "../../../shared/ui";
 import { CourseworkLab } from "./CourseworkLab";
 import "./neural-lab.css";
 
+const BasketStudio = lazy(() => import("./BasketStudio"));
 const models = ["MLP", "LSTM", "GRU"] as const;
 type Model = (typeof models)[number];
 type Method = Model | "Seasonal Naive";
@@ -54,7 +55,7 @@ function useExperiment<T>(path: string, active: boolean) {
   });
 }
 
-export function NeuralLab() {
+export function NeuralLab({ basket = false }: { basket?: boolean }) {
   const { demo, session, expired } = useAuth();
   const { scope } = useRuntime();
   const { business } = useBusiness();
@@ -72,6 +73,12 @@ export function NeuralLab() {
       </Card>
     );
   }
+  if (basket)
+    return (
+      <Suspense fallback={<Spinner />}>
+        <BasketStudio key={scope + business.id} />
+      </Suspense>
+    );
   return <Experiments key={scope + business.id} />;
 }
 
@@ -164,6 +171,9 @@ function Experiments() {
         className="neural-tabs"
         aria-label={t("Дүкен құралдары", "Инструменты магазина")}
       >
+        <Link className="basket-entry" to="/seller/deep-learning/basket">
+          {t("Себетті толықтыру", "Дополнить корзину")} →
+        </Link>
         <button
           type="button"
           aria-pressed={tab === "plan"}

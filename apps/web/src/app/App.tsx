@@ -157,6 +157,7 @@ export function App({
           <Route path="catalog" element={<CatalogPage />} />
           <Route path="analytics" element={<AnalyticsPage />} />
           <Route path="deep-learning" element={<NeuralLab />} />
+          <Route path="deep-learning/basket" element={<NeuralLab basket />} />
           <Route path="research" element={<ResearchPage />} />
           {(["sale", "debts", "history", "summary"] as const).map((key) => (
             <Route
