@@ -17,6 +17,50 @@ async function signIn(page: Page) {
   await expect(page).toHaveURL(/\/seller/);
 }
 
+test("stock studio runs both trained models and plans quantities", async ({
+  page,
+}, info) => {
+  await signIn(page);
+  await page.goto("/seller/deep-learning");
+  await page.getByRole("link", { name: /Планирование запаса/ }).click();
+  await expect(page).toHaveURL(/deep-learning\/stock$/);
+  await page.getByRole("button", { name: "KZ", exact: true }).click();
+  const studio = page.locator(".stock-studio");
+  await expect(studio.getByRole("heading", { level: 1 })).toHaveText(
+    "Тауар қорын жоспарлау",
+  );
+  await expect(studio.locator(".stock-predictions")).toContainText("847 дана");
+  await studio.getByLabel("Қолдағы қор, дана").fill("800");
+  await expect(studio.locator(".stock-balance")).toContainText("47 дана");
+  await studio.getByRole("button", { name: "Нақты сатылымды ашу" }).click();
+  await expect(studio.getByRole("status")).toContainText("989 дана");
+  await page.setViewportSize({ width: 1440, height: 1500 });
+  await studio.screenshot({ path: info.outputPath("qadam-stock-kk.png") });
+  await studio.getByLabel("Болжам әдісі").selectOption("rbf");
+  await expect(studio.locator(".stock-balance")).toContainText("95 дана");
+  await studio.getByLabel("Жоспарлау деңгейі").selectOption("90");
+  await expect(studio.locator(".stock-balance")).toContainText("821 дана");
+  await studio.getByLabel("Болжам аптасының басы").selectOption("1");
+  await expect(
+    studio.getByRole("button", { name: "Нақты сатылымды ашу" }),
+  ).toBeVisible();
+  await studio
+    .getByRole("combobox", { name: "Тауар", exact: true })
+    .selectOption("1");
+  await studio.getByRole("button", { name: "Өз сандарым" }).click();
+  await expect(studio.locator(".stock-predictions")).toHaveCount(0);
+  for (let i = 1; i <= 8; i++)
+    await studio.getByLabel("Апта " + i, { exact: true }).fill("0");
+  await expect(studio.getByRole("status")).toContainText("сатылым тіркелмеген");
+  await studio.getByLabel("Апта 8", { exact: true }).fill("21");
+  await expect(studio.locator(".stock-predictions")).toBeVisible();
+  await expect(studio.locator(".stock-balance")).toContainText("0 дана");
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+});
+
 test("basket studio ranks products and reveals a held-out receipt", async ({
   page,
 }, info) => {

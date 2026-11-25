@@ -1,2 +1,3 @@
 # Deterministic output of scripts/train_basket_model.py
 src/features/seller/research/basket-model.json
+src/features/seller/research/stock-models.json

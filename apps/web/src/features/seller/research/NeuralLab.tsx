@@ -12,6 +12,7 @@ import { CourseworkLab } from "./CourseworkLab";
 import "./neural-lab.css";
 
 const BasketStudio = lazy(() => import("./BasketStudio"));
+const StockStudio = lazy(() => import("./StockStudio"));
 const models = ["MLP", "LSTM", "GRU"] as const;
 type Model = (typeof models)[number];
 type Method = Model | "Seasonal Naive";
@@ -55,7 +56,7 @@ function useExperiment<T>(path: string, active: boolean) {
   });
 }
 
-export function NeuralLab({ basket = false }: { basket?: boolean }) {
+export function NeuralLab({ tool }: { tool?: "basket" | "stock" }) {
   const { demo, session, expired } = useAuth();
   const { scope } = useRuntime();
   const { business } = useBusiness();
@@ -73,10 +74,14 @@ export function NeuralLab({ basket = false }: { basket?: boolean }) {
       </Card>
     );
   }
-  if (basket)
+  if (tool)
     return (
       <Suspense fallback={<Spinner />}>
-        <BasketStudio key={scope + business.id} />
+        {tool === "stock" ? (
+          <StockStudio key={scope + business.id} />
+        ) : (
+          <BasketStudio key={scope + business.id} />
+        )}
       </Suspense>
     );
   return <Experiments key={scope + business.id} />;
@@ -173,6 +178,9 @@ function Experiments() {
       >
         <Link className="basket-entry" to="/seller/deep-learning/basket">
           {t("Себетті толықтыру", "Дополнить корзину")} →
+        </Link>
+        <Link className="basket-entry" to="/seller/deep-learning/stock">
+          {t("Тауар қорын жоспарлау", "Планирование запаса")} →
         </Link>
         <button
           type="button"
