@@ -278,6 +278,27 @@ def check():
     return bool(result and result.get("database") == result.get("auth") == "READY")
 
 
+def start_local_qwen():
+    """Use an already installed local model, including after a Windows restart."""
+    if port_busy(11434):
+        return
+    models = Path(os.environ.get("OLLAMA_MODELS") or Path.home() / ".ollama/models")
+    manifests = models / "manifests/registry.ollama.ai/library/qwen3"
+    executable = shutil.which("ollama")
+    if not executable or not any((manifests / tag).is_file() for tag in ("1.7b", "0.6b")):
+        return
+    try:
+        subprocess.Popen(
+            [executable, "serve"],
+            env={**os.environ, "OLLAMA_HOST": "127.0.0.1:11434", "OLLAMA_NO_CLOUD": "1"},
+            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
+            start_new_session=os.name != "nt",
+        )
+    except OSError:
+        print("Local Qwen could not start. Document excerpts remain available.")
+
+
 def start(open_browser=True):
     cfg = initialize()
     current = status()
@@ -334,6 +355,7 @@ def start(open_browser=True):
             time.sleep(1)
         if not check():
             raise RuntimeError("Readiness failed; data preserved, inspect logs")
+    start_local_qwen()
     if open_browser:
         webbrowser.open(ORIGIN + "/local")
 

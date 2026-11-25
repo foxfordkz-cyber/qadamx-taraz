@@ -57,6 +57,34 @@ def mount(api, tmp_path, monkeypatch, *, response=None):
 
 
 @pytest.mark.postgres
+def test_research_documents_require_membership_and_use_only_local_model(
+    ledger_api, tmp_path, monkeypatch
+):
+    from tools import coursework_lab
+
+    api = ledger_api
+    budget, cloud_calls = mount(api, tmp_path, monkeypatch)
+    generate = AsyncMock(return_value=("test-local", '{"answer":"10","citations":[1]}'))
+    monkeypatch.setattr(coursework_lab, "local_generate", generate)
+    url = f"/api/v1/businesses/{api['business']}/local-ai/coursework"
+    data = dict(
+        question="Когда урок?",
+        locale="ru",
+        scope="text",
+        files=[dict(name="calendar.txt", text="Урок в 10.")],
+    )
+    assert api["client"].post(url, json=data).status_code == 401
+    assert api["client"].post(url, headers=api["b"], json=data).status_code == 404
+    generate.assert_not_awaited()
+    result = api["client"].post(url, headers=api["a"], json=data)
+    assert result.status_code == 200
+    assert result.json()["basis"] == "text"
+    assert result.json()["sources"][0]["source"] == "calendar.txt · §1"
+    assert budget.remaining() == 3
+    assert not cloud_calls
+
+
+@pytest.mark.postgres
 def test_advice_auth_tenant_budget_and_no_money_writes(ledger_api, tmp_path, monkeypatch):
     api = ledger_api
     budget, calls = mount(api, tmp_path, monkeypatch)

@@ -29,8 +29,17 @@ class AdviceQuestion(BaseModel):
     locale: Literal["ru", "kk"]
 
 
+class ResearchText(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    name: Annotated[str, Field(min_length=1, max_length=255)]
+    text: Annotated[str, Field(min_length=1, max_length=32768)]
+
+
 class CourseworkQuestion(AdviceQuestion):
     coursework_only: bool = False
+    scope: Literal["auto", "sources", "general", "text"] = "sources"
+    note: Annotated[str, Field(max_length=6000)] = ""
+    files: Annotated[list[ResearchText], Field(max_length=4)] = Field(default_factory=list)
 
 
 class AdviceAnswer(BaseModel):
@@ -204,7 +213,12 @@ def router_for(home, settings, budget=None):
 
         await run_in_threadpool(authorize_then_release, db, id, user)
         result = await answer(
-            payload.question, payload.locale, coursework_only=payload.coursework_only
+            payload.question,
+            payload.locale,
+            coursework_only=payload.coursework_only,
+            scope="sources" if payload.coursework_only else payload.scope,
+            note=payload.note if payload.scope == "text" else "",
+            files=[(f.name, f.text) for f in payload.files] if payload.scope == "text" else (),
         )
         await run_in_threadpool(authorize_then_release, db, id, user)
         return result

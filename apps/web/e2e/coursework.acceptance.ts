@@ -17,6 +17,74 @@ async function signIn(page: Page) {
   await expect(page).toHaveURL(/\/seller/);
 }
 
+test("research assistant answers open questions, cites the project and reads a Kazakh note", async ({
+  page,
+}) => {
+  test.setTimeout(420_000);
+  await signIn(page);
+  await page.goto("/seller/deep-learning#research-rag");
+  const panel = page.locator("#research-rag");
+  const answer = panel.locator("section[aria-live]");
+  const question = panel.getByRole("textbox", { name: "Вопрос", exact: true });
+  await question.fill(
+    "На скольких чеках проверяли рекомендации корзины в QadamX?",
+  );
+  await panel.getByRole("button", { name: "Получить ответ" }).click();
+  await expect(answer.locator("strong").first()).toHaveText(
+    "По источникам проекта",
+    { timeout: 160000 },
+  );
+  await expect(answer.locator("p").first()).toContainText(/1\s?685/);
+  const source = answer.getByRole("link", { name: /Basket/ });
+  const evidence = await page.request.get((await source.getAttribute("href"))!);
+  expect(evidence.ok()).toBeTruthy();
+  expect(await evidence.text()).toContain("1685");
+  await question.fill("Почему на Земле бывает день и ночь?");
+  await panel.getByRole("button", { name: "Получить ответ" }).click();
+  await expect(answer.locator("strong").first()).toHaveText(
+    "Общие знания · локальная модель",
+    { timeout: 160000 },
+  );
+  await expect(answer.locator("p").first()).toContainText(/вращ|оси|ось/i);
+  await expect(answer.getByRole("link")).toHaveCount(0);
+  await page.getByRole("button", { name: "KZ", exact: true }).click();
+  await panel
+    .getByRole("combobox", { name: "Жауап режимі" })
+    .selectOption("text");
+  await panel.getByLabel("Мәтін файлдары").setInputFiles([
+    {
+      name: "schedule.md",
+      mimeType: "text/markdown",
+      buffer: Buffer.from(
+        "Кітапханадағы үйірме сенбі күні сағат 10-да басталады.",
+      ),
+    },
+    {
+      name: "catalog.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from("Жаңа каталогта жиһаз үлгілері көрсетілген."),
+    },
+  ]);
+  await panel
+    .getByLabel("Сұрақ", { exact: true })
+    .fill("Үйірме сағат нешеде басталады?");
+  await panel.getByRole("button", { name: "Жауап алу" }).click();
+  await expect(answer.locator("strong").first()).toHaveText(
+    "Сіздің мәтініңіз бойынша",
+    { timeout: 160000 },
+  );
+  await expect(answer.locator("p").first()).toContainText("10");
+  await expect(answer.locator("details")).toContainText("Кітапханадағы үйірме");
+  await expect(answer).toContainText("schedule.md · §1");
+  await expect(answer).not.toContainText("catalog.txt");
+  await panel.getByRole("combobox").selectOption("auto");
+  await panel.getByLabel("Сұрақ", { exact: true }).fill("Бүгін қанша саттым?");
+  await panel.getByRole("button", { name: "Жауап алу" }).click();
+  await expect(
+    answer.getByRole("link", { name: "Дүкен есебін ашу" }),
+  ).toHaveAttribute("href", "/seller/summary");
+});
+
 test("stock studio runs both trained models and plans quantities", async ({
   page,
 }, info) => {

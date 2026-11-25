@@ -176,6 +176,13 @@ function Experiments() {
         className="neural-tabs"
         aria-label={t("Дүкен құралдары", "Инструменты магазина")}
       >
+        <button
+          type="button"
+          aria-pressed={tab === "sources"}
+          onClick={() => setTab("sources")}
+        >
+          {t("Зерттеу көмекшісі", "Помощник по вопросам")}
+        </button>
         <Link className="basket-entry" to="/seller/deep-learning/basket">
           {t("Себетті толықтыру", "Дополнить корзину")} →
         </Link>
@@ -219,18 +226,20 @@ function Experiments() {
         <ShopPattern />
       ) : (
         <>
-          <div className="neural-source">
-            <strong>UCI Online Retail</strong>
-            <span>
-              {t(
-                "Ұлыбритания · күндік сатылым · GBP",
-                "Великобритания · дневные продажи · GBP",
-              )}
-            </span>
-            <a href="/local/research-dataset.xlsx" download>
-              {t("Деректерді жүктеу", "Скачать данные")} ↗
-            </a>
-          </div>
+          {tab !== "sources" && (
+            <div className="neural-source">
+              <strong>UCI Online Retail</strong>
+              <span>
+                {t(
+                  "Ұлыбритания · күндік сатылым · GBP",
+                  "Великобритания · дневные продажи · GBP",
+                )}
+              </span>
+              <a href="/local/research-dataset.xlsx" download>
+                {t("Деректерді жүктеу", "Скачать данные")} ↗
+              </a>
+            </div>
+          )}
           <nav
             className="neural-tabs"
             aria-label={t("Тәжірибелер", "Эксперименты")}
