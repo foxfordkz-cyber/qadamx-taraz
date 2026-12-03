@@ -28,15 +28,19 @@ const primaryLinks: SellerLink[] = [
   { path: "sale", label: "sale", icon: "sale" },
   { path: "debts", label: "debts", icon: "debts" },
   { path: "analytics", label: "analytics", icon: "summary" },
-  { path: "inquiries", label: "inquiries", icon: "inquiries" },
 ];
 const secondaryLinks: SellerLink[] = [
+  { path: "inquiries", label: "inquiries", icon: "inquiries" },
   { path: "customers", label: "customers", icon: "customers" },
   { path: "catalog", label: "catalog", icon: "catalog" },
   { path: "history", label: "history", icon: "history" },
   { path: "summary", label: "summary", icon: "summary" },
+];
+/** Experimental tools live apart from daily work. */
+const labLinks: SellerLink[] = [
   { path: "research", label: "research", icon: "summary" },
 ];
+const allSecondary = [...secondaryLinks, ...labLinks];
 export function SellerLayout() {
   const { t } = useI18n();
   const auth = useAuth();
@@ -93,7 +97,7 @@ export function SellerLayout() {
         <details
           className="seller-secondary-nav"
           key={locationKey}
-          open={secondaryLinks.some(
+          open={allSecondary.some(
             (link) => pathname === `/seller/${link.path}`,
           )}
         >
@@ -102,7 +106,7 @@ export function SellerLayout() {
             <span>{t("menu")}</span>
           </summary>
           <nav aria-label={t("more")}>
-            {secondaryLinks.map((link) => (
+            {allSecondary.map((link) => (
               <NavLink key={link.path} end to={`/seller/${link.path}`}>
                 <Icon name={link.icon} />
                 <span>{t(link.label)}</span>
@@ -202,7 +206,7 @@ export function SellerLayout() {
           aria-haspopup="dialog"
           aria-expanded={menuOpen}
           className={
-            secondaryLinks.some((link) => pathname === `/seller/${link.path}`)
+            allSecondary.some((link) => pathname === `/seller/${link.path}`)
               ? "is-active"
               : ""
           }
@@ -218,11 +222,25 @@ export function SellerLayout() {
         onClose={() => setMenu({ locationKey, open: false })}
       >
         <nav className="section-menu" aria-label={t("more")}>
+          <p className="section-menu-heading">{t("menuDaily")}</p>
           {secondaryLinks.map((link) => (
             <NavLink
               key={link.path}
               end
-              to={`/seller${link.path ? `/${link.path}` : ""}`}
+              to={`/seller/${link.path}`}
+              onClick={() => setMenu({ locationKey, open: false })}
+            >
+              <Icon name={link.icon} />
+              <span>{t(link.label)}</span>
+              <span aria-hidden="true">→</span>
+            </NavLink>
+          ))}
+          <p className="section-menu-heading">{t("menuLabs")}</p>
+          {labLinks.map((link) => (
+            <NavLink
+              key={link.path}
+              end
+              to={`/seller/${link.path}`}
               onClick={() => setMenu({ locationKey, open: false })}
             >
               <Icon name={link.icon} />

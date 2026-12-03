@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Button, Input } from "../../shared/ui";
+import { Button } from "../../shared/ui";
 import { useLedgerText } from "../ledger/i18n";
 import { AudioCapture, type CaptureError, type CaptureState } from "./recorder";
 import { normalizeAudioFile, validAudio } from "./audioContract";
@@ -76,21 +76,28 @@ export function AudioInput({
     stopping = state === "stopping";
   return (
     <>
-      <Input
-        type="file"
-        label={l("audio")}
-        accept="audio/*"
-        disabled={disabled || active || stopping}
-        onChange={(event) => {
-          capture.current?.cancel();
-          setError(null);
-          const selected = event.target.files?.[0];
-          const file = selected && normalizeAudioFile(selected);
-          event.target.value = ""; // Selecting the same file again is a fresh explicit action.
-          if (file && validAudio(file)) props.current.onFile(file);
-          else if (file) setError("invalid");
-        }}
-      />
+      <label
+        className={`button button-secondary file-button${
+          disabled || active || stopping ? " is-disabled" : ""
+        }`}
+      >
+        {l("audio")}
+        <input
+          className="file-button-input"
+          type="file"
+          accept="audio/*"
+          disabled={disabled || active || stopping}
+          onChange={(event) => {
+            capture.current?.cancel();
+            setError(null);
+            const selected = event.target.files?.[0];
+            const file = selected && normalizeAudioFile(selected);
+            event.target.value = ""; // Selecting the same file again is a fresh explicit action.
+            if (file && validAudio(file)) props.current.onFile(file);
+            else if (file) setError("invalid");
+          }}
+        />
+      </label>
       <div className="voice-actions">
         <Button
           id="qadam-record-sale"

@@ -32,8 +32,8 @@ export const kk: Record<keyof typeof ru, string> = {
   analyticsSalesCountFew: "{count} сатылым",
   analyticsSalesCountOther: "{count} сатылым",
   analyticsChartCaption: "Сомаларды көру үшін күнді таңдаңыз.",
-  dashboardSpeak: "Сатылымды айтыңыз",
-  dashboardSpeakHint: "Дауыспен жазып, тексеріп, сақтаңыз.",
+  dashboardSpeak: "Сатылымды жазу",
+  dashboardSpeakHint: "Дауыспен не мәтінмен: тексеріп сақтаңыз.",
   dashboardAskHint: "Нүктеңіздің қарыздары мен нәтижелерін біліңіз.",
   dashboardToday: "Істер қалай жүріп жатыр",
   dashboardPeriod: "Бүгін, Тараз уақытымен. Күн әлі аяқталған жоқ.",
@@ -233,6 +233,8 @@ export const kk: Record<keyof typeof ru, string> = {
   financialDemoHint:
     "Demo режимінде операциялар жазылмайды, қарыздар мен қорытындылар серверден жүктелмейді. Сауда нүктесінің есебін жүргізу үшін жұмыс аккаунтына кіріңіз.",
   menu: "Тағы",
+  menuDaily: "Күн сайын",
+  menuLabs: "Эксперименттер",
   storefrontHint:
     "Сауда нүктелері мен сатып алушыларды біріктіретін платформа.",
   activeBusiness: "Сіз жұмыс істеп жатқан сауда нүктесі",
@@ -283,7 +285,7 @@ export const kk: Record<keyof typeof ru, string> = {
   password: "Құпия сөз",
   passwordShow: "Құпия сөзді көрсету",
   welcome: "Бизнесіңіз. Бәрі қол астында.",
-  loginHint: "Qadam әкімшісі берген сатушы аккаунтымен кіріңіз.",
+  loginHint: "Сатылым мен қарызды жүргізу үшін кіріңіз немесе аккаунт ашыңыз.",
   authUnavailable:
     "Кіру әзірге қолжетімсіз. Авторизация қызметінің қосылуы күтілуде.",
   authError: "Кіру мүмкін болмады. Деректерді тексеріп, қайталап көріңіз.",

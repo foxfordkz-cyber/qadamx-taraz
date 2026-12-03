@@ -33,7 +33,7 @@ for (const locale of ["ru", "kk"] as const) {
         await expect(entry).toBeVisible();
         await expect(
           page.getByRole("link", {
-            name: locale === "ru" ? "Скажите о продаже" : "Сатылымды айтыңыз",
+            name: locale === "ru" ? "Записать продажу" : "Сатылымды жазу",
           }),
         ).toHaveAttribute("href", /\/seller\/sale/);
         await entry.focus();

@@ -31,8 +31,8 @@ export const ru = {
   analyticsSalesCountFew: "{count} продажи",
   analyticsSalesCountOther: "{count} продаж",
   analyticsChartCaption: "Выберите день, чтобы посмотреть суммы.",
-  dashboardSpeak: "Скажите о продаже",
-  dashboardSpeakHint: "Запишите голосом, проверьте и сохраните.",
+  dashboardSpeak: "Записать продажу",
+  dashboardSpeakHint: "Голосом или текстом: проверьте и сохраните.",
   dashboardAskHint: "Узнайте о долгах и результатах вашей точки.",
   dashboardToday: "Как идут дела",
   dashboardPeriod: "Сегодня по времени Тараза. День ещё не завершён.",
@@ -231,6 +231,8 @@ export const ru = {
   financialDemoHint:
     "В Demo операции не записываются, долги и итоги с сервера не загружаются. Войдите в рабочий аккаунт для учёта своей точки.",
   menu: "Ещё",
+  menuDaily: "Каждый день",
+  menuLabs: "Эксперименты",
   storefrontHint: "Одна платформа для вашей точки и покупателей.",
   activeBusiness: "Вы работаете с точкой",
   quickActions: "Быстрые действия",
@@ -279,7 +281,7 @@ export const ru = {
   password: "Пароль",
   passwordShow: "Показать пароль",
   welcome: "Ваш бизнес. Всё под рукой.",
-  loginHint: "Войдите с аккаунтом продавца, который выдал администратор Qadam.",
+  loginHint: "Войдите или создайте аккаунт, чтобы вести продажи и долги.",
   authUnavailable:
     "Вход пока недоступен. Подключение сервиса авторизации ожидается.",
   authError: "Не удалось войти. Проверьте данные и попробуйте снова.",

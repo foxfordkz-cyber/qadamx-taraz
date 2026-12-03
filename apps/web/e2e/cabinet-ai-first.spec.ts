@@ -319,7 +319,7 @@ test("enabled: keyboard remains inside panel and the voice action only focuses i
   await expect(controls.last()).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
-  await page.getByRole("link", { name: /Скажите о продаже/ }).click();
+  await page.getByRole("link", { name: /Записать продажу/ }).click();
   await expect(page).toHaveURL(/\/seller\/sale\?entry=voice$/);
   await expect(page.locator("#qadam-record-sale")).toBeFocused();
   expect(state.calls).toEqual([]);
@@ -433,7 +433,7 @@ test("disabled: no assistant trigger or paid call, ordinary cabinet remains usab
   ).toHaveCount(0);
   await expect(page.locator(".assistant")).toHaveCount(0);
   await expect(
-    page.getByRole("link", { name: /Скажите о продаже/ }),
+    page.getByRole("link", { name: /Записать продажу/ }),
   ).toBeVisible();
   await expect(page.locator(".cabinet-metrics > div")).toHaveCount(3);
   await expect(page.locator(".cabinet-debt-preview > li")).toHaveCount(3);

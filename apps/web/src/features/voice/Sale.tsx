@@ -312,7 +312,9 @@ function SaleForm() {
   return (
     <>
       <PageHeader title={l("sale")} />
-      <Stats />
+      <div className="sale-mini-stats">
+        <Stats />
+      </div>
       {gateway.mode === "demo" && <p>{l("demo")}</p>}
       {saved ? (
         <Card>
@@ -355,6 +357,7 @@ function SaleForm() {
           </ol>
           <div
             className={`ledger-columns${params.get("sale") ? " ledger-review-first" : ""}`}
+            data-stage={stage}
           >
             <Card>
               <h2>{l("aiTitle")}</h2>

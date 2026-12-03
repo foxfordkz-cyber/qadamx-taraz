@@ -23,9 +23,9 @@ const primaryPaths = [
   "/seller/sale",
   "/seller/debts",
   "/seller/analytics",
-  "/seller/inquiries",
 ];
 const secondaryPaths = [
+  "/seller/inquiries",
   "/seller/customers",
   "/seller/catalog",
   "/seller/history",
@@ -38,7 +38,7 @@ const paths = (node: HTMLElement) =>
     .map((link) => link.getAttribute("href"));
 
 describe("seller navigation priority", () => {
-  it("keeps five main destinations in the same order on desktop and mobile", async () => {
+  it("keeps four main destinations in the same order on desktop and mobile", async () => {
     const view = setup();
     await screen.findByText("QA Клиент A");
     const desktop = view.container.querySelector<HTMLElement>(
@@ -52,7 +52,7 @@ describe("seller navigation priority", () => {
       within(mobile)
         .getAllByRole("link")
         .map((link) => link.textContent),
-    ).toEqual(["Главная", "Продажа", "Мне должны", "Аналитика", "Заявки"]);
+    ).toEqual(["Главная", "Продажа", "Мне должны", "Аналитика"]);
     expect(
       within(mobile).getByRole("button", { name: "Все разделы" }),
     ).toHaveTextContent("Ещё");

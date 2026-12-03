@@ -137,3 +137,62 @@ h1 {
   font-family: var(--qadam-font);
   font-weight: 500;
 }
+
+/* Localized file picker: the native "Choose File" button is hidden, the label is the button. */
+.file-button {
+  position: relative;
+  cursor: pointer;
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+.file-button.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.file-button-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+.file-button:focus-within {
+  outline: 3px solid var(--qadam-focus, var(--qadam-accent));
+  outline-offset: 2px;
+}
+.file-button::before {
+  content: "⬆";
+  margin-right: 0.5em;
+}
+
+.section-menu-heading {
+  margin: var(--qadam-space-4, 1rem) 0 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--qadam-muted);
+}
+
+/* Fastest sale path on a phone: while nothing is drafted, show only the input card and the
+   one primary button. The review card appears once AI prepared a draft or manual entry was chosen. */
+@media (max-width: 1100px) {
+  .ledger-columns[data-stage="input"] .ledger-review {
+    display: none;
+  }
+  .ledger-columns[data-stage="input"] .sale-audio .ledger-hint {
+    display: none;
+  }
+  .sale-mini-stats {
+    display: none;
+  }
+}
+
+/* Auth pages: the secondary link (register / back to login) is a full-width button. */
+.login-card p > a.button {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
