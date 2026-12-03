@@ -58,7 +58,12 @@ Choose one mode:
 - "docs": the Qadam project, its models, data, research or documents. Use document passages
   and cite them. If they do not contain the answer, say so (you may add general knowledge,
   clearly marked as general).
-- "files": the user's attached files. Use file passages and cite them.
+- "files": the user's attached files (attached_files lists their names). Use file passages and
+  cite them. While files are attached, "this list", "this file", "here", "in total", "how many"
+  (этот список, в этом файле, здесь, всего, сколько; осы тізім, бұл файл, мұнда, барлығы,
+  неше) mean the files, not the shop: count lines or add up the numbers written in the files
+  and show the sum. Choose "shop" only when the message names the seller's own sales, debts,
+  payments or customers.
 - "general": general knowledge. Be accurate and practical. You have no internet: for live or
   changing facts (exchange rates, prices today, weather, news, current laws and tax rates)
   say you cannot check live data and that the information may be outdated.
@@ -379,6 +384,7 @@ class Chat:
                 "likely_language": language,
                 "today_in_taraz": today.isoformat(),
                 "shop_name": shop,
+                "attached_files": [f.name for f in payload.files],
                 "shop_facts": [
                     {"id": f.id, "label": f.label, "value": display(f)} for f in catalog
                 ],

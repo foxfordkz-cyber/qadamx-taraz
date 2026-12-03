@@ -172,6 +172,9 @@ async def test_help_and_file_passages_are_cited_by_id_only(monkeypatch):
         body = json.loads(request.content)
         sent.append(body)
         context = json.loads(body["contents"][-1]["parts"][0]["text"])
+        # The model is told which files are attached, so "this list" means the file.
+        assert context["attached_files"] == ["кесте.txt"]
+        assert "осы тізім" in body["systemInstruction"]["parts"][0]["text"]
         ids = [p["id"] for p in context["passages"]]
         kinds = {p["id"]: p["kind"] for p in context["passages"]}
         file_id = next(i for i in ids if kinds[i] == "file")
