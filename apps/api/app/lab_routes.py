@@ -231,6 +231,39 @@ async def transcribe(id: UUID, request: Request, db: DB, user: User):
     return {"transcript": transcript, "source": "gemini", "external_requests": 1}
 
 
+MAX_PHOTO_BYTES = 4 * 1024 * 1024
+
+
+def image_type(data: bytes) -> str | None:
+    if data.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "image/webp"
+    return None
+
+
+@router.post("/photo-text")
+async def photo_text(id: UUID, request: Request, db: DB, user: User):
+    """Photo of a receipt or notebook page -> editable text for the sale form. No ledger write."""
+    await run_in_threadpool(authorize_then_release, db, id, user)
+    async with request.form(max_files=1, max_fields=1, max_part_size=MAX_PHOTO_BYTES) as form:
+        photo = form.get("photo")
+        if not isinstance(photo, UploadFile):
+            raise APIError(422, "VALIDATION_ERROR", "Upload a photo")
+        raw = await photo.read(MAX_PHOTO_BYTES + 1)
+    if len(raw) > MAX_PHOTO_BYTES:
+        raise APIError(413, "PHOTO_TOO_LARGE", "Photo is larger than 4 MB")
+    mime = image_type(raw)
+    if not mime:
+        raise APIError(415, "UNSUPPORTED_PHOTO", "Use a JPEG, PNG or WebP photo")
+    text, kind = await llm_of(request).read_photo(user, raw, mime)
+    await run_in_threadpool(authorize_then_release, db, id, user)
+    # The photo goes to Gemini for this one call only; the text stays editable and unsaved.
+    return {"text": text, "kind": kind, "source": "gemini", "external_requests": 1}
+
+
 @router.post("/advice")
 async def business_advice(id: UUID, request: Request, payload: AdviceQuestion, db: DB, user: User):
     await run_in_threadpool(authorize_then_release, db, id, user)

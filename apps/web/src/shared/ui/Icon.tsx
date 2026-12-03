@@ -12,6 +12,10 @@ const paths = {
   catalog: "m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10",
   history: "M3 11a9 9 0 1 1 2 7M3 4v7h7m2-5v6l4 2",
   arrow: "M5 12h14m-6-6 6 6-6 6",
+  spark:
+    "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Zm7 11 .8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14Z",
+  pulse: "M3 12h4l2.5-6 4 12 2.5-6H21",
+  forecast: "M4 19h16M5 15l4-4 3 3 7-7m0 0h-4m4 0v4",
 } as const;
 export type IconName = keyof typeof paths;
 export function Icon({ name }: { name: IconName }) {

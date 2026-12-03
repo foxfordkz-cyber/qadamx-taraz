@@ -1,0 +1,529 @@
+/* Qadam AI chat: tokens only (see shared/tokens.css). */
+.qchat {
+  display: grid;
+  gap: var(--qadam-space-4);
+  min-width: 0;
+  padding: var(--qadam-space-5);
+  border: 1px solid var(--qadam-line);
+  border-radius: 22px;
+  background:
+    radial-gradient(var(--qadam-x-dot) 1px, transparent 1.2px) 0 0 / 18px 18px,
+    var(--qadam-white);
+  box-shadow: var(--qadam-shadow-card-soft);
+}
+.qchat--compact {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.qchat-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--qadam-space-4);
+  align-items: center;
+}
+.qchat-head h2 {
+  margin: 0;
+  font-size: var(--qadam-text-lg);
+  letter-spacing: -0.02em;
+}
+.qchat-head p {
+  margin: 2px 0 0;
+  color: var(--qadam-muted);
+  font-size: var(--qadam-text-sm);
+  line-height: 1.45;
+}
+
+/* Animated AI orb: three blurred blobs orbiting inside a sphere. */
+.qchat-orb {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--qadam-x-black-to);
+  box-shadow:
+    0 0 0 4px var(--qadam-accent-glow),
+    0 10px 30px var(--qadam-accent-soft-glow);
+  isolation: isolate;
+}
+.qchat-orb i {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  filter: blur(7px);
+  mix-blend-mode: screen;
+  animation: qchat-orbit 6s linear infinite;
+}
+.qchat-orb i:nth-child(1) {
+  background: var(--qadam-accent);
+  transform-origin: 30% 40%;
+}
+.qchat-orb i:nth-child(2) {
+  background: var(--qadam-lime);
+  transform-origin: 70% 60%;
+  animation-duration: 8s;
+  animation-direction: reverse;
+}
+.qchat-orb i:nth-child(3) {
+  inset: 34%;
+  background: var(--qadam-white);
+  opacity: 0.7;
+  transform-origin: 50% 20%;
+  animation-duration: 4.5s;
+}
+
+.qchat-list {
+  display: grid;
+  align-content: start;
+  gap: var(--qadam-space-3);
+  max-height: min(56vh, 560px);
+  min-height: 180px;
+  margin: 0;
+  padding: var(--qadam-space-2) 2px;
+  overflow-y: auto;
+  list-style: none;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+}
+.qchat--compact .qchat-list {
+  max-height: min(52vh, 520px);
+}
+.qchat-empty {
+  display: grid;
+  gap: var(--qadam-space-3);
+}
+.qchat-suggest-label {
+  margin: 0;
+  color: var(--qadam-muted);
+  font-family: var(--qadam-font-mono);
+  font-size: var(--qadam-text-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.qchat-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qadam-space-2);
+}
+.qchat-suggestion {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--qadam-line);
+  border-radius: var(--qadam-radius-pill);
+  background: var(--qadam-white);
+  color: var(--qadam-ink);
+  font: inherit;
+  font-size: var(--qadam-text-sm);
+  text-align: left;
+  cursor: pointer;
+  animation: qchat-rise 0.45s both cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+.qchat-suggestion:hover {
+  transform: translateY(-2px);
+  border-color: var(--qadam-accent);
+  background: var(--qadam-accent);
+  color: var(--qadam-on-accent);
+}
+
+.qchat-msg {
+  max-width: min(92%, 680px);
+  padding: 12px 16px;
+  border-radius: 18px;
+  animation: qchat-rise 0.35s both cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.qchat-msg p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.qchat-msg--user {
+  justify-self: end;
+  border-bottom-right-radius: 6px;
+  background: linear-gradient(
+    135deg,
+    var(--qadam-x-blue-from),
+    var(--qadam-x-blue-to)
+  );
+  color: var(--qadam-on-accent);
+}
+.qchat-msg--user small {
+  display: block;
+  margin-top: 4px;
+  opacity: 0.8;
+}
+.qchat-msg--ai {
+  justify-self: start;
+  border: 1px solid var(--qadam-line);
+  border-bottom-left-radius: 6px;
+  background: var(--qadam-white);
+  box-shadow: var(--qadam-shadow);
+}
+.qchat-msg--error {
+  justify-self: start;
+  display: grid;
+  gap: var(--qadam-space-2);
+  border: 1px solid var(--qadam-danger-line);
+  background: var(--qadam-danger-soft);
+  color: var(--qadam-danger);
+}
+.qchat-answer {
+  display: grid;
+  gap: var(--qadam-space-3);
+}
+.qchat-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qadam-space-2);
+  align-items: center;
+}
+.qchat-mode {
+  padding: 3px 9px;
+  border-radius: var(--qadam-radius-pill);
+  background: var(--qadam-surface-subtle);
+  color: var(--qadam-ink);
+  font-family: var(--qadam-font-mono);
+  font-size: var(--qadam-text-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.qchat-mode--shop {
+  background: var(--qadam-accent);
+  color: var(--qadam-on-accent);
+}
+.qchat-mode--help,
+.qchat-mode--docs,
+.qchat-mode--files {
+  background: var(--qadam-info-soft);
+  color: var(--qadam-info);
+}
+.qchat-mode--refusal,
+.qchat-mode--unavailable {
+  background: var(--qadam-warning-soft);
+  color: var(--qadam-warning);
+}
+.qchat-engine {
+  color: var(--qadam-muted);
+  font-size: var(--qadam-text-xs);
+}
+.qchat-text {
+  font-size: var(--qadam-text-md);
+  line-height: 1.55;
+}
+.qchat-notice {
+  padding: 8px 10px;
+  border-radius: var(--qadam-radius-small);
+  background: var(--qadam-warning-soft);
+  color: var(--qadam-warning);
+  font-size: var(--qadam-text-sm);
+}
+.qchat-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--qadam-space-2);
+  margin: 0;
+}
+.qchat-facts div {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--qadam-surface-raised);
+  border: 1px solid var(--qadam-line);
+}
+.qchat-facts dt {
+  color: var(--qadam-muted);
+  font-size: var(--qadam-text-xs);
+}
+.qchat-facts dd {
+  margin: 2px 0 0;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.qchat-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.qchat-source {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  max-width: 100%;
+  padding: 4px 10px 4px 4px;
+  border: 1px solid var(--qadam-line);
+  border-radius: var(--qadam-radius-pill);
+  background: var(--qadam-surface-raised);
+  font-size: var(--qadam-text-xs);
+}
+.qchat-source > :last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qchat-source-kind {
+  padding: 2px 7px;
+  border-radius: var(--qadam-radius-pill);
+  background: var(--qadam-ink);
+  color: var(--qadam-white);
+  font-weight: 700;
+}
+.qchat-source--shop .qchat-source-kind {
+  background: var(--qadam-accent);
+  color: var(--qadam-on-accent);
+}
+.qchat-source--general .qchat-source-kind {
+  background: var(--qadam-muted);
+}
+.qchat-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.qchat-chip {
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid var(--qadam-line);
+  border-radius: var(--qadam-radius-pill);
+  background: var(--qadam-white);
+  color: var(--qadam-ink);
+  font: inherit;
+  font-size: var(--qadam-text-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+.qchat-chip:hover {
+  border-color: var(--qadam-ink);
+  transform: translateY(-1px);
+}
+.qchat-chip--link {
+  border-color: transparent;
+  background: var(--qadam-ink);
+  color: var(--qadam-white);
+}
+
+.qchat-typing {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--qadam-muted);
+  font-size: var(--qadam-text-sm);
+}
+.qchat-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+.qchat-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--qadam-accent);
+  animation: qchat-bounce 1s infinite ease-in-out;
+}
+.qchat-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.qchat-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.qchat-form {
+  display: grid;
+  gap: var(--qadam-space-2);
+}
+.qchat-input {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 6px;
+  align-items: end;
+  padding: 6px;
+  border: 1.5px solid var(--qadam-line-strong);
+  border-radius: 20px;
+  background: var(--qadam-white);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.qchat-input:focus-within {
+  border-color: var(--qadam-accent);
+  box-shadow: 0 0 0 4px var(--qadam-accent-glow);
+}
+.qchat-input textarea {
+  min-height: 44px;
+  max-height: 160px;
+  padding: 10px 10px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--qadam-ink);
+  font: inherit;
+  resize: vertical;
+}
+.qchat-icon,
+.qchat-send {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--qadam-surface-subtle);
+  color: var(--qadam-ink);
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.qchat-icon:hover {
+  background: var(--qadam-surface-muted);
+}
+.qchat-icon:focus-within,
+.qchat-icon:focus-visible,
+.qchat-send:focus-visible {
+  outline: var(--qadam-focus-ring);
+  outline-offset: 2px;
+}
+.qchat-icon svg,
+.qchat-send svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.qchat-icon.is-recording {
+  background: var(--qadam-danger);
+  color: var(--qadam-white);
+  animation: qchat-pulse 1.2s infinite;
+}
+.qchat-send {
+  background: var(--qadam-accent);
+  color: var(--qadam-on-accent);
+}
+.qchat-send:hover:not(:disabled) {
+  transform: translateX(2px);
+  background: var(--qadam-accent-hover);
+}
+.qchat-send:disabled,
+.qchat-icon:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.qchat-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.qchat-files li {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 6px 4px 10px;
+  border-radius: var(--qadam-radius-pill);
+  background: var(--qadam-surface-subtle);
+  font-size: var(--qadam-text-sm);
+}
+.qchat-files button {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--qadam-white);
+  cursor: pointer;
+}
+.qchat-small {
+  margin: 0;
+  color: var(--qadam-muted);
+  font-size: var(--qadam-text-xs);
+  line-height: 1.45;
+}
+
+@keyframes qchat-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+@keyframes qchat-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+@keyframes qchat-orbit {
+  from {
+    transform: rotate(0deg) translateX(6px);
+  }
+  to {
+    transform: rotate(360deg) translateX(6px);
+  }
+}
+@keyframes qchat-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--qadam-danger-line);
+  }
+  100% {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+
+@media (max-width: 640px) {
+  .qchat {
+    padding: var(--qadam-space-4);
+    border-radius: 18px;
+  }
+  .qchat-head {
+    grid-template-columns: auto 1fr;
+  }
+  .qchat-head > .qchat-chip {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .qchat-orb {
+    width: 42px;
+    height: 42px;
+  }
+  .qchat-msg {
+    max-width: 100%;
+  }
+  .qchat-input {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .qchat-input textarea {
+    flex: 1 1 100%;
+  }
+  .qchat-send {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qchat *,
+  .qchat {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto;
+  }
+}

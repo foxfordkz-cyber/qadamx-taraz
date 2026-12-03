@@ -119,37 +119,51 @@ async function result() {
   return screen.findByRole("region", { name: "Ответ Qadam" });
 }
 
-it("keeps the local advice tab on language change while clearing private question and answer", async () => {
-  setup(defaultHandler, true, false, defaultHandler, "/seller");
+it("dashboard chat answers any question, labels the source and keeps the dialogue context", async () => {
+  const bodies: Record<string, unknown>[] = [];
+  const view = setup(defaultHandler, true, false, defaultHandler, "/seller");
+  view.fetcher.mockImplementation(async (input, init) => {
+    const url = new URL(String(input), "http://localhost");
+    if (url.pathname.endsWith("/chat")) {
+      bodies.push(JSON.parse(String(init?.body)));
+      return json(examples.ChatGeneralResponse);
+    }
+    return defaultFetch(input, init);
+  });
   await userEvent.click(
     await screen.findByRole("button", { name: /^Спросите Qadam/ }),
   );
   const dialog = await screen.findByRole("dialog");
-  await userEvent.click(
-    within(dialog).getByRole("button", { name: "Бизнес-совет от AI" }),
-  );
   await userEvent.type(
-    within(dialog).getByLabelText("Вопрос о бизнесе"),
-    "Учебный вопрос",
+    within(dialog).getByLabelText("Ваш вопрос"),
+    "в казахстане что есть",
   );
   await userEvent.click(
-    within(dialog).getByRole("button", { name: "Получить совет" }),
+    within(dialog).getByRole("button", { name: "Отправить" }),
   );
   expect(
-    await within(dialog).findByText("Synthetic advice response"),
+    await within(dialog).findByText(examples.ChatGeneralResponse.answer),
   ).toBeVisible();
-  await userEvent.click(within(dialog).getByRole("button", { name: "KZ" }));
-  expect(
-    await within(await screen.findByRole("dialog")).findByLabelText(
-      "Бизнес туралы сұрақ",
-    ),
-  ).toHaveValue("");
-  expect(
-    within(dialog).getByRole("button", { name: "AI бизнес-кеңесі" }),
-  ).toHaveAttribute("aria-pressed", "true");
-  expect(
-    within(dialog).queryByText("Synthetic advice response"),
-  ).not.toBeInTheDocument();
+  expect(within(dialog).getAllByText("Общие знания").length).toBeGreaterThan(0);
+  await userEvent.type(within(dialog).getByLabelText("Ваш вопрос"), "А ещё?");
+  await userEvent.click(
+    within(dialog).getByRole("button", { name: "Отправить" }),
+  );
+  await waitFor(() => expect(bodies).toHaveLength(2));
+  expect(bodies[0]).toMatchObject({
+    message: "в казахстане что есть",
+    locale: "ru",
+    history: [],
+  });
+  expect(bodies[1].history).toEqual([
+    { role: "user", text: "в казахстане что есть" },
+    { role: "assistant", text: examples.ChatGeneralResponse.answer },
+  ]);
+  // The chat never writes: only POST /chat was sent.
+  const posts = view.fetcher.mock.calls.filter(
+    ([, init]) => (init?.method ?? "GET") !== "GET",
+  );
+  expect(posts.every(([url]) => String(url).endsWith("/chat"))).toBe(true);
 });
 
 describe("assistant contract validation", () => {

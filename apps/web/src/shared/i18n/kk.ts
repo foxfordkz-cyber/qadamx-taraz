@@ -17,6 +17,8 @@ export const kk: Record<keyof typeof ru, string> = {
   businessStorage:
     "Браузер әрекет кілтін сақтай алмайды. Дүкенді қауіпсіз құру үшін жергілікті сақтауға рұқсат беріңіз.",
   research: "Болжам және қарыз",
+  aiHub: "Qadam AI",
+  aiHubHint: "Чат, дауыс, фото, болжам",
   neuralLab: "Сауда студиясы",
   whatsappSend: "WhatsApp-қа жіберу",
   whatsappRemind: "WhatsApp арқылы еске салу",

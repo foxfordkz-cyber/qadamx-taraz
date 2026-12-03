@@ -22,6 +22,7 @@ ATTEMPTS = 3
 BACKOFF = 0.7  # seconds, doubled per retry
 ATTEMPT_TIMEOUT = 12
 DEADLINE = 30
+BLOCKED_REASONS = {"SAFETY", "PROHIBITED_CONTENT", "BLOCKLIST", "SPII", "RECITATION"}
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 TRANSCRIBE_PROMPT = (
@@ -33,6 +34,24 @@ TRANSCRIPT_SCHEMA = {
     "type": "object",
     "properties": {"transcript": {"type": "string"}},
     "required": ["transcript"],
+}
+
+
+PHOTO_PROMPT = (
+    "The image is a photo from a small shop in Kazakhstan: a receipt, an invoice or a handwritten "
+    "page of a sales/debt notebook. Copy the sales, payments and debts it shows as plain text, "
+    "one operation per line, in the original Russian or Kazakh, e.g. 'Айгерим мука 3 мешка 4200, "
+    "отдала 2200'. Keep names, items and numbers exactly as written; write '?' for unreadable "
+    "parts. Do not add, guess, total or translate. If there are no such records, return an empty "
+    'text. Return JSON {"text": string, "kind": "receipt" | "notebook" | "other"}.'
+)
+PHOTO_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "text": {"type": "string"},
+        "kind": {"type": "string", "enum": ["receipt", "notebook", "other"]},
+    },
+    "required": ["text", "kind"],
 }
 
 
@@ -49,10 +68,21 @@ class LabLLM:
     def available(self) -> bool:
         return bool(self.key and self.model)
 
-    async def _call(self, user_id, *, system, parts, schema, temperature, max_tokens):
+    async def _call(
+        self,
+        user_id,
+        *,
+        system,
+        parts,
+        schema,
+        temperature,
+        max_tokens,
+        history=(),
+        limit=None,
+    ):
         if not self.available:
             raise APIError(503, "AI_UNAVAILABLE", "Gemini is not configured on this server")
-        self.limit.take(user_id)
+        (limit or self.limit).take(user_id)
         config = {
             "temperature": temperature,
             "maxOutputTokens": max_tokens,
@@ -63,14 +93,21 @@ class LabLLM:
             config["thinkingConfig"] = {"thinkingLevel": "low"}
         payload = {
             "systemInstruction": {"parts": [{"text": system}]},
-            "contents": [{"role": "user", "parts": parts}],
+            "contents": [
+                *({"role": role, "parts": [{"text": text}]} for role, text in history),
+                {"role": "user", "parts": parts},
+            ],
             "generationConfig": config,
         }
         try:
             async with asyncio.timeout(DEADLINE):
                 response = await self._post(payload)
             body = strict_json_object(response.content)
+            if (body.get("promptFeedback") or {}).get("blockReason"):
+                raise APIError(422, "AI_BLOCKED", "The provider declined this request")
             candidate = body["candidates"][0]
+            if candidate.get("finishReason") in BLOCKED_REASONS:
+                raise APIError(422, "AI_BLOCKED", "The provider declined this request")
             if candidate.get("finishReason") != "STOP":
                 raise ValueError("Incomplete generation")
             text = "".join(
@@ -177,3 +214,23 @@ class LabLLM:
         if not isinstance(transcript, str):
             raise APIError(503, "AI_INVALID_RESPONSE", "No usable transcript")
         return transcript.strip()
+
+    async def read_photo(self, user_id, image: bytes, mime: str) -> tuple[str, str]:
+        """Text of a receipt/notebook photo for the seller to check. Nothing is stored."""
+        parts = [
+            {"text": "Read the records in this photo."},
+            {"inlineData": {"mimeType": mime, "data": base64.b64encode(image).decode()}},
+        ]
+        text = await self._call(
+            user_id,
+            system=PHOTO_PROMPT,
+            parts=parts,
+            schema=PHOTO_SCHEMA,
+            temperature=0,
+            max_tokens=1024,
+        )
+        data = strict_json_object(text)
+        value, kind = data.get("text"), data.get("kind")
+        if not isinstance(value, str) or kind not in ("receipt", "notebook", "other"):
+            raise APIError(503, "AI_INVALID_RESPONSE", "No usable photo text")
+        return value.strip()[:2000], kind

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useBusiness, useRuntime } from "../../app/runtime";
 import { LanguageSwitch, useI18n } from "../../shared/i18n";
@@ -14,36 +14,14 @@ import {
   Spinner,
 } from "../../shared/ui";
 import { Icon } from "../../shared/ui/Icon";
-import {
-  AssistantCard,
-  AssistantProvider,
-  assistantEnabled,
-} from "../assistant";
-import { useAssistant } from "../assistant/state";
+import { assistantEnabled } from "../assistant";
 import { useLedgerList, type Sale } from "../ledger/data";
 import { useLedgerCustomers } from "../ledger/customers";
 import { saleDate, useLedgerText } from "../ledger/i18n";
 import { useSummary } from "../summary/Summary";
 import { makeDemoDashboardSnapshot } from "./analytics/demo";
+import { QadamChat } from "../assistant/Chat";
 import "./dashboard.css";
-
-/** Keep the original assistant transport and scope/abort guarantees in one provider. */
-function CabinetAssistant({
-  onUnavailable,
-}: {
-  onUnavailable: (value: boolean) => void;
-}) {
-  const { available } = useAssistant();
-  const { t } = useI18n();
-  useEffect(() => {
-    if (!available) onUnavailable(true);
-  }, [available, onUnavailable]);
-  return available ? (
-    <AssistantCard />
-  ) : (
-    <Alert>{t("dashboardAssistantUnavailable")}</Alert>
-  );
-}
 
 export function DashboardPage() {
   const { scope } = useRuntime();
@@ -57,7 +35,7 @@ function Dashboard() {
   const { business } = useBusiness();
   const { gateway } = useRuntime();
   const [assistantOpen, setAssistantOpen] = useState(false);
-  const [assistantUnavailable, setAssistantUnavailable] = useState(false);
+  const [assistantUnavailable] = useState(false);
   const voiceEntry = useRef<HTMLAnchorElement>(null);
   function closeAssistant() {
     setAssistantOpen(false);
@@ -298,9 +276,7 @@ function Dashboard() {
           {assistantUnavailable ? (
             <Alert>{t("dashboardAssistantUnavailable")}</Alert>
           ) : (
-            <AssistantProvider days={7}>
-              <CabinetAssistant onUnavailable={setAssistantUnavailable} />
-            </AssistantProvider>
+            <QadamChat compact />
           )}
           <p className="cabinet-assistant-note">
             {t("dashboardAssistantNote")}

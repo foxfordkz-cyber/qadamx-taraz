@@ -20,6 +20,7 @@ import {
 } from "../shared/ui";
 import { Brand, QadamMark } from "../shared/ui/Brand";
 import { Icon, type IconName } from "../shared/ui/Icon";
+import { AiFab } from "../features/assistant/AiFab";
 import "./seller-navigation.css";
 
 type SellerLink = { path: string; label: TranslationKey; icon: IconName };
@@ -40,20 +41,21 @@ const businessLinks: SellerLink[] = [
 const researchLink: SellerLink = {
   path: "research",
   label: "research",
-  icon: "summary",
+  icon: "forecast",
 };
 const studioLink: SellerLink = {
   path: "deep-learning",
   label: "neuralLab",
-  icon: "summary",
+  icon: "pulse",
 };
+const aiLink: SellerLink = { path: "ai", label: "aiHub", icon: "spark" };
 export function SellerLayout() {
   const { t } = useI18n();
   const auth = useAuth();
   // The risk studio needs the server; demo mode has no backend.
   const labLinks: SellerLink[] = auth.demo
-    ? [researchLink]
-    : [studioLink, researchLink];
+    ? [aiLink, researchLink]
+    : [aiLink, studioLink, researchLink];
   const allSecondary = [...businessLinks, ...labLinks];
   const { drafts } = useRuntime();
   const { business, businesses, selectBusiness } = useBusiness();
@@ -105,6 +107,15 @@ export function SellerLayout() {
             </NavLink>
           ))}
         </nav>
+        <NavLink className="sidebar-ai" to="/seller/ai">
+          <span className="sidebar-ai-orb" aria-hidden="true">
+            <Icon name="spark" />
+          </span>
+          <span>
+            <strong>{t("aiHub")}</strong>
+            <small>{t("aiHubHint")}</small>
+          </span>
+        </NavLink>
         <details
           className="seller-secondary-nav"
           key={locationKey}
@@ -117,12 +128,14 @@ export function SellerLayout() {
             <span>{t("menu")}</span>
           </summary>
           <nav aria-label={t("more")}>
-            {allSecondary.map((link) => (
-              <NavLink key={link.path} end to={`/seller/${link.path}`}>
-                <Icon name={link.icon} />
-                <span>{t(link.label)}</span>
-              </NavLink>
-            ))}
+            {allSecondary
+              .filter((link) => link !== aiLink)
+              .map((link) => (
+                <NavLink key={link.path} end to={`/seller/${link.path}`}>
+                  <Icon name={link.icon} />
+                  <span>{t(link.label)}</span>
+                </NavLink>
+              ))}
           </nav>
         </details>
         <div className="sidebar-footer">
@@ -200,6 +213,7 @@ export function SellerLayout() {
           </main>
         </div>
       </div>
+      {pathname !== "/seller/ai" && <AiFab />}
       <nav className="bottom-nav seller-bottom-nav" aria-label={t("cabinet")}>
         {primaryLinks.map((link) => (
           <NavLink

@@ -13,6 +13,7 @@ from starlette.exceptions import HTTPException
 from app import schemas
 from app.assistant_routes import router as assistant_router
 from app.auth import TokenVerifier
+from app.chat_routes import router as chat_router
 from app.config import Settings
 from app.db import make_engine
 from app.draft_routes import router as draft_router
@@ -24,6 +25,7 @@ from app.research_routes import router as research_router
 from app.routers import router
 from app.services.ai_provider import ProviderPlan
 from app.services.assistant import Assistant
+from app.services.chat import Chat
 from app.services.lab_llm import LabLLM
 from app.services.photos import PhotoBodyLimit, SupabasePhotoStore
 
@@ -83,6 +85,7 @@ def create_app(settings: Settings | None = None):
     app.state.ai = ProviderPlan(settings)
     app.state.assistant = Assistant(settings)
     app.state.lab = LabLLM(settings)
+    app.state.chat = Chat(settings, app.state.lab)
     app.state.photos = SupabasePhotoStore(settings)
     app.state.livestock_demo_mode = settings.livestock_demo_mode
     app.state.verifier = (
@@ -163,6 +166,7 @@ def create_app(settings: Settings | None = None):
     app.include_router(research_router)
     app.include_router(draft_router)
     app.include_router(assistant_router)
+    app.include_router(chat_router)
     app.include_router(lab_router)
     app.include_router(public_router)
     app.include_router(livestock_router)

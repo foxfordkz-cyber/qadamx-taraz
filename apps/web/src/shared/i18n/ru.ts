@@ -16,6 +16,8 @@ export const ru = {
   businessStorage:
     "Браузер не сохраняет ключ попытки. Разрешите локальное хранилище, чтобы безопасно создать магазин.",
   research: "Прогноз и долги",
+  aiHub: "Qadam AI",
+  aiHubHint: "Чат, голос, фото, прогнозы",
   neuralLab: "Студия продаж",
   whatsappSend: "Отправить в WhatsApp",
   whatsappRemind: "Напомнить в WhatsApp",

@@ -20,11 +20,16 @@ import { WeekForecast } from "./WeekForecast";
 import { riskScenario, type ScenarioInputs } from "./riskScenario";
 import { priceCheck, type PriceInputs } from "./priceCheck";
 
-export function RiskStudio({
-  initialTab = "cash",
-}: {
-  initialTab?: "cash" | "price";
-}) {
+export type RiskTab = "cash" | "price" | "debt" | "pattern" | "forecast";
+export const riskTabs: RiskTab[] = [
+  "cash",
+  "price",
+  "debt",
+  "pattern",
+  "forecast",
+];
+
+export function RiskStudio({ initialTab = "cash" }: { initialTab?: RiskTab }) {
   const { locale } = useI18n();
   const { business } = useBusiness();
   const t = (kk: string, ru: string) => (locale === "kk" ? kk : ru);

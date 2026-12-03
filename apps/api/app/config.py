@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     assistant_enabled: bool = False
     assistant_daily_limit: int = Field(default=20, ge=1, le=200)
     lab_daily_limit: int = Field(default=30, ge=1, le=300)
+    chat_daily_limit: int = Field(default=60, ge=1, le=500)
+    chat_per_minute: int = Field(default=8, ge=1, le=60)
 
     @field_validator(
         "database_url",

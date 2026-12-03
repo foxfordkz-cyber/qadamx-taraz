@@ -30,6 +30,7 @@ const secondaryPaths = [
   "/seller/catalog",
   "/seller/history",
   "/seller/summary",
+  "/seller/ai",
   "/seller/deep-learning",
   "/seller/research",
 ];
@@ -64,7 +65,13 @@ describe("seller navigation priority", () => {
       ".seller-secondary-nav",
     )!;
     expect(secondary.open).toBe(true);
-    expect(paths(secondary)).toEqual(secondaryPaths);
+    // Qadam AI has its own highlighted entry above "More" in the sidebar.
+    expect(paths(secondary)).toEqual(
+      secondaryPaths.filter((path) => path !== "/seller/ai"),
+    );
+    expect(
+      view.container.querySelector(".sidebar-ai")?.getAttribute("href"),
+    ).toBe("/seller/ai");
   });
 
   it("groups only secondary tools under More and closes after a navigation", async () => {

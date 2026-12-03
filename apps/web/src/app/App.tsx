@@ -1,5 +1,5 @@
 import { NeuralLab } from "../features/seller/research/NeuralLab";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useAuth } from "./auth";
 import { RegistrationPage } from "./registration";
@@ -27,6 +27,10 @@ import { ApiError } from "../shared/api/client";
 import type { SellerGateway } from "../shared/api/gateway";
 import { LanguageSwitch, useI18n } from "../shared/i18n";
 import { Alert, Button, EmptyState, ErrorState, Spinner } from "../shared/ui";
+
+const AiHub = lazy(() =>
+  import("../features/assistant/AiHub").then((m) => ({ default: m.AiHub })),
+);
 
 function ProtectedSeller() {
   const auth = useAuth();
@@ -182,6 +186,14 @@ export function App({
             element={<NeuralLab tool="stock" />}
           />
           <Route path="research" element={<ResearchPage />} />
+          <Route
+            path="ai"
+            element={
+              <Suspense fallback={<Spinner />}>
+                <AiHub />
+              </Suspense>
+            }
+          />
           {(["sale", "debts", "history", "summary"] as const).map((key) => (
             <Route
               key={key}

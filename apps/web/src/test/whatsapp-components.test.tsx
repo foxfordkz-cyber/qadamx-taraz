@@ -66,6 +66,21 @@ function setup(
             : [],
         next_cursor: null,
       });
+    if (url.pathname.endsWith("/chat"))
+      return json({
+        ...examples.ChatShopResponse,
+        answer: draftText,
+        facts: [
+          {
+            id: "debtor_1",
+            label: "Долг клиента: Асқар",
+            value_minor: 150000,
+            count: null,
+            percent: null,
+            customer_id: ids.customer,
+          },
+        ],
+      });
     if (url.pathname.endsWith("/assistant")) {
       const r = structuredClone(examples.AssistantResponse);
       r.business_id = ids.shopA;
@@ -139,7 +154,7 @@ describe("WhatsApp links in the actual seller components", () => {
       const dialog = await screen.findByRole("dialog");
       await userEvent.click(
         within(dialog).getByRole("button", {
-          name: "Напиши напоминание о долге",
+          name: "Напиши вежливое напоминание о долге",
         }),
       );
       const link = await within(dialog).findByRole("link", {
@@ -149,9 +164,12 @@ describe("WhatsApp links in the actual seller components", () => {
         expect(link).toHaveAttribute("href", whatsappUrl(draftText, contact)),
       );
       expect(
-        within(dialog).getByRole("button", { name: "Скопировать" }),
+        within(dialog).getByRole("button", { name: "Копировать" }),
       ).toBeVisible();
-      expect(writes(view.fetcher)).toEqual([]);
+      // Only the read-only chat question was posted; no ledger write.
+      expect(
+        writes(view.fetcher).every(([url]) => String(url).endsWith("/chat")),
+      ).toBe(true);
     },
   );
   it("removes A's links immediately when the account changes to B", async () => {

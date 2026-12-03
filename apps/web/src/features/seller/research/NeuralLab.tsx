@@ -8,7 +8,7 @@ import { useBusiness, useRuntime } from "../../../app/runtime";
 import { useI18n } from "../../../shared/i18n";
 import { Card, ErrorState, Select, Spinner } from "../../../shared/ui";
 import { CourseworkLab } from "./CourseworkLab";
-import { RiskStudio } from "./RiskStudio";
+import { RiskStudio, riskTabs } from "./RiskStudio";
 import "./neural-lab.css";
 
 const BasketStudio = lazy(() => import("./BasketStudio"));
@@ -85,11 +85,12 @@ export function NeuralLab({ tool }: { tool?: "basket" | "stock" }) {
         )}
       </Suspense>
     );
-  if (!hash || hash === "#risk" || hash === "#price")
+  const riskTab = riskTabs.find((tab) => hash === `#${tab}`);
+  if (!hash || hash === "#risk" || riskTab)
     return (
       <RiskStudio
         key={scope + business.id + hash}
-        initialTab={hash === "#price" ? "price" : "cash"}
+        initialTab={riskTab ?? "cash"}
       />
     );
   return <Experiments key={scope + business.id} />;
@@ -106,7 +107,9 @@ function Experiments() {
         ? "compare"
         : hash === "#week"
           ? "week"
-          : "plan",
+          : hash === "#anomalies"
+            ? "anomalies"
+            : "plan",
   );
   const [model, setModel] = useState<Model>("LSTM");
   const [h, setH] = useState(7);

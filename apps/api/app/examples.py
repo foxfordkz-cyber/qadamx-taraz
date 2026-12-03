@@ -5,6 +5,7 @@ from datetime import date, timedelta
 from app import livestock_schemas, schemas
 from app.analytics_schemas import AnalyticsResponse
 from app.assistant_schemas import AssistantRequest, AssistantResponse
+from app.chat_schemas import ChatRequest, ChatResponse
 from app.seed import demo_id
 
 BUSINESS = str(demo_id("mart-demo-clothes"))
@@ -305,6 +306,10 @@ def model_for_example(name):
         return schemas.ShopResponse
     if name.startswith("Analytics"):
         return AnalyticsResponse
+    if name == "ChatRequest":
+        return ChatRequest
+    if name.startswith("Chat") and name.endswith("Response"):
+        return ChatResponse
     if name == "AssistantDisabledErrorResponse":
         return schemas.ErrorResponse
     if name in {"AssistantRequest", "AssistantFactsRequest"}:
@@ -479,4 +484,77 @@ EXAMPLES["AssistantFactsResponse"] = {
 EXAMPLES["AssistantDisabledErrorResponse"] = {
     "error": {"code": "ASSISTANT_DISABLED", "message": "Assistant is not enabled", "fields": {}},
     "request_id": "00000000-0000-4000-8000-000000000001",
+}
+EXAMPLES["ChatRequest"] = {
+    "message": "Кто мне должен больше всего?",
+    "locale": "ru",
+    "history": [
+        {"role": "user", "text": "Как прошла неделя?"},
+        {"role": "assistant", "text": "За 7 дней продажи 3 000 ₸, получено 1 500 ₸."},
+    ],
+    "files": [],
+}
+EXAMPLES["ChatShopResponse"] = {
+    "answer": "Больше всего должен Демо Асқар: 1 500 ₸. Всего клиенты должны 1 500 ₸.",
+    "language": "ru",
+    "mode": "shop",
+    "ai": True,
+    "sources": [
+        {
+            "kind": "shop",
+            "title": "Данные вашей точки (посчитаны сервером)",
+            "excerpt": None,
+            "link": None,
+        }
+    ],
+    "facts": [
+        {
+            "id": "debtor_1",
+            "label": "Долг клиента: Демо Асқар",
+            "value_minor": 150000,
+            "count": None,
+            "percent": None,
+            "customer_id": str(demo_id("mart-demo-clothes-customer")),
+        },
+        {
+            "id": "outstanding",
+            "label": "Общий долг клиентов сейчас",
+            "value_minor": 150000,
+            "count": None,
+            "percent": None,
+            "customer_id": None,
+        },
+    ],
+    "actions": [{"kind": "open_debts"}],
+    "notice": None,
+    "model": "gemini-3.5-flash-lite",
+    "remaining": 59,
+    "as_of": "2026-10-16T09:00:00Z",
+    "timezone": "Asia/Almaty",
+    "currency": "KZT",
+}
+EXAMPLES["ChatGeneralResponse"] = {
+    **EXAMPLES["ChatShopResponse"],
+    "answer": "Маржа — это доля прибыли в цене: (цена − себестоимость) / цена.",
+    "mode": "general",
+    "sources": [
+        {
+            "kind": "general",
+            "title": "Общие знания AI — без интернета, проверяйте важное",
+            "excerpt": None,
+            "link": None,
+        }
+    ],
+    "facts": [],
+    "actions": [],
+}
+EXAMPLES["ChatUnavailableResponse"] = {
+    **EXAMPLES["ChatGeneralResponse"],
+    "answer": "AI сейчас недоступен. Попробуйте через минуту. Цифры вашей точки по-прежнему "
+    "есть в «Аналитике» и «Мне должны».",
+    "mode": "unavailable",
+    "ai": False,
+    "sources": [],
+    "notice": "ai_unavailable",
+    "model": None,
 }

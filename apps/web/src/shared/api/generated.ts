@@ -334,6 +334,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/businesses/{id}/chat": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Ask Chat
+     * @description One chat for any question: this business's data (server facts only), site help, Qadam documents, the attached text files and general knowledge. The model picks the mode; the server labels sources and replaces any shop number that is not one of the facts with its own summary (ai=false, notice=numbers_replaced). No ledger writes, nothing is stored: the browser sends earlier turns in history. When Gemini is down the answer is the server summary, a help passage or mode=unavailable (still 200). Limits: 429 CHAT_RATE (per minute) and 429 CHAT_LIMIT (per day). Disabled: 404 ASSISTANT_DISABLED.
+     */
+    post: operations["ask_chat_api_v1_businesses__id__chat_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/businesses/{id}/lab/status": {
     parameters: {
       query?: never;
@@ -518,6 +538,26 @@ export interface paths {
     put?: never;
     /** Transcribe */
     post: operations["transcribe_api_v1_businesses__id__lab_transcribe_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/businesses/{id}/lab/photo-text": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Photo Text
+     * @description Photo of a receipt or notebook page -> editable text for the sale form. No ledger write.
+     */
+    post: operations["photo_text_api_v1_businesses__id__lab_photo_text_post"];
     delete?: never;
     options?: never;
     head?: never;
@@ -1107,6 +1147,162 @@ export interface components {
       available: boolean;
       /** Is Demo */
       is_demo: boolean;
+    };
+    /** ChatAction */
+    ChatAction: {
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind:
+        | "open_debts"
+        | "new_sale"
+        | "open_history"
+        | "open_analytics"
+        | "open_customers"
+        | "open_risk"
+        | "open_research";
+    };
+    /**
+     * ChatFact
+     * @description A server-calculated value of this business. The model may quote it, never produce it.
+     */
+    ChatFact: {
+      /** Id */
+      id: string;
+      /** Label */
+      label: string;
+      /** Value Minor */
+      value_minor?: number | null;
+      /** Count */
+      count?: number | null;
+      /** Percent */
+      percent?: number | null;
+      /**
+       * Customer Id
+       * @description Only for debtor_N facts: this business's customer
+       */
+      customer_id?: string | null;
+    };
+    /**
+     * ChatFile
+     * @description Plain text read in the browser from a .txt/.md/.csv file. Not stored on the server.
+     */
+    ChatFile: {
+      /** Name */
+      name: string;
+      /** Text */
+      text: string;
+    };
+    /** ChatRequest */
+    ChatRequest: {
+      /** Message */
+      message: string;
+      /**
+       * Locale
+       * @description Interface language; the answer follows the message language
+       * @default ru
+       * @enum {string}
+       */
+      locale: "ru" | "kk";
+      /**
+       * History
+       * @description Earlier turns of this conversation, oldest first. Kept by the browser only
+       */
+      history?: components["schemas"]["ChatTurn"][];
+      /** Files */
+      files?: components["schemas"]["ChatFile"][];
+    };
+    /** ChatResponse */
+    ChatResponse: {
+      /** Answer */
+      answer: string;
+      /**
+       * Language
+       * @enum {string}
+       */
+      language: "ru" | "kk";
+      /**
+       * Mode
+       * @enum {string}
+       */
+      mode:
+        | "shop"
+        | "help"
+        | "docs"
+        | "files"
+        | "general"
+        | "refusal"
+        | "unknown"
+        | "unavailable";
+      /**
+       * Ai
+       * @description true when the model wrote this text; false for server text
+       */
+      ai: boolean;
+      /** Sources */
+      sources: components["schemas"]["ChatSource"][];
+      /** Facts */
+      facts: components["schemas"]["ChatFact"][];
+      /** Actions */
+      actions: components["schemas"]["ChatAction"][];
+      /** Notice */
+      notice?:
+        | (
+            | "numbers_replaced"
+            | "ai_unavailable"
+            | "ai_blocked"
+            | "general_unverified"
+          )
+        | null;
+      /** Model */
+      model?: string | null;
+      /** Remaining */
+      remaining: number;
+      /**
+       * As Of
+       * Format: date-time
+       */
+      as_of: string;
+      /**
+       * Timezone
+       * @default Asia/Almaty
+       * @constant
+       */
+      timezone: "Asia/Almaty";
+      /**
+       * Currency
+       * @default KZT
+       * @constant
+       */
+      currency: "KZT";
+    };
+    /** ChatSource */
+    ChatSource: {
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "shop" | "help" | "document" | "file" | "general";
+      /** Title */
+      title: string;
+      /** Excerpt */
+      excerpt?: string | null;
+      /**
+       * Link
+       * @description App route such as /seller/debts; never an external URL
+       */
+      link?: string | null;
+    };
+    /** ChatTurn */
+    ChatTurn: {
+      /**
+       * Role
+       * @enum {string}
+       */
+      role: "user" | "assistant";
+      /** Text */
+      text: string;
     };
     /** CourseworkQuestion */
     CourseworkQuestion: {
@@ -3896,6 +4092,86 @@ export interface operations {
       };
     };
   };
+  ask_chat_api_v1_businesses__id__chat_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ChatRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ChatResponse"];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Unprocessable Entity */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Service Unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+    };
+  };
   status_api_v1_businesses__id__lab_status_get: {
     parameters: {
       query?: never;
@@ -4585,6 +4861,73 @@ export interface operations {
     };
   };
   transcribe_api_v1_businesses__id__lab_transcribe_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": unknown;
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Unprocessable Entity */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Service Unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+    };
+  };
+  photo_text_api_v1_businesses__id__lab_photo_text_post: {
     parameters: {
       query?: never;
       header?: never;
