@@ -14,6 +14,7 @@ import {
 import { LanguageSwitch, useI18n, type TranslationKey } from "../shared/i18n";
 import { Alert, Button, Card, Input, Spinner } from "../shared/ui";
 import { Brand } from "../shared/ui/Brand";
+import { BrandArt } from "../shared/ui/BrandArt";
 
 // Only known outcomes are displayed; provider descriptions never reach the UI.
 export function ConfirmationNotice({
@@ -120,12 +121,7 @@ export function RegistrationPage() {
           <p className="eyebrow">QADAM BUSINESS</p>
           <h1>{t("welcome")}</h1>
           <p>{t("cabinet")}</p>
-          <div className="brand-art" aria-hidden="true">
-            <span>q.</span>
-            <div />
-            <div />
-            <div />
-          </div>
+          <BrandArt />
         </section>
         <Card className="login-card">
           <h2 ref={heading} tabIndex={-1}>

@@ -77,7 +77,7 @@ h1 {
 .ex .hero .btn--primary,
 .ex .hero .btn:first-child {
   background: var(--qadam-accent);
-  color: var(--qadam-ink);
+  color: var(--qadam-on-accent);
   font-weight: 800;
 }
 

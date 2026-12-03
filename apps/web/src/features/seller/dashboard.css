@@ -369,7 +369,7 @@ dialog.cabinet-assistant-panel {
   box-shadow: var(--qadam-shadow-brand);
 }
 .cabinet-smart-tile:focus-visible {
-  outline: 3px solid var(--qadam-accent);
+  outline: 3px solid var(--qadam-lime);
   outline-offset: 3px;
 }
 .cabinet-smart-tile .cabinet-smart-icon {
@@ -379,7 +379,7 @@ dialog.cabinet-assistant-panel {
   height: 44px;
   border-radius: 12px;
   background: var(--qadam-accent);
-  color: var(--qadam-green-deep);
+  color: var(--qadam-on-accent);
   font-weight: 800;
 }
 .cabinet-smart-tile strong {
@@ -397,7 +397,7 @@ dialog.cabinet-assistant-panel {
   padding: 4px 10px;
   border-radius: var(--qadam-radius-pill);
   background: var(--qadam-on-dark-tag);
-  color: var(--qadam-accent);
+  color: var(--qadam-lime);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;

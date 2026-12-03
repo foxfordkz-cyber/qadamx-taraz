@@ -1,0 +1,646 @@
+/* QadamX home: editorial layout on a dot grid. Light hero with a WebGL dot-matrix mark,
+   giant wordmark, tool marquee, dark "how it works" panel with gradient cards. Only the
+   public home page carries .ex-x; venue and shop pages keep the shared .ex styles. */
+.ex.ex-x {
+  --x-gutter: max(20px, calc((100% - 1240px) / 2));
+  max-width: none;
+  padding: 0 0 0;
+  overflow-x: clip;
+  background-color: var(--qadam-paper);
+  background-image: radial-gradient(var(--qadam-x-dot) 1px, transparent 1.3px);
+  background-size: 26px 26px;
+  letter-spacing: -0.01em;
+}
+.ex.ex-x > * {
+  padding-inline: var(--x-gutter);
+}
+.ex.ex-x h1,
+.ex.ex-x h2,
+.ex.ex-x h3 {
+  font-family: var(--qadam-font-display);
+  font-weight: 600;
+}
+.ex-x .x-dim {
+  color: var(--qadam-x-dim);
+}
+.ex-x .x-blue {
+  color: var(--qadam-lime);
+}
+
+/* Floating capsule navigation. */
+.ex-x .x-nav {
+  position: sticky;
+  top: 16px;
+  z-index: 30;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 16px 0 0;
+  pointer-events: none;
+}
+.ex-x .x-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 6px 18px 6px 6px;
+  border-radius: var(--qadam-radius-pill);
+  background: var(--qadam-x-pill);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  color: var(--qadam-white);
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.ex.ex-x .x-pill.brand,
+.ex.ex-x .x-pill.brand span {
+  font-size: 0.98rem;
+  color: var(--qadam-white);
+}
+.ex-x .x-pill .brand-mark {
+  width: 40px;
+  height: 40px;
+  padding: 7px;
+  border-radius: 12px;
+  background: var(--qadam-accent);
+}
+.ex-x .x-pill .brand-mark path {
+  stroke: var(--qadam-on-accent);
+}
+.ex-x .x-pill .brand-mark circle {
+  fill: var(--qadam-on-accent);
+}
+.ex-x .x-pill--actions {
+  padding: 6px;
+  gap: 6px;
+}
+.ex-x .x-pill .lang {
+  background: transparent;
+  padding: 0;
+}
+.ex-x .x-pill .lang button {
+  color: var(--qadam-white);
+  min-height: 40px;
+  min-width: 44px;
+}
+.ex-x .x-pill .lang button[aria-pressed="true"] {
+  background: var(--qadam-white);
+  color: var(--qadam-ink);
+}
+.ex-x .x-round {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--qadam-accent);
+  color: var(--qadam-on-accent);
+  transition: transform 0.2s ease;
+}
+.ex-x .x-round svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.ex-x .x-round:hover {
+  transform: scale(1.06);
+}
+.ex-x .x-pill:focus-visible,
+.ex-x .x-round:focus-visible,
+.ex-x .x-pill .lang button:focus-visible {
+  outline: 3px solid var(--qadam-lime);
+  outline-offset: 3px;
+}
+
+/* Hero. */
+.ex.ex-x .hero.x-hero {
+  overflow: visible;
+  align-items: flex-end;
+  min-height: min(68vh, 660px);
+  padding-top: clamp(64px, 12vh, 140px);
+  padding-bottom: clamp(28px, 5vh, 56px);
+  border-radius: 0;
+  background: none;
+  color: var(--qadam-ink);
+}
+.ex-x .x-hero .hero-copy {
+  max-width: 660px;
+}
+.ex.ex-x .x-hero .x-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 22px;
+  margin: 0 0 22px;
+  color: var(--qadam-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+.ex-x .x-live {
+  position: relative;
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: -14px;
+  border-radius: 50%;
+  background: var(--qadam-x-live);
+  box-shadow: 0 0 0 0 var(--qadam-x-live-ring);
+  animation: x-pulse 2.2s ease-out infinite;
+}
+.ex.ex-x .x-hero h1 {
+  max-width: 15ch;
+  margin: 0 0 22px;
+  color: var(--qadam-ink);
+  font-size: clamp(2.5rem, 5.4vw, 4.9rem);
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+}
+.ex-x .x-hero h1 > span {
+  display: inline;
+}
+.ex.ex-x .x-hero .x-lede {
+  max-width: 44ch;
+  margin: 0 0 30px;
+  color: var(--qadam-muted);
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.5;
+}
+.ex-x .x-hero .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ex.ex-x .x-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 6px 6px 6px 24px;
+  border-radius: var(--qadam-radius-pill);
+  font: 650 0.98rem / 1 var(--qadam-font);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.ex.ex-x .x-btn--blue {
+  border: 2px solid var(--qadam-accent);
+  background: var(--qadam-accent);
+  color: var(--qadam-on-accent) !important;
+  box-shadow: 0 18px 40px -18px var(--qadam-accent);
+}
+.ex.ex-x .x-btn--ghost {
+  border: 1px solid var(--qadam-line-strong);
+  background: var(--qadam-white);
+  color: var(--qadam-ink) !important;
+}
+.ex-x .x-btn-dot {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--qadam-ink);
+  transition: transform 0.25s ease;
+}
+.ex-x .x-btn--blue .x-btn-dot {
+  background: var(--qadam-white);
+}
+.ex-x .x-btn-dot svg {
+  fill: none;
+  stroke: var(--qadam-white);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ex-x .x-btn--blue .x-btn-dot svg {
+  stroke: var(--qadam-accent);
+}
+.ex.ex-x .x-btn:hover {
+  transform: translateY(-2px);
+}
+.ex-x .x-btn:hover .x-btn-dot {
+  transform: rotate(-45deg);
+}
+.ex.ex-x .x-btn:focus-visible {
+  outline: 3px solid var(--qadam-ink);
+  outline-offset: 3px;
+}
+.ex.ex-x .x-hero .hero-art {
+  top: -6%;
+  right: var(--x-gutter);
+  bottom: -32%;
+  width: min(54%, 700px);
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+/* Giant wordmark between hairlines. */
+.ex-x .x-wordmark {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  overflow: hidden;
+  margin-inline: var(--x-gutter);
+  padding: 0.04em 0 0.02em;
+  border-block: 1px solid var(--qadam-line-strong);
+  color: var(--qadam-ink);
+  font: 700 min(20.5vw, 292px) / 0.86 var(--qadam-font-display);
+  letter-spacing: -0.05em;
+}
+.ex.ex-x > .x-wordmark {
+  padding-inline: 0;
+}
+.ex-x .x-wordmark span {
+  display: inline-block;
+  animation: x-rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+
+/* Tool marquee. */
+.ex-x .x-stack {
+  padding-block: 28px 56px;
+}
+.ex-x .x-marquee {
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+.ex-x .x-marquee ul {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  margin: 0;
+  padding: 0 10px 0 0;
+  list-style: none;
+  animation: x-marquee 38s linear infinite;
+}
+.ex-x .x-marquee li {
+  padding: 10px 18px;
+  border: 1px solid var(--qadam-line-strong);
+  border-radius: var(--qadam-radius-pill);
+  background: var(--qadam-white);
+  color: var(--qadam-ink);
+  font-weight: 600;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+/* Dark panel. */
+.ex.ex-x > .x-dark {
+  padding-block: clamp(64px, 10vw, 128px);
+  background-color: var(--qadam-x-panel);
+  background-image: radial-gradient(
+    var(--qadam-x-dot-dark) 1px,
+    transparent 1.3px
+  );
+  background-size: 26px 26px;
+  color: var(--qadam-white);
+}
+.ex-x .x-statement {
+  max-width: 24ch;
+  margin: 0 0 clamp(56px, 8vw, 104px);
+  font: 600 clamp(1.9rem, 4vw, 3.4rem) / 1.08 var(--qadam-font-display);
+  letter-spacing: -0.05em;
+}
+.ex-x .x-dark .x-dim {
+  color: var(--qadam-x-dim-dark);
+}
+.ex-x .x-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 28px;
+  margin-bottom: 24px;
+}
+.ex-x .x-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 0.74rem / 1 var(--qadam-font-mono);
+  letter-spacing: 0.08em;
+  color: var(--qadam-muted);
+}
+.ex-x .x-label::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--qadam-accent);
+}
+.ex-x .x-dark .x-label {
+  color: var(--qadam-on-dark-muted);
+}
+.ex-x .x-dark .x-label::before {
+  background: var(--qadam-lime);
+}
+.ex-x .x-head-sub {
+  font: 600 clamp(1.2rem, 2vw, 1.6rem) / 1.1 var(--qadam-font-display);
+  letter-spacing: -0.04em;
+  color: var(--qadam-x-dim-dark);
+}
+.ex-x .x-title {
+  max-width: 16ch;
+  margin: 0 0 36px;
+  font-size: clamp(2.3rem, 6vw, 5.2rem);
+  line-height: 0.96;
+  letter-spacing: -0.06em;
+}
+
+/* How it works: numbered dark cards (numbers come from a CSS counter). */
+.ex-x .x-dark .how {
+  margin: 0 0 clamp(72px, 10vw, 128px);
+}
+.ex-x .x-dark .how-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.ex-x .x-dark .how-steps {
+  counter-reset: x-step;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+}
+.ex-x .x-dark .how-steps li {
+  counter-increment: x-step;
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-height: 300px;
+  padding: 30px;
+  border: 1px solid var(--qadam-x-card-line);
+  border-radius: 28px;
+  background: var(--qadam-x-card);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+.ex-x .x-dark .how-steps li::before {
+  content: "0" counter(x-step);
+  font: 500 0.8rem / 1 var(--qadam-font-mono);
+  color: var(--qadam-on-dark-muted);
+}
+.ex-x .x-dark .how-steps li::after {
+  display: none;
+}
+.ex-x .x-dark .how-steps li:hover {
+  transform: translateY(-4px);
+  border-color: var(--qadam-accent);
+}
+.ex-x .x-dark .how-icon {
+  order: 3;
+  width: 52px;
+  height: 52px;
+  margin-top: auto;
+  border-radius: 14px;
+  background: transparent;
+  border: 1px solid var(--qadam-x-card-line);
+}
+.ex-x .x-dark .how-icon svg {
+  stroke: var(--qadam-lime);
+}
+.ex-x .x-dark .how-steps h3 {
+  margin: 18px 0 0;
+  color: var(--qadam-white);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  letter-spacing: -0.05em;
+}
+.ex-x .x-dark .how-steps p {
+  margin: 0;
+  color: var(--qadam-on-dark-muted);
+  line-height: 1.55;
+}
+
+/* Gradient feature cards. */
+.ex-x .x-ai .deep-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+}
+.ex.ex-x .x-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-height: 340px;
+  padding: 32px;
+  border: 0;
+  border-radius: 28px;
+  color: var(--qadam-white);
+  overflow: hidden;
+  isolation: isolate;
+}
+.ex.ex-x .x-card--grey {
+  background: linear-gradient(
+    160deg,
+    var(--qadam-x-grey-from),
+    var(--qadam-x-grey-to)
+  );
+}
+.ex.ex-x .x-card--blue {
+  background: linear-gradient(
+    150deg,
+    var(--qadam-x-blue-from),
+    var(--qadam-x-blue-to)
+  );
+}
+.ex.ex-x .x-card--black {
+  background: linear-gradient(
+    160deg,
+    var(--qadam-x-black-from),
+    var(--qadam-x-black-to)
+  );
+  border: 1px solid var(--qadam-x-card-line);
+}
+.ex.ex-x .x-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(
+    var(--qadam-x-dot-dark) 1px,
+    transparent 1.3px
+  );
+  background-size: 14px 14px;
+  mask-image: linear-gradient(200deg, black, transparent 55%);
+  -webkit-mask-image: linear-gradient(200deg, black, transparent 55%);
+}
+.ex-x .x-num {
+  font: 500 0.8rem / 1 var(--qadam-font-mono);
+  color: var(--qadam-on-dark-muted);
+}
+.ex.ex-x .x-card h3 {
+  margin: auto 0 0;
+  padding-top: 64px;
+  color: var(--qadam-white);
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.ex.ex-x .x-card p {
+  margin: 0;
+  color: var(--qadam-on-dark-text);
+  line-height: 1.55;
+}
+.ex.ex-x .x-card .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ex.ex-x .x-card .tag {
+  padding: 6px 12px;
+  border-radius: var(--qadam-radius-pill);
+  background: var(--qadam-on-dark-fill);
+  border: 1px solid var(--qadam-on-dark-line);
+  color: var(--qadam-white);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* Venues and footer. */
+.ex.ex-x > .x-venues {
+  padding-top: clamp(72px, 10vw, 128px);
+}
+.ex.ex-x > .mal {
+  margin: 48px var(--x-gutter) 0;
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 28px;
+}
+.ex.ex-x > .x-footer {
+  margin-top: 48px;
+  padding-block: 40px 28px;
+  background: var(--qadam-x-panel);
+  color: var(--qadam-white);
+}
+.ex-x .x-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ex-x .x-footer-row p {
+  margin: 0;
+  color: var(--qadam-on-dark-muted);
+}
+.ex-x .x-footer a {
+  color: var(--qadam-lime);
+  font-weight: 650;
+}
+.ex-x .x-footer-word {
+  margin: 28px 0 18px;
+  font: 700 min(22vw, 310px) / 0.8 var(--qadam-font-display);
+  letter-spacing: -0.06em;
+  color: var(--qadam-white);
+  text-align: center;
+  white-space: nowrap;
+}
+.ex-x .x-footer-small {
+  padding-top: 16px;
+  border-top: 1px solid var(--qadam-on-dark-line);
+  color: var(--qadam-on-dark-muted);
+  font: 500 0.78rem / 1 var(--qadam-font-mono);
+}
+
+@keyframes x-rise {
+  from {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes x-marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes x-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--qadam-x-live-ring);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+@media (max-width: 760px) {
+  .ex.ex-x .hero.x-hero {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    min-height: 0;
+    padding-top: 12px;
+    padding-bottom: 24px;
+  }
+  .ex.ex-x .x-hero .hero-art {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: 260px;
+    margin: 0 -10px;
+  }
+  .ex.ex-x .x-hero .hero-art:not(:has(.hero-scene)) {
+    display: none;
+  }
+  .ex-x .x-pill.brand span {
+    display: none;
+  }
+  .ex-x .x-pill.brand {
+    padding: 6px;
+  }
+  .ex-x .x-hero .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ex.ex-x .x-btn {
+    justify-content: space-between;
+  }
+  .ex.ex-x .x-card,
+  .ex-x .x-dark .how-steps li {
+    min-height: 0;
+    border-radius: 22px;
+    padding: 24px;
+  }
+  .ex.ex-x .x-card h3 {
+    padding-top: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ex-x .x-wordmark span,
+  .ex-x .x-marquee ul,
+  .ex-x .x-live {
+    animation: none;
+  }
+  .ex-x .x-btn,
+  .ex-x .x-btn-dot,
+  .ex-x .x-dark .how-steps li {
+    transition: none;
+  }
+}

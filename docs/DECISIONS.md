@@ -622,3 +622,23 @@ same small pure-Python models and Gemini in place of Ollama Qwen3 (research assi
 reading, advice) and Whisper (editable transcript). Every lab route checks JWT + membership and
 releases the lock before the model call; no ledger writes, no stored audio or text. Per-user
 `LAB_DAILY_LIMIT` (in-process, resets on restart). UI and docs name Gemini as the model that runs.
+
+## 2026-12-03 — QadamX visual identity replaces the green/saffron "bazaar ledger" look
+
+At the owner's request the whole UI was redesigned with miscstudio.nl as a style reference
+(original layout and copy; no text, logo or assets taken). Palette in `tokens.css`: near-black
+brand surfaces, paper `#f1f1ee`, electric-blue accent `#2a44ff` (white text on it, ~6:1) and a
+light blue `--qadam-lime` for highlights on dark; dot-grid backgrounds; Inter Tight (UI, headings,
+money) and JetBrains Mono (labels), self-hosted OFL subsets with full Kazakh coverage. Public home
+(`.ex-x`): capsule navigation, two-tone headline, a WebGL dot-matrix Qadam mark (local shader, no
+network fetch, own error boundary, still frame with reduced motion), giant wordmark, marquee,
+dark "how it works" panel and gradient feature cards. Cabinet: dark sidebar, blue gradient voice
+card, gradient smart-tool cards, pill buttons, flat rounded cards (`shared/qadamx.css`, loaded
+last). Ledger rules, routes, API calls and copy semantics are unchanged.
+
+## 2026-12-03 — price and discount loss check in the risk studio
+
+`/seller/deep-learning#price` (tab "Цена и скидка / Баға мен жеңілдік"): from unit cost, shelf
+price, expected weekly units, a discount and a target margin it shows price after discount, profit
+per unit and per week, margin, the lowest safe shelf price and the largest loss-free discount. Pure
+integer-tiyn arithmetic in the browser (`priceCheck.ts`), nothing stored, invalid input refused.

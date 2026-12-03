@@ -1181,3 +1181,22 @@ Debt priorities reuse the validated, paginated server debt-risk response and exi
 Validation: 18 unit/contract-reader tests passed, plus TypeScript, targeted ESLint and the local Vite build. Signed-in Chrome checked a 20% sales reduction, collection dependency, a 13,000 KZT cash shortage at zero immediate payment, RU/KZ, 390 px layout, debt API and reload clearing.
 
 Final Chrome run passed all three scenarios: the risk screen (including real anomaly/forecast API responses), existing stock planning and basket recommendations. Build retains the existing large-chunk advisory.
+
+## 2026-12-03 · QadamX redesign, price check, smart tools
+
+Done: full visual redesign (reference: miscstudio.nl style, own layout/copy) — new tokens and
+fonts (`shared/tokens.css`, `public/fonts`), public home rebuilt (`features/explore/ExplorePage.tsx`,
+`explore-x.css`, `HeroScene.tsx` WebGL dot-matrix mark), login/registration panel with the same
+mark (`shared/ui/BrandArt.tsx`), cabinet layer `shared/qadamx.css`, dark sidebar, "Smart tools"
+row on the cabinet home (loss prevention → `#price`, 7-day deep-learning forecast → `#week`, RAG →
+`#research-rag`; demo links to `/seller/research`). Risk studio gained the price/discount tab
+(`research/priceCheck.ts` + 4 unit tests). Fixed a live outage: the old hero fetched an HDR from a
+CDN and its failure blanked the public home; the scene now has no network dependency and its own
+error boundary.
+
+Checks: `tsc -b`, `eslint .`, `prettier --check`, vitest 57 files / 694 tests, Playwright 44/44
+(local config; analytics KPI colour expectation updated to the new white), screenshots at 360/390/
+768/1440 regenerated in `docs/screenshots`. Contract/API unchanged.
+
+Limits: WebGL effects are decorative and skipped without WebGL; the price check uses only the
+seller's numbers (no rent or other costs — those stay in the cash tab).

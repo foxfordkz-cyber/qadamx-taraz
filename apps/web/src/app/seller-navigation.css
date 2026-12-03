@@ -111,16 +111,16 @@
 }
 .app-shell .sidebar nav a[aria-current="page"] {
   background: var(--qadam-accent);
-  color: var(--qadam-green-deep);
+  color: var(--qadam-on-accent);
   box-shadow: var(--qadam-shadow-brand);
 }
 .app-shell .sidebar nav a[aria-current="page"] svg {
-  color: var(--qadam-green-deep);
+  color: var(--qadam-on-accent);
 }
 .app-shell .sidebar nav a:focus-visible,
 .app-shell .sidebar .seller-secondary-nav > summary:focus-visible,
 .app-shell .sidebar-footer a:focus-visible {
-  outline: 2px solid var(--qadam-accent);
+  outline: 2px solid var(--qadam-lime);
   outline-offset: 2px;
 }
 .app-shell .sidebar .seller-secondary-nav {
@@ -139,12 +139,12 @@
   color: var(--qadam-white);
 }
 .app-shell .sidebar-footer > svg {
-  color: var(--qadam-accent);
+  color: var(--qadam-lime);
 }
 .app-shell .sidebar-footer small {
   color: var(--qadam-on-dark-muted);
 }
 .app-shell .sidebar-footer a {
-  color: var(--qadam-accent);
+  color: var(--qadam-lime);
   border-top-color: var(--qadam-on-dark-line);
 }

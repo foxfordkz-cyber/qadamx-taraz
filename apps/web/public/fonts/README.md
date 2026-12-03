@@ -11,3 +11,10 @@ Noto files have variable weight100–900; [source CSS](https://fonts.googleapis.
 Manrope lacks Әә Ғғ Ққ Ңң Ұұ. FontTools cmap inspection verified these ten glyphs in the two Noto subsets together. `shared/tokens.css` uses the CSS family alias `Qadam Kazakh` only for these codepoints: Cyrillic-ext handles U+0492–0493,049A–049B,04A2–04A3,04D8–04D9; Cyrillic handles U+04B0–04B1. Other text stays Manrope with the standard system fallback chain. Fonts have not been modified or subsetted locally.
 
 - `NotoSerif-{latin,cyrillic,cyrillic-ext}-{600,700}.woff2`: Noto Serif 600/700 subsets (Latin, Cyrillic, Cyrillic Extended incl. Ә Ғ Қ Ң Ө Ұ Ү Һ І) from the `@fontsource/noto-serif` npm package, redistributed unchanged under SIL OFL 1.1 (`NotoSerif-OFL.txt`). Used for headings and money figures.
+
+## QadamX (2026-12 redesign)
+
+- `inter-tight-{latin,latin-ext,cyrillic,cyrillic-ext}-wght-normal.woff2`: Inter Tight variable (100–900) subsets from the `@fontsource-variable/inter-tight@5.3.0` npm package, unchanged, SIL OFL 1.1 (`InterTight-OFL.txt`). The Cyrillic and Cyrillic Extended subsets cover all Kazakh letters (Ә Ғ Қ Ң Ө Ұ Ү Һ І); ₸ (U+20B8) is in Latin Extended. Family alias `QadamX Sans`: UI text, headings and money figures.
+- `jetbrains-mono-{latin,cyrillic,cyrillic-ext}-wght-normal.woff2`: JetBrains Mono variable subsets from `@fontsource-variable/jetbrains-mono@5.3.0`, unchanged, SIL OFL 1.1 (`JetBrainsMono-OFL.txt`). Family alias `QadamX Mono`: small uppercase labels and numbering.
+
+Manrope, Noto Sans and Noto Serif stay as fallbacks.

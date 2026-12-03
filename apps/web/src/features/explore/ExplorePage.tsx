@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getVenues } from "./api";
 import { useFetch } from "./hooks";
@@ -8,141 +9,205 @@ import { MalBazarSection } from "./MalBazar";
 import { VenueShowcase } from "./VenueShowcase";
 import { HeroScene } from "./HeroScene";
 import "./explore.css";
+import "./explore-x.css";
+
+/** Pill-shaped arrow chip used inside the call-to-action buttons. */
+function Arrow() {
+  return (
+    <span className="x-btn-dot" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </span>
+  );
+}
+
+function Mark() {
+  return (
+    <svg className="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M8 30h8v-8h8v-8h8" />
+      <circle cx="32" cy="14" r="2.25" />
+    </svg>
+  );
+}
+
+/** Local time in Taraz (UTC+5), refreshed every 30 s. */
+function useTarazTime() {
+  const read = () =>
+    new Intl.DateTimeFormat("ru-KZ", {
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Asia/Almaty",
+    }).format(new Date());
+  const [time, setTime] = useState(read);
+  useEffect(() => {
+    const id = window.setInterval(() => setTime(read()), 30000);
+    return () => window.clearInterval(id);
+  }, []);
+  return time;
+}
+
+const STACK = [
+  "Gemini",
+  "Conv1D",
+  "GRU",
+  "LSTM",
+  "Autoencoder",
+  "RAG",
+  "FastAPI",
+  "PostgreSQL",
+  "Supabase",
+  "React",
+  "Three.js",
+];
 
 export default function ExplorePage() {
   const { t } = useT();
+  const time = useTarazTime();
   const { data, loading, error, reload } = useFetch(getVenues, []);
   const venues = data ?? [];
+  const [lead, ...rest] = t("hero_title").split(" — ");
+  const chips = [t("x_voice"), ...STACK, t("x_risk"), "3D"];
 
   return (
-    <main className="ex">
-      <header className="ex-top">
-        <Link className="brand" to="/" aria-label="Qadam — главная">
-          <svg className="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-            <path d="M8 30h8v-8h8v-8h8" />
-            <circle cx="32" cy="14" r="2.25" />
-          </svg>
-          <span>qadam</span>
+    <main className="ex ex-x" id="top">
+      <header className="ex-top x-nav">
+        <Link className="brand x-pill" to="/" aria-label="Qadam — главная">
+          <Mark />
+          <span>QADAMX</span>
         </Link>
-        <LangSwitch />
+        <div className="x-pill x-pill--actions">
+          <LangSwitch />
+          <Link className="x-round" to="/login" aria-label={t("x_sign_in")}>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.6" />
+              <path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4" />
+            </svg>
+          </Link>
+        </div>
       </header>
 
-      <section className="hero">
+      <section className="hero x-hero">
         <div className="hero-copy">
-          <span className="eyebrow">
-            <span className="eyebrow-dot" /> {t("hero_eyebrow")}
-          </span>
-          <h1>{t("hero_title")}</h1>
-          <p>{t("hero_text")}</p>
+          <p className="x-status">
+            <span className="x-live" aria-hidden="true" /> {t("x_status")}
+            <span>{t("x_city")}</span>
+            <span>
+              {time} {t("x_time")}
+            </span>
+          </p>
+          <h1>
+            {rest.length ? (
+              <>
+                <span>{lead} —</span>{" "}
+                <span className="x-dim">{rest.join(" — ")}</span>
+              </>
+            ) : (
+              lead
+            )}
+          </h1>
+          <p className="x-lede">{t("hero_text")}</p>
           <div className="actions">
-            <Link className="btn btn--primary" to="/seller">
+            <Link className="btn btn--primary x-btn x-btn--blue" to="/seller">
               {t("seller_cabinet")}
+              <Arrow />
             </Link>
-            <a className="btn btn--quiet" href="#venues">
-              {t("find_shop")} <span aria-hidden="true">↘</span>
+            <a className="btn btn--quiet x-btn x-btn--ghost" href="#venues">
+              {t("find_shop")}
+              <Arrow />
             </a>
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
-          <div className="hero-glow" />
           <HeroScene />
         </div>
       </section>
 
-      <HowItWorks />
+      <div className="x-wordmark" aria-hidden="true">
+        {"QADAMX".split("").map((ch, i) => (
+          <span key={i} style={{ animationDelay: `${0.15 + i * 0.06}s` }}>
+            {ch}
+          </span>
+        ))}
+      </div>
 
-      <section aria-labelledby="ml-h">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow eyebrow--dark">{t("ml_section")}</span>
-            <h2 id="ml-h">{t("ml_title")}</h2>
-          </div>
-        </div>
-        <div className="deep-strip">
-          <article className="deep-tile dark">
-            <span className="mark accent" aria-hidden="true">
-              <svg
-                viewBox="0 0 24 24"
-                width="22"
-                height="22"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M3 17l5-6 4 4 7-9" />
-                <path d="M14 6h7v7" />
-              </svg>
-            </span>
-            <h3>{t("ml_dl_title")}</h3>
-            <p>{t("ml_dl_text")}</p>
-            <div className="tags">
-              <span className="tag">Conv1D · GRU · LSTM</span>
-              <span className="tag">{t("ml_tag_hosted")}</span>
-            </div>
-          </article>
-          <article className="deep-tile">
-            <span className="mark" aria-hidden="true">
-              <svg
-                viewBox="0 0 24 24"
-                width="22"
-                height="22"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M4 5h11a3 3 0 0 1 3 3v11" />
-                <path d="M4 5v14h11" />
-                <path d="M8 9h7M8 13h7M8 17h4" />
-              </svg>
-            </span>
-            <h3>{t("ml_rag_title")}</h3>
-            <p>{t("ml_rag_text")}</p>
-            <div className="tags">
-              <span className="tag">RAG</span>
-              <span className="tag">Gemini</span>
-            </div>
-          </article>
-          <article className="deep-tile">
-            <span className="mark" aria-hidden="true">
-              <svg
-                viewBox="0 0 24 24"
-                width="22"
-                height="22"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 2l10 18H2L12 2z" />
-                <path d="M12 10v5" />
-                <circle cx="12" cy="18" r="1" />
-              </svg>
-            </span>
-            <h3>{t("ml_risk_title")}</h3>
-            <p>{t("ml_risk_text")}</p>
-            <div className="tags">
-              <span className="tag">{t("ml_tag_live")}</span>
-              <span className="tag">{t("ml_tag_free")}</span>
-            </div>
-          </article>
+      <section className="x-stack" aria-label={t("x_stack")}>
+        <div className="x-marquee">
+          {[0, 1].map((copy) => (
+            <ul key={copy} aria-hidden={copy === 1 || undefined}>
+              {chips.map((chip) => (
+                <li key={chip}>{chip}</li>
+              ))}
+            </ul>
+          ))}
         </div>
       </section>
 
-      <section id="venues" aria-labelledby="venues-h">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow eyebrow--dark">
-              {t("section_eyebrow")}
-            </span>
-            <h2 id="venues-h">{t("venues")}</h2>
+      <div className="x-dark">
+        <p className="x-statement">
+          {t("x_statement_a")}
+          <span className="x-blue">{t("x_statement_b")}</span>
+          <span className="x-dim">{t("x_statement_c")}</span>
+        </p>
+
+        <div className="x-head">
+          <span className="x-label">{t("x_how_label")}</span>
+          <span className="x-head-sub">{t("x_how_sub")}</span>
+        </div>
+        <HowItWorks />
+
+        <section aria-labelledby="ml-h" className="x-ai">
+          <div className="x-head">
+            <span className="x-label">{t("x_ai_label")}</span>
           </div>
+          <h2 id="ml-h" className="x-title">
+            {t("x_ai_title_a")}{" "}
+            <span className="x-dim">{t("x_ai_title_b")}</span>
+          </h2>
+          <div className="deep-strip">
+            <article className="deep-tile x-card x-card--grey">
+              <span className="x-num">01</span>
+              <h3>{t("ml_dl_title")}</h3>
+              <p>{t("ml_dl_text")}</p>
+              <div className="tags">
+                <span className="tag">Conv1D · GRU · LSTM</span>
+                <span className="tag">{t("ml_tag_hosted")}</span>
+              </div>
+            </article>
+            <article className="deep-tile x-card x-card--blue">
+              <span className="x-num">02</span>
+              <h3>{t("ml_rag_title")}</h3>
+              <p>{t("ml_rag_text")}</p>
+              <div className="tags">
+                <span className="tag">RAG</span>
+                <span className="tag">Gemini</span>
+              </div>
+            </article>
+            <article className="deep-tile x-card x-card--black">
+              <span className="x-num">03</span>
+              <h3>{t("ml_risk_title")}</h3>
+              <p>{t("ml_risk_text")}</p>
+              <div className="tags">
+                <span className="tag">{t("ml_tag_live")}</span>
+                <span className="tag">{t("ml_tag_free")}</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <section id="venues" aria-labelledby="venues-h" className="x-venues">
+        <div className="x-head">
+          <span className="x-label">{t("x_venues_label")}</span>
           <span className="section-note">{t("conceptual")}</span>
         </div>
+        <h2 id="venues-h" className="x-title">
+          <span className="sr-only">{t("venues")}. </span>
+          <span aria-hidden="true">
+            {t("x_venues_title_a")}{" "}
+            <span className="x-dim">{t("x_venues_title_b")}</span>
+          </span>
+        </h2>
         <State loading={loading} error={error} onRetry={reload}>
           {venues.length === 0 ? (
             <div className="state state--empty">
@@ -160,6 +225,20 @@ export default function ExplorePage() {
         </State>
       </section>
       <MalBazarSection />
+
+      <footer className="x-footer">
+        <div className="x-footer-row">
+          <p>{t("x_footer_note")}</p>
+          <a href="#top">{t("x_footer_top")} ↑</a>
+        </div>
+        <div className="x-footer-word" aria-hidden="true">
+          QADAMX
+        </div>
+        <div className="x-footer-row x-footer-small">
+          <span>© 2026 Qadam · Taraz</span>
+          <span>MIT</span>
+        </div>
+      </footer>
     </main>
   );
 }

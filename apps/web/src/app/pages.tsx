@@ -13,6 +13,7 @@ import {
 } from "../shared/ui";
 import { loginErrorKey, checkApiHealth } from "./login-errors";
 import { Brand } from "../shared/ui/Brand";
+import { BrandArt } from "../shared/ui/BrandArt";
 export function LoginPage() {
   const { t } = useI18n();
   const auth = useAuth();
@@ -39,12 +40,7 @@ export function LoginPage() {
           <p className="eyebrow">QADAM BUSINESS</p>
           <h1>{t("welcome")}</h1>
           <p>{t("cabinet")}</p>
-          <div className="brand-art" aria-hidden="true">
-            <span>q.</span>
-            <div />
-            <div />
-            <div />
-          </div>
+          <BrandArt />
         </section>
         <Card className="login-card">
           <h2>{t("login")}</h2>

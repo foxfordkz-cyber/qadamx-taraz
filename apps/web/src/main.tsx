@@ -12,6 +12,7 @@ import "./shared/tokens.css";
 import "./shared/styles.css";
 import "./shared/merchant.css";
 import "./shared/brand.css";
+import "./shared/qadamx.css";
 function FatalError() {
   const { t } = useI18n();
   return (

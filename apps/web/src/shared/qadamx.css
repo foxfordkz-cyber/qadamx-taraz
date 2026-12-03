@@ -1,0 +1,234 @@
+/* QadamX layer, loaded last: dot-grid surfaces, pill buttons, flat rounded cards, dark
+   panels and gradient feature cards across the login, registration and seller cabinet.
+   Tokens only; the palette itself lives in tokens.css. */
+
+/* Typography: one tight grotesk, negative tracking on headings. */
+h1,
+h2,
+h3,
+.cabinet-home h1 {
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+.cabinet-home-heading h1 {
+  letter-spacing: -0.05em;
+}
+.eyebrow,
+.sidebar-label {
+  font-family: var(--qadam-font-mono);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* Pill buttons. */
+.button {
+  border-radius: var(--qadam-radius-pill);
+  padding-inline: 22px;
+}
+.button-primary {
+  box-shadow: none;
+}
+
+/* Flat rounded cards instead of the ruled ledger edge. */
+.cabinet-metrics > div,
+.cabinet-debts,
+.analytics-card,
+.card {
+  border: 1px solid var(--qadam-line);
+  border-radius: 22px;
+  box-shadow: none;
+}
+
+/* Dot grid behind the working area and the auth pages. */
+.app-shell .workspace,
+.login-page {
+  background-color: var(--qadam-paper);
+  background-image: radial-gradient(var(--qadam-x-dot) 1px, transparent 1.3px);
+  background-size: 26px 26px;
+}
+
+/* Sidebar: a flat dark panel with its own faint grid. */
+.app-shell .sidebar {
+  background-color: var(--qadam-x-panel);
+  background-image: radial-gradient(
+    var(--qadam-x-dot-dark) 1px,
+    transparent 1.3px
+  );
+  background-size: 22px 22px;
+}
+.app-shell .sidebar .qadam-mark {
+  background: var(--qadam-accent);
+  box-shadow: none;
+}
+.app-shell .sidebar .qadam-mark path {
+  stroke: var(--qadam-on-accent);
+}
+.app-shell .sidebar .qadam-mark circle,
+.app-shell .sidebar .qadam-mark {
+  fill: var(--qadam-on-accent);
+}
+.app-shell .sidebar nav a {
+  border-radius: var(--qadam-radius-pill);
+}
+.app-shell .sidebar nav a[aria-current="page"] {
+  box-shadow: 0 14px 30px -16px var(--qadam-accent);
+}
+
+/* The one main action: an electric-blue gradient card. */
+.cabinet-speak {
+  border-radius: 28px;
+  background: linear-gradient(
+    150deg,
+    var(--qadam-x-blue-from),
+    var(--qadam-x-blue-to)
+  );
+  box-shadow: 0 26px 50px -28px var(--qadam-accent);
+}
+.cabinet-speak::before {
+  background-image: radial-gradient(
+    var(--qadam-on-dark-line) 1px,
+    transparent 1.3px
+  );
+  background-size: 14px 14px;
+  mask-image: linear-gradient(250deg, black, transparent 60%);
+  -webkit-mask-image: linear-gradient(250deg, black, transparent 60%);
+}
+.cabinet-speak .cabinet-start-icon {
+  background: var(--qadam-white);
+  color: var(--qadam-accent);
+  border-radius: 50%;
+}
+.cabinet-speak small {
+  color: var(--qadam-on-dark-text);
+}
+.cabinet-ask {
+  border-radius: 28px;
+}
+
+/* Smart tools: grey, blue and black gradient cards with a dot texture. */
+.cabinet-smart-tile {
+  border-radius: 26px;
+  border: 1px solid transparent;
+}
+.cabinet-smart-tile:nth-child(1) {
+  background: linear-gradient(
+    160deg,
+    var(--qadam-x-grey-from),
+    var(--qadam-x-grey-to)
+  );
+}
+.cabinet-smart-tile:nth-child(2) {
+  background: linear-gradient(
+    150deg,
+    var(--qadam-x-blue-from),
+    var(--qadam-x-blue-to)
+  );
+}
+.cabinet-smart-tile:nth-child(3) {
+  background: linear-gradient(
+    160deg,
+    var(--qadam-x-black-from),
+    var(--qadam-x-black-to)
+  );
+  border-color: var(--qadam-x-card-line);
+}
+.cabinet-smart-tile::before {
+  inset: 0;
+  width: auto;
+  aspect-ratio: auto;
+  border-radius: 0;
+  background: radial-gradient(var(--qadam-on-dark-line) 1px, transparent 1.3px);
+  background-size: 14px 14px;
+  mask-image: linear-gradient(200deg, black, transparent 55%);
+  -webkit-mask-image: linear-gradient(200deg, black, transparent 55%);
+}
+.cabinet-smart-tile .cabinet-smart-icon {
+  border-radius: 50%;
+  background: var(--qadam-white);
+  color: var(--qadam-ink);
+}
+.cabinet-smart-tile .cabinet-smart-tag {
+  color: var(--qadam-white);
+  background: var(--qadam-on-dark-fill);
+  border: 1px solid var(--qadam-on-dark-line);
+}
+.cabinet-smart-tile small {
+  color: var(--qadam-on-dark-text);
+}
+
+/* Lab covers use the dark panel too. */
+.neural-cover {
+  border-radius: 28px;
+  background-color: var(--qadam-x-panel);
+  background-image: radial-gradient(
+    var(--qadam-x-dot-dark) 1px,
+    transparent 1.3px
+  );
+  background-size: 22px 22px;
+}
+.neural-tabs button {
+  border-radius: var(--qadam-radius-pill);
+}
+.neural-tabs button[aria-pressed="true"] {
+  background: var(--qadam-ink);
+  border-color: var(--qadam-ink);
+}
+
+/* Login and registration: dark dot panel with the WebGL mark and a wordmark. */
+.login-card {
+  border-radius: 28px;
+}
+.login-page .brand-art,
+.brand-art {
+  background-color: var(--qadam-x-panel);
+  background-image: radial-gradient(
+    var(--qadam-x-dot-dark) 1px,
+    transparent 1.3px
+  );
+  background-size: 22px 22px;
+  border-radius: 28px;
+}
+.brand-art::after {
+  display: none;
+}
+.login-page .brand-art > .hero-scene,
+.brand-art > .hero-scene {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  background: none;
+  border-radius: 0;
+  transform: none;
+  box-shadow: none;
+}
+.login-page .brand-art > .hero-scene canvas,
+.brand-art > .hero-scene canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+.login-page .brand-art > .brand-art-word,
+.brand-art > .brand-art-word {
+  position: absolute;
+  inset: auto auto 18px 22px;
+  width: auto;
+  height: auto;
+  display: block;
+  background: none;
+  border-radius: 0;
+  transform: none;
+  box-shadow: none;
+  color: var(--qadam-white);
+  font: 700 clamp(1.6rem, 3vw, 2.4rem) / 1 var(--qadam-font-display);
+  letter-spacing: -0.05em;
+  z-index: 1;
+}
+
+/* Headings that receive focus after navigation get a light ring, not the button halo. */
+h1:focus-visible,
+h2:focus-visible {
+  outline: 2px solid var(--qadam-accent);
+  outline-offset: 6px;
+  border-radius: 6px;
+  box-shadow: none;
+}

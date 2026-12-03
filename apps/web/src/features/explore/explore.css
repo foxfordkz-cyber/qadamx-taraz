@@ -1794,7 +1794,7 @@
 }
 .ex .deep-tile .mark.accent {
   background: var(--qadam-accent);
-  color: var(--qadam-ink);
+  color: var(--qadam-on-accent);
 }
 .ex .deep-tile h3 {
   font: 700 1.1rem var(--qadam-font-display, var(--qadam-font));
