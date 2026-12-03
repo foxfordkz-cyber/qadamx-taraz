@@ -85,8 +85,13 @@ export function NeuralLab({ tool }: { tool?: "basket" | "stock" }) {
         )}
       </Suspense>
     );
-  if (!hash || hash === "#risk")
-    return <RiskStudio key={scope + business.id} />;
+  if (!hash || hash === "#risk" || hash === "#price")
+    return (
+      <RiskStudio
+        key={scope + business.id + hash}
+        initialTab={hash === "#price" ? "price" : "cash"}
+      />
+    );
   return <Experiments key={scope + business.id} />;
 }
 

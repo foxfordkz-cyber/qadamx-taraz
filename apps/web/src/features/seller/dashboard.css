@@ -317,3 +317,114 @@ dialog.cabinet-assistant-panel {
     top: -16px;
   }
 }
+
+/* Smart tools: loss prevention, deep-learning forecast, RAG assistant. */
+.cabinet-smart {
+  display: grid;
+  gap: 14px;
+}
+.cabinet-smart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+}
+.cabinet-smart-tile {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-height: 176px;
+  padding: 22px;
+  border-radius: var(--qadam-radius-card);
+  background: linear-gradient(
+    150deg,
+    var(--qadam-green) 0%,
+    var(--qadam-green-deep) 100%
+  );
+  color: var(--qadam-white);
+  text-decoration: none;
+  box-shadow: var(--qadam-shadow-card-soft);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+.cabinet-smart-tile::before {
+  content: "";
+  position: absolute;
+  inset: auto -30% -55% auto;
+  width: 75%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--qadam-accent-glow),
+    transparent 65%
+  );
+  z-index: -1;
+}
+.cabinet-smart-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--qadam-shadow-brand);
+}
+.cabinet-smart-tile:focus-visible {
+  outline: 3px solid var(--qadam-accent);
+  outline-offset: 3px;
+}
+.cabinet-smart-tile .cabinet-smart-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--qadam-accent);
+  color: var(--qadam-green-deep);
+  font-weight: 800;
+}
+.cabinet-smart-tile strong {
+  font-size: 1.12rem;
+  line-height: 1.3;
+}
+.cabinet-smart-tile small {
+  color: var(--qadam-on-dark-muted);
+  line-height: 1.5;
+  font-size: var(--qadam-text-sm);
+}
+.cabinet-smart-tile .cabinet-smart-tag {
+  justify-self: start;
+  margin-top: auto;
+  padding: 4px 10px;
+  border-radius: var(--qadam-radius-pill);
+  background: var(--qadam-on-dark-tag);
+  color: var(--qadam-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cabinet-smart-tile {
+    transition: none;
+  }
+  .cabinet-smart-tile:hover {
+    transform: none;
+  }
+}
+@media (max-width: 760px) {
+  /* Phones: the three tools become a swipeable row so daily figures stay close. */
+  .cabinet-smart-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .cabinet-smart-tile {
+    scroll-snap-align: start;
+    min-height: 168px;
+    padding: 18px;
+  }
+}

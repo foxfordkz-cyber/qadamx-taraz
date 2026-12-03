@@ -187,6 +187,54 @@ function Dashboard() {
         )}
       </section>
 
+      <section className="cabinet-smart" aria-labelledby="cabinet-smart-title">
+        <div className="cabinet-section-heading">
+          <h2 id="cabinet-smart-title">{t("dashboardSmartTitle")}</h2>
+        </div>
+        <p className="muted cabinet-period">{t("dashboardSmartHint")}</p>
+        <div className="cabinet-smart-grid">
+          {(
+            [
+              [
+                "#price",
+                "₸",
+                "smartRiskTitle",
+                "smartRiskText",
+                "smartRiskTag",
+              ],
+              [
+                "#week",
+                "↗",
+                "smartForecastTitle",
+                "smartForecastText",
+                "smartForecastTag",
+              ],
+              [
+                "#research-rag",
+                "✦",
+                "smartRagTitle",
+                "smartRagText",
+                "smartRagTag",
+              ],
+            ] as const
+          ).map(([hash, icon, title, text, tag]) => (
+            <Link
+              key={hash}
+              className="cabinet-smart-tile"
+              // The lab needs the server; demo mode opens the research page with sample data.
+              to={demo ? "/seller/research" : `/seller/deep-learning${hash}`}
+            >
+              <span className="cabinet-smart-icon" aria-hidden="true">
+                {icon}
+              </span>
+              <strong>{t(title)}</strong>
+              <small>{t(text)}</small>
+              <span className="cabinet-smart-tag">{t(tag)}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <Card className="cabinet-debts" aria-labelledby="cabinet-debts-title">
         <div className="cabinet-section-heading">
           <h2 id="cabinet-debts-title">{t("debts")}</h2>

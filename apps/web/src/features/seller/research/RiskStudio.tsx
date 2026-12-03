@@ -20,11 +20,15 @@ import { WeekForecast } from "./WeekForecast";
 import { riskScenario, type ScenarioInputs } from "./riskScenario";
 import { priceCheck, type PriceInputs } from "./priceCheck";
 
-export function RiskStudio() {
+export function RiskStudio({
+  initialTab = "cash",
+}: {
+  initialTab?: "cash" | "price";
+}) {
   const { locale } = useI18n();
   const { business } = useBusiness();
   const t = (kk: string, ru: string) => (locale === "kk" ? kk : ru);
-  const [tab, setTab] = useState("cash");
+  const [tab, setTab] = useState<string>(initialTab);
   const summary = useSummary();
   return (
     <section className="neural-lab risk-studio">
