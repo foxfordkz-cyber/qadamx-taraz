@@ -15,15 +15,18 @@ production (`qadamx-taraz.onrender.com`, `qadamx-taraz.pages.dev` и их Supaba
 | AI | Gemini через серверный адаптер | ключ только в `AI_API_KEY`; модель в `AI_MODEL` |
 | Лаборатория | `qadam-api`, `/api/v1/businesses/{id}/lab/*` | малые модели на Python + Gemini; см. ниже |
 
-## Что делает владелец (секреты не попадают в чат и репозиторий)
+## Настройки стенда (сделано 2026-12-03)
 
-1. Render → `qadam-api` → Environment: `DATABASE_URL` (Supabase pooler URI с паролем БД)
-   и `AI_API_KEY`. Остальные нечувствительные переменные уже заданы.
-2. Supabase → Authentication → URL Configuration: Site URL = адрес `qadam-web`;
-   Redirect URLs добавить `<адрес qadam-web>/auth/callback`.
-3. Supabase → Authentication → Providers → Email: «Confirm email» выключить, если
-   письма с подтверждением не нужны (иначе новому продавцу придёт письмо; callback поддержан).
-4. `ALLOWED_ORIGINS` у API = JSON-список с точным origin `qadam-web`, например `["https://qadam-web-ct8e.onrender.com"]` (без `*`).
+1. Render Blueprint `qadamx-public` (`deploy/render.public.yaml`, режим adopt) управляет
+   `qadam-api` и `qadam-web`: правило Rewrite `/*` → `/index.html` (прямые ссылки отдают 200),
+   health check `/api/v1/health`. Секреты (`DATABASE_URL`, `AI_API_KEY`) заданы только в Render.
+2. Supabase `qadam-public`: триггер `qadam_auto_confirm_email` на `auth.users` подтверждает
+   email при регистрации — эквивалент выключенного «Confirm email» (встроенная почта Supabase
+   ~2 письма/час). Регистрация сразу выдаёт сессию; письмо не требуется. Убрать:
+   `drop trigger qadam_auto_confirm_email on auth.users;`.
+3. `ALLOWED_ORIGINS` у API = `["https://qadam-web-ct8e.onrender.com"]`.
+4. Render подключён к `foxfordkz-cyber/qadamx-taraz` (ветка `release/public`), которая
+   зеркалируется в `bekzatwr/qadamx`: у Render нет доступа к приватному новому репозиторию.
 
 ## Самостоятельная регистрация
 
@@ -59,8 +62,8 @@ AI-черновик из текста (4200/2200, клиент «Айгүл»), 
 Второй продавец получает 404 на все проверенные GET/POST чужой точки.
 Браузер: все экраны кабинета на 360 и 1440 px, KZ и RU — без горизонтального переполнения;
 продажа через UI на 360 px → «Мне должны» 2 000 ₸; ошибок консоли нет, кроме 404 документа
-`/login` (см. ниже). Регистрация через Supabase Auth создаёт аккаунт и отправляет письмо
-(«Confirm email» включён); переход по ссылке из письма не проверен.
+`/login` (см. ниже). Регистрация через `/register` на 360 px (KZ): сессия сразу, создание точки, кабинет — без
+ошибок консоли; `/login` и `/seller/*` отдают 200.
 Не проверено: голос с микрофона на реальном телефоне.
 
 Модель `gemini-3.8-flash` на этом ключе отвечала 429/503, поэтому `AI_MODEL` переключён на
@@ -68,9 +71,6 @@ AI-черновик из текста (4200/2200, клиент «Айгүл»), 
 
 ## Известные ограничения
 
-- Прямой заход на `/login`, `/seller/...` отдаёт `404.html` (копия index.html) со статусом 404.
-  Приложение работает; чтобы получить 200, в Render → `qadam-web` → Redirects/Rewrites добавьте
-  правило Rewrite `/*` → `/index.html`.
 - Каталог площадок на главной пуст: самостоятельные точки лежат в скрытой площадке.
 
 ## Ограничения бесплатных тарифов
