@@ -5,6 +5,7 @@
 - Ветка `feature/ml-sales-debt-research` вливается как есть (миграция 0009, прогноз, риск долгов, отзывы); не переписывается.
 - Реальные данные для прогноза: только дневные суммы `{date, sales_minor}` по явному согласию владельца ([текст RU/KZ](research-consent.md)), экспорт вне Git. Меньше 98 полных дней — «недостаточно данных», эксперименты помечаются как публичные/синтетические.
 - Свои обученные модели: A (прогноз) и B (парсер фраз). Фото тетради (C) — сторонняя модель, и это всегда указывается в UI и документах ([docs/ml/README.md](ml/README.md)).
+- Исследовательский код в `main`, но не в production: ни API, ни сайт не выпускаются, пока миграция `0009_research_feedback` не применена к общей базе (порядок — [deploy-web-workflow.md](deploy-web-workflow.md)). Production-выпуск сайта через workflow только из `main` и после typecheck/lint/test.
 - Сайт можно выпускать вручную через GitHub Actions `workflow_dispatch` ([инструкция](deploy-web-workflow.md)); push по-прежнему ничего не публикует. `render.yaml`/README не синхронизируются, пока капитан не передаст реальные значения Render.
 
 ## 2026-10-17 — registration Pages routing and live acceptance

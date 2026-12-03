@@ -1,7 +1,8 @@
 # Manual web deploy (GitHub Actions → Cloudflare Pages)
 
 Workflow: `.github/workflows/deploy-web.yml`, trigger `workflow_dispatch` only.
-It runs `npm ci`, `npm run build:hosted` (validates public HTTPS settings, rejects
+It runs `npm ci`, `check:api`, `typecheck`, `lint`, `npm test` (any failure stops the
+run before the build), then `npm run build:hosted` (validates public HTTPS settings, rejects
 server keys) and Direct Upload through `wrangler pages deploy dist`.
 A git push does not deploy. This workflow was **not run** by its author: no secrets
 are configured from the development session.
@@ -25,10 +26,30 @@ and add yourself as a required reviewer: every run then needs a second click.
 ## Run
 
 Actions → "Deploy web to Cloudflare Pages (manual)" → Run workflow → choose the
-branch, type `deploy`, tick `production` only for the live site. Unticked creates a
+branch, type `deploy`, tick `production` only for the live site. **Production runs
+only from `main`**: from any other branch the run fails at its first step; use a
+preview there. Unticked creates a
 preview deployment (`preview-<run number>`).
 
 ## Rollback
 
 Cloudflare dashboard → Pages project → Deployments → pick the previous good
 deployment → "Rollback to this deployment". No git change is needed.
+
+## Release order: migration 0009 first
+
+The research code (API routes, `0009_research_feedback`, `/seller/research` page) is in
+`main` but **not released**. Neither the API (Render) nor the web (Cloudflare Pages) may
+go to production until migration `0009_research_feedback` exists in the shared
+database:
+
+1. Backup of the shared database and a checked restore (captain, separate rollout).
+2. Apply `0009` to the shared database (never from a development session).
+3. Deploy the API from `deploy/permanent-062`, then check `/api/v1/health` and a research route.
+4. Only then run this workflow with `production` ticked.
+
+Web before migration is unsafe: the page would call routes whose table does not exist.
+API before migration is unsafe: the new routes would fail on the missing table.
+Rollback of the web is the Pages rollback above; `0009` is additive, and its
+downgrade removes only the feedback table (all stored answers), so do not downgrade
+a database that already holds real answers.

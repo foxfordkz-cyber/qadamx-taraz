@@ -31,6 +31,12 @@ jobs:
       run:
         working-directory: apps/web
     steps:
+      - name: Production is allowed only from main
+        if: ${{ inputs.production && github.ref != 'refs/heads/main' }}
+        run: |
+          echo "::error::Production deploys must run from the main branch (this run: $GITHUB_REF). Untick production for a preview."
+          exit 1
+        working-directory: .
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -38,6 +44,14 @@ jobs:
           cache: npm
           cache-dependency-path: apps/web/package-lock.json
       - run: npm ci
+      - name: Check generated API types
+        run: npm run check:api
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Unit and component tests
+        run: npm test
       - name: Build (public configuration is validated by build:hosted)
         run: npm run build:hosted
         env:
