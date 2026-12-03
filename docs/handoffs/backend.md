@@ -1180,3 +1180,12 @@ Release **a8e358f9d3f555bb1456847f980e931597bfd6a6** в deploy-062; Vercel event
 - Vercel больше не используется: капитан убрал доступ GitHub-приложения Vercel к репозиторию. Последние коммиты получали от `vercel[bot]` статус `failure` («Deployment rate limited»); уже поставленные статусы GitHub удалить не даёт. Сайт размещён только на Cloudflare Pages, упоминание старого адреса убрано из README.
 - Удалены 87 удалённых веток, которые полностью входят в `main`. Список «ветка → SHA» для восстановления лежит у интегратора локально. Оставлены `main`, `deploy/permanent-062`, `deploy-062` и 33 ветки с коммитами, которых нет в `main`.
 - В `main` добавлены слайды защиты `docs/pitch/Qadam-Business-slides-KZ.pdf` и полные имена команды QadamX/QadamK в README и ТЗ.
+
+### 2026-12-03 — Phase 0: research branch merge, consented export, manual web deploy
+
+- `feature/ml-sales-debt-research` merged into `main` base (`0c90dc6`) without conflicts. Local PostgreSQL 16 only: `alembic upgrade head` → `downgrade 0008_canonical_markets` → `upgrade head` OK (head `0009_research_feedback`). No shared Supabase, migration or seed was touched.
+- Baseline on `main` before merge: pytest 390 passed; web unit 610 passed; `test:e2e` 32 passed / 12 failed (`analytics.spec.ts`, `integration-design.spec.ts`, strict-mode locator on «Демо-данные» and a changed date label). After merge: pytest 437 (+5 new export tests), web unit 639, e2e 44/44.
+- New `apps/api/app/export_daily_totals.py` (+ `tests/test_export_daily_totals.py`): anonymized `{date, sales_minor}` export for one consenting business; read-only; refuses demo businesses, missing/withdrawn consent, non-git-ignored output. Consent text RU/KZ and record format: `docs/research-consent.md`. `private-exports/` is git-ignored.
+- Photo-to-drafts (model C) is not implemented yet; the third-party-model labelling rule and approved RU/KZ wording are fixed in `docs/ml/README.md`.
+- `.github/workflows/deploy-web.yml`: manual `workflow_dispatch` deploy; required secrets/variables in `docs/deploy-web-workflow.md`. Not executed.
+- `render.yaml` and README configuration NOT changed: waiting for the real Render values from the captain.

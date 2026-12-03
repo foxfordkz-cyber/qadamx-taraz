@@ -32,3 +32,6 @@ recordings-private/
 test-results/
 playwright-report/
 *.local
+
+# Consented, anonymized research exports and consent records (never commit)
+private-exports/
