@@ -27,7 +27,7 @@ services:
         sync: false
       - key: JWT_AUDIENCE
         value: authenticated
-      - key: ALLOWED_ORIGINS # exactly the public web origin, no wildcard
+      - key: ALLOWED_ORIGINS # JSON list with exactly the public web origin, e.g. ["https://x.onrender.com"]
         sync: false
       - key: LIVESTOCK_DEMO_MODE # no photo storage on the public release
         value: "true"

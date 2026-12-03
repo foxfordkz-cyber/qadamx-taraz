@@ -22,7 +22,7 @@ production (`qadamx-taraz.onrender.com`, `qadamx-taraz.pages.dev` и их Supaba
    Redirect URLs добавить `<адрес qadam-web>/auth/callback`.
 3. Supabase → Authentication → Providers → Email: «Confirm email» выключить, если
    письма с подтверждением не нужны (иначе новому продавцу придёт письмо; callback поддержан).
-4. `ALLOWED_ORIGINS` у API = точный origin `qadam-web` (без `*`).
+4. `ALLOWED_ORIGINS` у API = JSON-список с точным origin `qadam-web`, например `["https://qadam-web-ct8e.onrender.com"]` (без `*`).
 
 ## Самостоятельная регистрация
 
