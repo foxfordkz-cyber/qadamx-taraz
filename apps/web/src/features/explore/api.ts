@@ -1,3 +1,4 @@
+import { trackBackendRequest } from "../../shared/api/wakeup";
 import { ApiError } from "../../shared/api/client";
 import { parseApiError } from "../../shared/api/errors";
 import { record } from "../ledger/data";
@@ -16,12 +17,14 @@ export async function publicRequest(
   if (!base) throw new ApiError(0, "API_UNCONFIGURED");
   let r: Response;
   try {
-    r = await fetch(base.replace(/\/$/, "") + path, {
-      ...init,
-      credentials: "omit",
-      redirect: "error",
-      headers: { "Content-Type": "application/json" },
-    });
+    r = await trackBackendRequest(
+      fetch(base.replace(/\/$/, "") + path, {
+        ...init,
+        credentials: "omit",
+        redirect: "error",
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
   } catch {
     throw new ApiError(0, "NETWORK_ERROR");
   }

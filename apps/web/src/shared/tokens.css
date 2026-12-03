@@ -22,21 +22,74 @@
   unicode-range: U+04B0-04B1;
 }
 
+@font-face {
+  font-family: "Qadam Serif";
+  src: url("/fonts/NotoSerif-latin-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Qadam Serif";
+  src: url("/fonts/NotoSerif-cyrillic-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Qadam Serif";
+  src: url("/fonts/NotoSerif-cyrillic-ext-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Qadam Serif";
+  src: url("/fonts/NotoSerif-latin-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Qadam Serif";
+  src: url("/fonts/NotoSerif-cyrillic-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Qadam Serif";
+  src: url("/fonts/NotoSerif-cyrillic-ext-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
 /* Qadam storefront palette: feature/public-storefront @ 8818e8b.
    Semantic aliases keep existing shared components and module exports compatible. */
 :root {
   --qadam-font:
     "Manrope", "Qadam Kazakh", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --qadam-paper: #f5f3eb;
-  --qadam-ink: #172a26;
-  --qadam-green: #164c3e;
-  --qadam-green-deep: #103b31;
-  --qadam-lime: #d7f36a;
-  --qadam-orange: #f0a94b;
-  --qadam-white: #fffefa;
-  --qadam-line: #e1e2d8;
-  --qadam-muted: #58685f;
-  --qadam-soft: #eaf0e5;
+  /* Headings and money figures: a serif gives the ledger-book, trustworthy tone. */
+  --qadam-font-display:
+    "Qadam Serif", "Noto Serif", Georgia, "Times New Roman", serif;
+  --qadam-paper: #f6f1e6;
+  --qadam-ink: #16231f;
+  --qadam-green: #0d5546;
+  --qadam-green-deep: #08382e;
+  --qadam-accent: #f2b83a; /* saffron: primary action on dark, highlights */
+  --qadam-lime: var(--qadam-accent); /* legacy name kept for existing CSS */
+  --qadam-orange: #e58a3d;
+  --qadam-white: #fffdf8;
+  --qadam-line: #ddd3bf;
+  --qadam-muted: #54625b;
+  --qadam-soft: #ebe6d5;
   --qadam-space-1: 4px;
   --qadam-space-2: 8px;
   --qadam-space-3: 12px;
@@ -44,51 +97,53 @@
   --qadam-space-5: 24px;
   --qadam-space-6: 32px;
   --qadam-space-7: 48px;
-  --qadam-radius-control: 12px;
-  --qadam-radius-card: 20px;
-  --qadam-radius-hero: 28px;
+  --qadam-radius-control: 10px;
+  --qadam-radius-card: 14px;
+  --qadam-radius-hero: 20px;
   --qadam-radius-pill: 999px;
-  --qadam-shadow: 0 2px 4px #172a2605, 0 8px 24px #172a2604;
+  --qadam-shadow: 0 1px 0 #16231f0d, 0 6px 18px #16231f0a;
 
   /* Unified visual layer (feature/unified-visual-3d). One source for seller,
      public storefront and 3D overlays; module CSS maps its local names here. */
   /* Neutral surfaces, lightest to darkest: white > raised > paper > subtle > muted. */
-  --qadam-surface-raised: #faf9f3;
-  --qadam-surface-subtle: #f0f0e6;
-  --qadam-surface-muted: #e9e9df;
-  --qadam-line-strong: #d9ded4;
-  --qadam-line-hover: #b8c5b6;
+  --qadam-surface-raised: #faf6ec;
+  --qadam-surface-subtle: #f0ead9;
+  --qadam-surface-muted: #e6dfcb;
+  --qadam-line-strong: #d2c7ae;
+  --qadam-line-hover: #b3a784;
   /* Decorative only (icons, rules, large numerals); text uses --qadam-muted. */
-  --qadam-muted-light: #7d8a7f;
-  --qadam-scene-sky: #dfeceb;
+  --qadam-muted-light: #7f8576;
+  --qadam-scene-sky: #e3ece6;
   /* On the deep green hero and welcome panels. */
   --qadam-on-dark-fill: #ffffff14;
   --qadam-on-dark-line: #ffffff24;
-  --qadam-on-dark-muted: #d2e2d4;
+  --qadam-on-dark-muted: #cfe0d6;
   --qadam-backdrop: #142b2866;
-  --qadam-lime-hover: #e5ff89;
-  --qadam-lime-deep: #b4d84c;
-  --qadam-orange-deep: #d98334;
+  --qadam-accent-hover: #ffc95a;
+  --qadam-lime-hover: var(--qadam-accent-hover);
+  --qadam-accent-deep: #c98f12;
+  --qadam-lime-deep: var(--qadam-accent-deep);
+  --qadam-orange-deep: #c46a24;
   /* Status colours always travel with a text label or icon, never alone. */
-  --qadam-success: #2f6b3c;
-  --qadam-success-soft: #e3efdc;
-  --qadam-warning: #8a5410;
-  --qadam-warning-soft: #fff2cf;
-  --qadam-danger: #9d2f1c;
-  --qadam-danger-soft: #fbe7e0;
-  --qadam-info: #1f5f73;
-  --qadam-info-soft: #e1eef1;
+  --qadam-success: #1f6a37;
+  --qadam-success-soft: #e1efd9;
+  --qadam-warning: #7a4a08;
+  --qadam-warning-soft: #fdf0cc;
+  --qadam-danger: #a3321a;
+  --qadam-danger-soft: #fbe6df;
+  --qadam-info: #1d5d72;
+  --qadam-info-soft: #e0eef1;
   --qadam-success-line: #c6d6c0;
   --qadam-warning-line: #f2d68c;
   --qadam-danger-line: #d69785;
   /* Analytics series: distinct hues, each chart also labels its series in text. */
   --qadam-chart-primary: var(--qadam-green);
-  --qadam-chart-secondary: #5f8053;
+  --qadam-chart-secondary: #3f7a68;
   --qadam-chart-amber: #b36d20;
   --qadam-chart-rust: #9a4627;
   --qadam-chart-neutral: #84927a;
-  --qadam-chart-grid: #e8eadd;
-  --qadam-chart-today: #dce7b9;
+  --qadam-chart-grid: #e8e1cf;
+  --qadam-chart-today: #f3e2ae;
   /* Type scale: 12 / 14 / 16 / 20 / 28 / display. Money uses tabular figures. */
   /* Floors: running text never below xs; short uppercase labels never below label. */
   --qadam-text-label: 0.6875rem;
@@ -105,6 +160,33 @@
   --qadam-shadow-overlay: 0 24px 100px #103b3130;
   --qadam-shadow-bar: 0 -6px 25px #164c3e08;
   --qadam-content-width: 1200px;
+  /* Previously hard-coded colours, now named. */
+  --qadam-chart-violet: #4b45a1;
+  --qadam-green-mid: #3f7a68;
+  --qadam-green-soft: #6f9a8a;
+  --qadam-rust: #9b481a;
+  --qadam-rust-text: #853b12;
+  --qadam-rust-soft: #fff1e0;
+  --qadam-track: #e8e1cf;
+  --qadam-glass: color-mix(in srgb, var(--qadam-white) 88%, transparent);
+  --qadam-glass-soft: color-mix(in srgb, var(--qadam-white) 70%, transparent);
+  --qadam-ink-shadow: color-mix(in srgb, var(--qadam-ink) 12%, transparent);
+  --qadam-on-dark-text: color-mix(in srgb, #fff 76%, transparent);
+  --qadam-on-dark-border: color-mix(in srgb, #fff 30%, transparent);
+  /* 2D venue map (explore) */
+  --qadam-map-frame: #d6d0b8;
+  --qadam-map-bg-from: #f8f1da;
+  --qadam-map-bg-to: #dfe6d2;
+  --qadam-map-a: #f0ead6;
+  --qadam-map-b: #f4e8d3;
+  --qadam-map-c: #e6ecdd;
+  --qadam-map-d: #d8e0c4;
+  --qadam-map-e: #bfd0b6;
+  --qadam-map-f: #f0cc92;
+  --qadam-map-g: #dc9561;
+  --qadam-map-h: #789b78;
+  --qadam-map-i: #e6c77c;
+
 
   --bg: var(--qadam-paper);
   --text: var(--qadam-ink);

@@ -12,6 +12,7 @@ import {
 import { businessSelectionKey } from "./business-selection";
 import { SellerLayout } from "./layout";
 import { CreateBusinessForm } from "./onboarding";
+import { useServerWaking } from "../shared/api/wakeup";
 import { ResearchPage } from "../features/seller/research/ResearchPage";
 import {
   DashboardPage,
@@ -119,6 +120,20 @@ function LanguageHeader() {
     </header>
   );
 }
+function WakingNotice() {
+  const waking = useServerWaking();
+  const { t } = useI18n();
+  if (!waking) return null;
+  return (
+    <div className="waking-notice" role="status" aria-live="polite">
+      <Spinner />
+      <div>
+        <strong>{t("serverWakingTitle")}</strong>
+        <p>{t("serverWakingText")}</p>
+      </div>
+    </div>
+  );
+}
 function RouteEffects() {
   const { pathname } = useLocation();
   const { t } = useI18n();
@@ -144,6 +159,7 @@ export function App({
   return (
     <RuntimeProvider key={auth.scope} gateway={gateway}>
       <RouteEffects />
+      <WakingNotice />
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegistrationPage />} />

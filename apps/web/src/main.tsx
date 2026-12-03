@@ -11,6 +11,7 @@ import { Button, ErrorState } from "./shared/ui";
 import "./shared/tokens.css";
 import "./shared/styles.css";
 import "./shared/merchant.css";
+import "./shared/brand.css";
 function FatalError() {
   const { t } = useI18n();
   return (

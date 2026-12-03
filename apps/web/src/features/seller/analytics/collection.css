@@ -53,13 +53,13 @@
   border-left: 2px solid var(--qadam-white);
 }
 .analytics-collection-grid .is-immediate {
-  background: #164c3e;
+  background: var(--qadam-green);
 }
 .analytics-collection-grid .is-later {
-  background: #497c6c;
+  background: var(--qadam-green-mid);
 }
 .analytics-collection-grid .is-outstanding {
-  background: #9b481a;
+  background: var(--qadam-rust);
 }
 .analytics-collection-legend {
   display: grid;
@@ -126,7 +126,7 @@
 }
 .analytics-aging-bar {
   height: 8px;
-  background: #e8ece8;
+  background: var(--qadam-track);
   border-radius: 4px;
   overflow: hidden;
   margin-top: 8px;
@@ -134,15 +134,15 @@
 .analytics-aging-bar > span {
   height: 100%;
   display: block;
-  background: #164c3e;
+  background: var(--qadam-green);
   border-radius: inherit;
 }
 .analytics-aging-list .is-overdue {
-  background: #fff4e5;
-  color: #853b12;
+  background: var(--qadam-rust-soft);
+  color: var(--qadam-rust-text);
 }
 .analytics-aging-list .is-overdue .analytics-aging-bar > span {
-  background: #9b481a;
+  background: var(--qadam-rust);
 }
 .analytics-aging-remind {
   min-height: 44px;

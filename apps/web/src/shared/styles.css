@@ -414,7 +414,7 @@ input[aria-invalid="true"] {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  background: #f9f8f199;
+  background: var(--qadam-glass);
 }
 .topbar > .field {
   width: min(100%, 300px);
@@ -1165,4 +1165,26 @@ dialog > .language-switch {
 .onboarding-card p {
   margin: 0;
   color: var(--qadam-muted);
+}
+
+/* Free-plan cold start notice */
+.waking-notice {
+  position: fixed;
+  inset: auto var(--qadam-space-4) var(--qadam-space-4);
+  z-index: 60;
+  display: flex;
+  gap: var(--qadam-space-3);
+  align-items: center;
+  max-width: 28rem;
+  margin-inline: auto;
+  padding: var(--qadam-space-4);
+  background: var(--qadam-info-soft);
+  color: var(--qadam-ink);
+  border: 1px solid var(--qadam-info);
+  border-radius: var(--qadam-radius-card);
+  box-shadow: var(--qadam-shadow-raised);
+}
+.waking-notice p {
+  margin: var(--qadam-space-1) 0 0;
+  font-size: var(--qadam-text-sm);
 }

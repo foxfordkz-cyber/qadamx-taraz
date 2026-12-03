@@ -357,7 +357,7 @@
   background: var(--qadam-green);
 }
 .analytics-bar.analytics-partial-bar {
-  background: #668d7e;
+  background: var(--qadam-green-soft);
 }
 .analytics-negative-bar {
   border-radius: 0 0 4px 4px;

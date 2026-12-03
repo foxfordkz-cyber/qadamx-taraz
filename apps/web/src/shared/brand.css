@@ -1,0 +1,139 @@
+/* "Bazaar ledger" brand layer. Loaded last; uses only tokens from tokens.css.
+   Identity: warm paper, deep green, saffron accent, serif headings and money
+   figures (like a shop's account book), ruled lines, large touch targets. */
+
+:root {
+  --qadam-rule: 2px solid var(--qadam-ink);
+}
+
+/* Headings and money use the display serif. */
+h1,
+h2,
+h3,
+.ex .hero h1,
+.ex .section-head h2,
+.cabinet-home h1 {
+  font-family: var(--qadam-font-display);
+  font-weight: 700;
+  letter-spacing: -0.012em;
+}
+h1 {
+  line-height: 1.12;
+}
+.cabinet-metrics dd,
+.analytics-kpi-value,
+.analytics-collected-value,
+.cabinet-debt-amount,
+.debt-total strong,
+.customer-balance,
+.app-shell .ledger-stats strong,
+.product-card .price,
+.assistant-facts dd {
+  font-family: var(--qadam-font-display);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Buttons: bigger targets, a firm saffron primary on dark surfaces. */
+.button {
+  min-height: 48px;
+  border-radius: var(--qadam-radius-control);
+  font-weight: 700;
+}
+.button-primary {
+  box-shadow: 0 2px 0 var(--qadam-green-deep);
+}
+.button-primary:active:enabled {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+.field input,
+.field select,
+.field textarea {
+  min-height: 48px;
+}
+
+/* Ledger cards: a ruled top edge instead of a floating soft shadow. */
+.cabinet-metrics > div,
+.cabinet-debts,
+.analytics-card,
+.card {
+  border: 1px solid var(--qadam-line);
+  border-top: 3px solid var(--qadam-ink);
+  box-shadow: var(--qadam-shadow);
+}
+
+/* Hero: deep green "page" with faint ruled lines, like a notebook. */
+.ex .hero {
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 39px,
+      var(--qadam-on-dark-fill) 39px 40px
+    ),
+    linear-gradient(125deg, var(--qadam-green) 0%, var(--qadam-green-deep) 100%);
+}
+.ex .hero .btn--primary,
+.ex .hero .btn:first-child {
+  background: var(--qadam-accent);
+  color: var(--qadam-ink);
+  font-weight: 800;
+}
+
+/* Cabinet voice call-to-action: the main action is unmistakable. */
+.cabinet-speak {
+  border-radius: var(--qadam-radius-hero);
+  box-shadow: 0 3px 0 var(--qadam-green-deep);
+}
+
+/* Lists get ruled separators and a dotted leader to the amount. */
+.cabinet-debt-preview li + li {
+  border-top: 1px dashed var(--qadam-line-strong);
+}
+
+/* Focus is always visible and high contrast. */
+:focus-visible {
+  outline: 3px solid var(--qadam-green);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--qadam-accent);
+}
+
+@media (max-width: 480px) {
+  /* Mobile first: comfortable reading size, no tiny text. */
+  body {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Public site: the storefront sets its own sans headings; switch them to the brand serif. */
+.ex h1,
+.ex h2,
+.ex h3 {
+  font-family: var(--qadam-font-display);
+  letter-spacing: -0.012em;
+}
+.ex h1 {
+  line-height: 1.1;
+}
+.ex .hero h1 {
+  font-size: clamp(2.1rem, 4.4vw, 3.7rem);
+  max-width: 20ch;
+}
+.ex h2 {
+  line-height: 1.15;
+}
+.cabinet-debt-amount small,
+.customer-balance small {
+  font-family: var(--qadam-font);
+  font-weight: 500;
+}

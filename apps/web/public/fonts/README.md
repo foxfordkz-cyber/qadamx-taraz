@@ -9,3 +9,5 @@ Self-hosted to match the public storefront's Manrope typography without a runtim
 Noto files have variable weight100–900; [source CSS](https://fonts.googleapis.com/css2?family=Noto+Sans:wght@200..800&display=swap). License: `NotoSans-OFL.txt`, [upstream at c92b209a838649c205a1565b5f28c1973e049659](https://github.com/google/fonts/blob/c92b209a838649c205a1565b5f28c1973e049659/ofl/notosans/OFL.txt).
 
 Manrope lacks Әә Ғғ Ққ Ңң Ұұ. FontTools cmap inspection verified these ten glyphs in the two Noto subsets together. `shared/tokens.css` uses the CSS family alias `Qadam Kazakh` only for these codepoints: Cyrillic-ext handles U+0492–0493,049A–049B,04A2–04A3,04D8–04D9; Cyrillic handles U+04B0–04B1. Other text stays Manrope with the standard system fallback chain. Fonts have not been modified or subsetted locally.
+
+- `NotoSerif-{latin,cyrillic,cyrillic-ext}-{600,700}.woff2`: Noto Serif 600/700 subsets (Latin, Cyrillic, Cyrillic Extended incl. Ә Ғ Қ Ң Ө Ұ Ү Һ І) from the `@fontsource/noto-serif` npm package, redistributed unchanged under SIL OFL 1.1 (`NotoSerif-OFL.txt`). Used for headings and money figures.

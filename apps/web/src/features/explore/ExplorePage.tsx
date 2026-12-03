@@ -48,46 +48,46 @@ export default function ExplorePage() {
               cx="265"
               cy="157"
               r="131"
-              fill="#D7F36A"
+              fill="var(--qadam-accent)"
               fillOpacity=".07"
             />
             <circle
               cx="265"
               cy="157"
               r="103"
-              stroke="#D7F36A"
+              stroke="var(--qadam-accent)"
               strokeOpacity=".2"
             />
             <path
               d="M77 248h271l-24 18H97l-20-18Z"
-              fill="#D7F36A"
+              fill="var(--qadam-accent)"
               fillOpacity=".78"
             />
             <path
               d="M103 163h219v84H103v-84Z"
-              fill="#F5F3EB"
+              fill="var(--qadam-paper)"
               fillOpacity=".94"
             />
-            <path d="m88 163 33-58h183l34 58H88Z" fill="#D7F36A" />
+            <path d="m88 163 33-58h183l34 58H88Z" fill="var(--qadam-accent)" />
             <path
               d="m121 105-20 58h42l12-58h-34Zm68 0-5 58h43l1-58h-39Zm71 0 8 58h43l-18-58h-33Z"
-              fill="#164C3E"
+              fill="var(--qadam-green)"
               fillOpacity=".82"
             />
-            <path d="M103 163h219v12H103v-12Z" fill="#F0A94B" />
+            <path d="M103 163h219v12H103v-12Z" fill="var(--qadam-orange)" />
             <path
               d="M128 194h40v53h-40v-53Zm64 0h42v53h-42v-53Zm67 0h40v53h-40v-53Z"
-              fill="#164C3E"
+              fill="var(--qadam-green)"
             />
             <path
               d="M182 194h53v53h-53v-53Z"
-              fill="#D7F36A"
+              fill="var(--qadam-accent)"
               fillOpacity=".78"
             />
-            <circle cx="337" cy="75" r="8" fill="#F0A94B" />
+            <circle cx="337" cy="75" r="8" fill="var(--qadam-orange)" />
             <path
               d="M338 53v-9m0 62v-9m31-22h-9m-44 0h-9m53-22-6 6m-32 32-6 6m44 0-6-6m-32-32-6-6"
-              stroke="#D7F36A"
+              stroke="var(--qadam-accent)"
               strokeWidth="2"
               strokeLinecap="round"
               strokeOpacity=".9"

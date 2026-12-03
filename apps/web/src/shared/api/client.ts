@@ -1,4 +1,5 @@
 import { ApiError, parseApiError } from "./errors";
+import { trackBackendRequest } from "./wakeup";
 export { ApiError } from "./errors";
 export interface ApiClient {
   request: (path: string, init?: RequestInit) => Promise<unknown>;
@@ -28,9 +29,11 @@ export function createApiClient(options: {
         headers.set("Content-Type", "application/json");
       let response: Response;
       try {
-        response = await (options.fetcher ?? fetch)(
-          `${options.baseUrl.replace(/\/$/, "")}${path}`,
-          { ...init, headers, redirect: "error" },
+        response = await trackBackendRequest(
+          (options.fetcher ?? fetch)(
+            `${options.baseUrl.replace(/\/$/, "")}${path}`,
+            { ...init, headers, redirect: "error" },
+          ),
         );
       } catch (error) {
         if (init.signal?.aborted) throw error;

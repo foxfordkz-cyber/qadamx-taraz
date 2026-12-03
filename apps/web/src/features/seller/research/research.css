@@ -38,14 +38,14 @@
   stroke-width: 2.5;
 }
 .history-line {
-  stroke: #184d40;
+  stroke: var(--qadam-green);
 }
 .baseline-line {
-  stroke: #805411;
+  stroke: var(--qadam-warning);
   stroke-dasharray: 5 4;
 }
 .ml-line {
-  stroke: #4b45a1;
+  stroke: var(--qadam-chart-violet);
 }
 .research-legend {
   display: flex;
@@ -53,13 +53,13 @@
   gap: 1rem;
 }
 .history-key {
-  color: #184d40;
+  color: var(--qadam-green);
 }
 .baseline-key {
-  color: #805411;
+  color: var(--qadam-warning);
 }
 .ml-key {
-  color: #4b45a1;
+  color: var(--qadam-chart-violet);
 }
 .research-table {
   overflow-x: auto;
@@ -73,7 +73,7 @@
 .research-table td {
   padding: 0.65rem;
   text-align: start;
-  border-bottom: 1px solid #d9ddd5;
+  border-bottom: 1px solid var(--qadam-line-strong);
 }
 .research-history {
   max-height: 420px;
@@ -91,7 +91,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
-  border: 1px solid #d9ddd5;
+  border: 1px solid var(--qadam-line-strong);
   border-radius: 0.75rem;
   padding: 0.75rem;
   min-width: 0;
@@ -132,7 +132,7 @@
 }
 .research-risk-list > li {
   padding: 1rem;
-  background: #f4f5ee;
+  background: var(--qadam-surface-subtle);
   border-radius: 0.75rem;
   overflow-wrap: anywhere;
 }
