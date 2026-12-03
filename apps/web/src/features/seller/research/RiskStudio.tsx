@@ -18,6 +18,7 @@ import { demoRisk, readRisk, researchQuery } from "./data";
 import { ShopPattern } from "./ShopStudio";
 import { WeekForecast } from "./WeekForecast";
 import { riskScenario, type ScenarioInputs } from "./riskScenario";
+import { priceCheck, type PriceInputs } from "./priceCheck";
 
 export function RiskStudio() {
   const { locale } = useI18n();
@@ -70,6 +71,7 @@ export function RiskStudio() {
       >
         {[
           ["cash", t("Ақша тапшылығы", "Нехватка денег")],
+          ["price", t("Баға мен жеңілдік", "Цена и скидка")],
           ["debt", t("Қарыздар", "Долги")],
           ["pattern", t("Сатылымдағы ауытқу", "Отклонения продаж")],
           ["forecast", t("7 күндік болжам", "Прогноз на 7 дней")],
@@ -86,6 +88,8 @@ export function RiskStudio() {
       </nav>
       {tab === "cash" ? (
         <CashRisk />
+      ) : tab === "price" ? (
+        <PriceRisk />
       ) : tab === "debt" ? (
         <DebtRisk />
       ) : tab === "pattern" ? (
@@ -311,6 +315,143 @@ function CashRisk() {
               )}
             </li>
           </ul>
+        </section>
+      )}
+    </Card>
+  );
+}
+
+function PriceRisk() {
+  const { locale } = useI18n();
+  const t = (kk: string, ru: string) => (locale === "kk" ? kk : ru);
+  const money = (v: number) => formatKZT(v, locale);
+  const [values, setValues] = useState<PriceInputs>({
+    cost: "",
+    price: "",
+    units: "",
+  });
+  const [discount, setDiscount] = useState(0);
+  const [target, setTarget] = useState(20);
+  const r = priceCheck(values, discount, target);
+  const labels: Record<keyof PriceInputs, string> = {
+    cost: t("Бір тауардың сатып алу бағасы, ₸", "Закупочная цена единицы, ₸"),
+    price: t("Сөредегі баға, ₸", "Цена на полке, ₸"),
+    units: t("7 күнде сатылатын саны, дана", "Продастся за 7 дней, шт."),
+  };
+  const tone = !r ? "" : r.loss ? "risk-bad" : r.thin ? "risk-warn" : "risk-ok";
+  return (
+    <Card>
+      <h2>
+        {t("Шығынға кірмейтін баға мен жеңілдік", "Цена и скидка без убытка")}
+      </h2>
+      <p>
+        {t(
+          "Тауарды сатпас бұрын тексеріңіз: жеңілдіктен кейін пайда қала ма, ең төменгі қауіпсіз баға қанша. Сандар сақталмайды.",
+          "Проверьте до продажи: останется ли прибыль после скидки и какая минимальная безопасная цена. Числа не сохраняются.",
+        )}
+      </p>
+      <div className="neural-controls">
+        {(Object.keys(labels) as (keyof PriceInputs)[]).map((key) => (
+          <Input
+            key={key}
+            label={labels[key]}
+            inputMode={key === "units" ? "numeric" : "decimal"}
+            value={values[key]}
+            onChange={(e) => setValues({ ...values, [key]: e.target.value })}
+          />
+        ))}
+        <Select
+          label={t("Жеңілдік", "Скидка")}
+          value={discount}
+          onChange={(e) => setDiscount(Number(e.target.value))}
+        >
+          {[0, 5, 10, 15, 20, 30, 50].map((x) => (
+            <option key={x} value={x}>
+              {x}%
+            </option>
+          ))}
+        </Select>
+        <Select
+          label={t("Қалаған маржа", "Желаемая маржа")}
+          value={target}
+          onChange={(e) => setTarget(Number(e.target.value))}
+        >
+          {[10, 15, 20, 25, 30, 40].map((x) => (
+            <option key={x} value={x}>
+              {x}%
+            </option>
+          ))}
+        </Select>
+      </div>
+      {!r ? (
+        <p role="status">
+          {t(
+            "Үш санды енгізіңіз. Баға 0-ден үлкен болуы керек, саны бүтін сан.",
+            "Введите три числа. Цена больше 0, количество целое.",
+          )}
+        </p>
+      ) : (
+        <section aria-live="polite" className={"risk-results " + tone}>
+          <h3>
+            {r.loss
+              ? t(
+                  "Бұл бағамен әр сатылым шығын әкеледі",
+                  "При этой цене каждая продажа убыточна",
+                )
+              : r.thin
+                ? t(
+                    "Пайда бар, бірақ қалаған маржадан төмен",
+                    "Прибыль есть, но ниже желаемой маржи",
+                  )
+                : t("Баға қауіпсіз", "Цена безопасна")}
+          </h3>
+          <div className="ledger-stats">
+            <Card>
+              <p>{t("Жеңілдіктен кейінгі баға", "Цена после скидки")}</p>
+              <strong>{money(r.sold)}</strong>
+            </Card>
+            <Card>
+              <p>{t("Бір тауардан пайда", "Прибыль с единицы")}</p>
+              <strong>{money(r.unitProfit)}</strong>
+            </Card>
+            <Card>
+              <p>{t("7 күндік пайда", "Прибыль за 7 дней")}</p>
+              <strong>{money(r.weekProfit)}</strong>
+            </Card>
+            <Card>
+              <p>{t("Маржа", "Маржа")}</p>
+              <strong>{r.marginPercent}%</strong>
+            </Card>
+          </div>
+          <ul>
+            <li>
+              {t("Ең төменгі баға", "Минимальная цена")} ({target}%{" "}
+              {t("маржа", "маржи")}
+              {discount ? `, ${t("жеңілдік", "скидка")} ${discount}%` : ""}) ·{" "}
+              <strong>{r.minPrice === null ? "—" : money(r.minPrice)}</strong>
+            </li>
+            <li>
+              {t(
+                "Шығынсыз берілетін ең үлкен жеңілдік",
+                "Максимальная скидка без убытка",
+              )}{" "}
+              · <strong>{r.maxDiscount}%</strong>
+            </li>
+            {r.loss && (
+              <li>
+                {t(
+                  "Жеңілдікті азайтыңыз немесе бағаны көтеріңіз. Сатып алу бағасын жеткізушімен қайта келісіңіз.",
+                  "Уменьшите скидку или поднимите цену. Пересогласуйте закупочную цену с поставщиком.",
+                )}
+              </li>
+            )}
+          </ul>
+          <p>
+            {t(
+              "Есеп тек тауар бағасын қамтиды: жалдау мен басқа шығындарды «Ақша тапшылығы» бөлімінде тексеріңіз.",
+              "Расчёт учитывает только цену товара: аренду и прочие расходы проверьте во вкладке «Нехватка денег».",
+            )}
+          </p>
         </section>
       )}
     </Card>

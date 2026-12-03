@@ -157,6 +157,8 @@
   width: min(55%, 640px);
   pointer-events: none;
   z-index: 0;
+  /* Fade the scene's left edge into the hero so it never collides with the copy. */
+  mask-image: linear-gradient(to right, transparent, black 22%);
 }
 .ex .hero-scene {
   position: absolute;
@@ -728,7 +730,21 @@
     padding: 32px;
     border-radius: var(--qadam-radius-card);
   }
+  .ex .hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  /* Phones: the 3D scene becomes a band above the headline (hidden without WebGL). */
   .ex .hero-art {
+    position: relative;
+    width: auto;
+    height: 200px;
+    margin: -20px -20px 4px;
+  }
+  .ex .hero-art {
+    mask-image: linear-gradient(to bottom, transparent, black 18%);
+  }
+  .ex .hero-art:not(:has(.hero-scene)) {
     display: none;
   }
   .ex .hero-copy {

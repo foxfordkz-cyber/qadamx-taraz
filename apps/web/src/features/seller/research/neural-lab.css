@@ -158,3 +158,29 @@
     flex: 1 1 8.5rem;
   }
 }
+.risk-results.risk-ok,
+.risk-results.risk-warn,
+.risk-results.risk-bad {
+  border-radius: var(--qadam-radius-card);
+  border: 1px solid var(--qadam-success-line);
+  background: var(--qadam-success-soft);
+  padding: var(--qadam-space-4);
+  margin-top: var(--qadam-space-3);
+}
+.risk-results.risk-warn {
+  border-color: var(--qadam-warning-line);
+  background: var(--qadam-warning-soft);
+}
+.risk-results.risk-bad {
+  border-color: var(--qadam-danger-line);
+  background: var(--qadam-danger-soft);
+}
+.risk-results.risk-ok h3 {
+  color: var(--qadam-success);
+}
+.risk-results.risk-warn h3 {
+  color: var(--qadam-warning);
+}
+.risk-results.risk-bad h3 {
+  color: var(--qadam-danger);
+}
