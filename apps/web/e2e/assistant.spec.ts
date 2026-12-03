@@ -135,7 +135,9 @@ test("demo summary and panel never call the API", async ({ page }) => {
   await expect(page.locator(".analytics-period-answer")).toContainText(
     "74 000",
   );
-  await page.getByRole("button", { name: "Спросить Qadam" }).click();
+  await page
+    .getByRole("button", { name: "Спросить Qadam", exact: true })
+    .click();
   await page
     .getByRole("dialog")
     .locator(".assistant-suggestions button")

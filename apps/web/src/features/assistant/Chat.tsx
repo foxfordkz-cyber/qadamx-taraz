@@ -238,6 +238,21 @@ export function QadamChat({
     const node = list.current;
     if (node) node.scrollTop = node.scrollHeight;
   }, [messages, pending]);
+  // A conversation belongs to one shop: switching the shop drops it and any late answer.
+  const owner = useRef(business.id);
+  const generation = useRef(0);
+  useEffect(() => {
+    if (owner.current === business.id) return;
+    owner.current = business.id;
+    generation.current += 1;
+    controller.current?.abort();
+    controller.current = null;
+    setMessages([]);
+    setDraft("");
+    setFiles([]);
+    setRemaining(null);
+    setPending(false);
+  }, [business.id]);
 
   async function send(text: string) {
     const question = text.trim();
@@ -292,6 +307,7 @@ export function QadamChat({
       return;
     }
     const current = new AbortController();
+    const round = generation.current;
     controller.current = current;
     setPending(true);
     const timer = setTimeout(() => current.abort(), 60_000);
@@ -308,6 +324,7 @@ export function QadamChat({
           signal: current.signal,
         }),
       );
+      if (round !== generation.current) return;
       counter.current += 1;
       setRemaining(reply.remaining);
       setMessages((all) => [
@@ -315,6 +332,7 @@ export function QadamChat({
         { id: counter.current, role: "assistant", reply, question },
       ]);
     } catch (error) {
+      if (round !== generation.current) return;
       counter.current += 1;
       setMessages((all) => [
         ...all,
@@ -330,7 +348,7 @@ export function QadamChat({
     } finally {
       clearTimeout(timer);
       if (controller.current === current) controller.current = null;
-      setPending(false);
+      if (round === generation.current) setPending(false);
     }
   }
 

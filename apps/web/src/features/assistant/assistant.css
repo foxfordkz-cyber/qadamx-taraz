@@ -47,6 +47,7 @@
   color: var(--qadam-ink);
 }
 .assistant-suggestions,
+.assistant-modes,
 .assistant-actions {
   display: flex;
   flex-wrap: wrap;
@@ -62,6 +63,12 @@
 .assistant-suggestions .button {
   font-size: 0.8125rem;
   text-align: left;
+}
+/* Shop facts / AI advice: a two-way switch, not a question suggestion. */
+.assistant-modes .button[aria-pressed="true"] {
+  border-color: var(--qadam-accent);
+  background: color-mix(in srgb, var(--qadam-accent) 10%, var(--qadam-white));
+  color: var(--qadam-accent-deep);
 }
 .assistant-result {
   scroll-margin-top: 18px;

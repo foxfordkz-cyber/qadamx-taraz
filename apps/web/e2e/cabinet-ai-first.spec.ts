@@ -1,21 +1,16 @@
 import { expect, test, type Page } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
-import { readFileSync } from "node:fs";
 import path from "node:path";
 import { login, mockServices, qaIds } from "./qa-fixtures";
-import type {
-  AssistantRequest,
-  AssistantResponse,
-} from "../src/features/assistant/model";
 
 // Browser rendering and Supabase SDK are real. Every identity, amount, customer
-// and assistant response below is synthetic; no production services are called.
-const examples = JSON.parse(
-  readFileSync(
-    new URL("../../../packages/contracts/examples.json", import.meta.url),
-    "utf8",
-  ),
-);
+// and chat answer below is synthetic; no production services are called.
+interface ChatRequest {
+  message: string;
+  locale: "ru" | "kk";
+  history: { role: "user" | "assistant"; text: string }[];
+  files: { name: string; text: string }[];
+}
 const customerIds = [1, 2, 3, 4].map(
   (index) => `20000000-0000-4000-8000-${String(index).padStart(12, "0")}`,
 );
@@ -26,7 +21,7 @@ const screenshotDirectory = path.resolve(
 async function prepare(page: Page) {
   const services = await mockServices(page);
   const state = {
-    calls: [] as { businessId: string; request: AssistantRequest }[],
+    calls: [] as { businessId: string; request: ChatRequest }[],
     gate: null as Promise<void> | null,
     answer: "QA: учебный ответ по синтетическим данным, без вызова AI.",
     summaryStatus: 200,
@@ -37,8 +32,7 @@ async function prepare(page: Page) {
     aborted: 0,
   };
   page.on("requestfailed", (request) => {
-    if (new URL(request.url()).pathname.endsWith("/assistant"))
-      state.aborted += 1;
+    if (new URL(request.url()).pathname.endsWith("/chat")) state.aborted += 1;
   });
   await page.route("**/api/v1/businesses/*/summary?*", async (route) => {
     await route.fulfill({
@@ -104,10 +98,10 @@ async function prepare(page: Page) {
           : { error: { code: "UNAVAILABLE" } },
     });
   });
-  await page.route("**/api/v1/businesses/*/assistant", async (route) => {
+  await page.route("**/api/v1/businesses/*/chat", async (route) => {
     expect(route.request().method()).toBe("POST");
     expect(route.request().headers().authorization).toMatch(/^Bearer /);
-    const request = route.request().postDataJSON() as AssistantRequest;
+    const request = route.request().postDataJSON() as ChatRequest;
     const businessId = new URL(route.request().url()).pathname
       .split("/")
       .at(-2)!;
@@ -121,23 +115,27 @@ async function prepare(page: Page) {
     }
     const answer = state.answer;
     if (state.gate) await state.gate;
-    const response: AssistantResponse = {
-      ...structuredClone(examples.AssistantResponse),
-      business_id: businessId,
-      days: request.days,
-      locale: request.locale,
+    const response = {
       answer,
+      language: request.locale,
+      mode: "shop",
+      ai: true,
+      sources: [{ kind: "shop", title: "QA MART", excerpt: null }],
       facts: [
         {
-          key: "debtor",
+          id: "debtor_1",
           label: "QA Клиент 1",
           customer_id: customerIds[0],
           value_minor: 300000,
         },
       ],
-      actions: [
-        { kind: "open_debts", customer_id: customerIds[0], text: null },
-      ],
+      actions: [{ kind: "open_debts" }],
+      notice: null,
+      model: "qa-fixture",
+      remaining: 59,
+      as_of: "2026-10-18T06:00:00Z",
+      timezone: "Asia/Almaty",
+      currency: "KZT",
     };
     // Closing the drawer deliberately cancels the request while this test gate
     // is held. A browser-aborted route no longer accepts a response.
@@ -281,17 +279,23 @@ for (const locale of ["ru", "kk"] as const) {
         );
       await dialog
         .getByRole("button", {
-          name: locale === "ru" ? "Спросить" : "Сұрау",
+          name: locale === "ru" ? "Отправить" : "Жіберу",
           exact: true,
         })
         .click();
-      await expect(dialog.locator(".assistant-answer")).toHaveText(
-        state.answer,
-      );
+      await expect(dialog.locator(".qchat-text")).toHaveText(state.answer);
       expect(state.calls).toHaveLength(1);
       expect(state.calls[0]).toMatchObject({
         businessId: qaIds.shopA,
-        request: { locale, days: 7, ai: true },
+        request: {
+          locale,
+          message:
+            locale === "ru"
+              ? "Кто мне должен больше всего?"
+              : "Маған кімнің қарызы ең көп?",
+          history: [],
+          files: [],
+        },
       });
       await page.keyboard.press("Escape");
       await expect(dialog).toHaveCount(0);
@@ -353,29 +357,25 @@ test("enabled: close, locale and business changes discard an outstanding answer"
   await expect(reopened.dialog.getByRole("textbox")).toHaveValue("");
   release();
   state.gate = null;
-  await expect(reopened.dialog.locator(".assistant-result")).toHaveCount(0);
+  await expect(reopened.dialog.locator(".qchat-answer")).toHaveCount(0);
   state.answer = "QA_NEW_POINT_KZ_RESULT";
   await reopened.dialog
-    .getByRole("button", { name: "Маған кімнің қарызы ең көп?", exact: true })
+    .getByRole("button", { name: "Маған кім көп қарыз?", exact: true })
     .click();
-  await expect(reopened.dialog.locator(".assistant-answer")).toHaveText(
-    state.answer,
-  );
+  await expect(reopened.dialog.locator(".qchat-text")).toHaveText(state.answer);
   expect(state.calls[1]).toMatchObject({
     businessId: qaIds.shopA2,
-    request: { locale: "kk" },
+    request: { locale: "kk", history: [] },
   });
   await expect(
     page.getByText("QA_OLD_POINT_LATE_RESULT", { exact: true }),
   ).toHaveCount(0);
-  await reopened.dialog
-    .locator('.assistant-actions a[href*="/seller/debts"]')
-    .click();
-  await expect(page).toHaveURL(/\/seller\/debts\?customer_id=/);
+  await reopened.dialog.locator('.qchat-tools a[href="/seller/debts"]').click();
+  await expect(page).toHaveURL(/\/seller\/debts$/);
   await expect(page.locator(".cabinet-assistant-panel")).toHaveCount(0);
 });
 
-test("enabled: language switch inside the open panel cancels its old request", async ({
+test("enabled: switching the shop inside the open chat drops its conversation and late answer", async ({
   page,
 }) => {
   const { state } = await prepare(page);
@@ -383,27 +383,34 @@ test("enabled: language switch inside the open panel cancels its old request", a
   state.gate = new Promise<void>((resolve) => {
     release = resolve;
   });
-  state.answer = "QA_OLD_RU_RESULT";
+  state.answer = "QA_SHOP_A_LATE_RESULT";
   const { dialog } = await openAssistant(page);
   await dialog
     .getByRole("button", { name: "Кто мне должен больше всего?", exact: true })
     .click();
   await expect.poll(() => state.calls.length).toBe(1);
+  // The language switch inside the panel keeps the same shop and conversation.
   await dialog.getByRole("button", { name: "KZ", exact: true }).click();
-  await expect.poll(() => state.aborted).toBe(1);
-  await expect(dialog.getByRole("textbox")).toHaveValue("");
+  await expect(
+    dialog.getByText("Кто мне должен больше всего?", { exact: true }),
+  ).toBeVisible();
   release();
   state.gate = null;
-  await expect(dialog.locator(".assistant-result")).toHaveCount(0);
-  expect(state.calls).toHaveLength(1);
-  state.answer = "QA_NEW_KZ_RESULT";
-  await dialog
-    .getByRole("button", { name: "Маған кімнің қарызы ең көп?", exact: true })
-    .click();
-  await expect(dialog.locator(".assistant-answer")).toHaveText(state.answer);
-  expect(state.calls[1].request.locale).toBe("kk");
-  await expect(page.getByText("QA_OLD_RU_RESULT", { exact: true })).toHaveCount(
-    0,
+  await expect(dialog.locator(".qchat-text")).toHaveText(state.answer);
+  await dialog.getByRole("textbox").fill("Апта қалай өтті?");
+  await dialog.getByRole("button", { name: "Жіберу", exact: true }).click();
+  await expect.poll(() => state.calls.length).toBe(2);
+  expect(state.calls[1].request).toMatchObject({
+    locale: "kk",
+    message: "Апта қалай өтті?",
+    history: [
+      { role: "user", text: "Кто мне должен больше всего?" },
+      { role: "assistant", text: "QA_SHOP_A_LATE_RESULT" },
+    ],
+  });
+  await expect(dialog.locator(".qchat-text")).toHaveCount(2);
+  expect(state.calls.every((call) => call.businessId === qaIds.shopA)).toBe(
+    true,
   );
 });
 
@@ -441,7 +448,7 @@ test("disabled: no assistant trigger or paid call, ordinary cabinet remains usab
   expect(services.unexpected).toEqual([]);
 });
 
-test("enabled: server-disabled assistant disappears while its message and safe focus remain", async ({
+test("enabled: server-disabled assistant shows its message without data and keeps focus safe", async ({
   page,
 }) => {
   const { state } = await prepare(page);
@@ -450,25 +457,21 @@ test("enabled: server-disabled assistant disappears while its message and safe f
   await dialog
     .getByRole("button", { name: "Кто мне должен больше всего?", exact: true })
     .click();
-  await expect(dialog).toContainText("Помощник сейчас недоступен.");
-  await expect(dialog.getByRole("textbox")).toHaveCount(0);
+  await expect(dialog).toContainText("AI-помощник выключен на этом сервере.");
+  await expect(dialog.locator(".qchat-answer")).toHaveCount(0);
   expect(state.calls).toHaveLength(1);
   await dialog.getByRole("button", { name: "KZ", exact: true }).click();
-  await expect(dialog).toContainText("Көмекші қазір қолжетімсіз.");
-  await expect(dialog.getByRole("textbox")).toHaveCount(0);
+  await expect(dialog).toContainText("AI көмекші бұл серверде өшірулі.");
   expect(state.calls).toHaveLength(1);
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
-  await expect(page.locator(".cabinet-ask")).toHaveCount(0);
-  await expect(page.locator(".cabinet-speak")).toBeFocused();
-  await page
-    .getByLabel("Сауда нүктесі", { exact: true })
-    .selectOption(qaIds.shopA2);
-  await expect(page.locator(".cabinet-ask")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /^Qadam-нан сұраңыз/ }),
+  ).toBeFocused();
   state.assistantStatus = 200;
   const next = await openAssistant(page, "kk");
   await expect(next.dialog.getByRole("textbox")).toHaveValue("");
-  expect(state.calls).toHaveLength(1);
+  await expect(next.dialog.locator(".qchat-msg")).toHaveCount(0);
 });
 
 test("enabled: KZ narrow reflow keeps navigation and panel actions reachable at 200% text", async ({

@@ -191,7 +191,11 @@ export function AssistantCard({
       </div>
       {state.demo && <Alert>{t("assistantDemo")}</Alert>}
       {!state.demo && (
-        <div className="assistant-suggestions">
+        <div
+          className="assistant-modes"
+          role="group"
+          aria-label={locale === "kk" ? "Көмекші режимі" : "Режим помощника"}
+        >
           <Button
             variant="secondary"
             aria-pressed={!adviceMode}

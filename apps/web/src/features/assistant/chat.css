@@ -1,6 +1,7 @@
 /* Qadam AI chat: tokens only (see shared/tokens.css). */
 .qchat {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--qadam-space-4);
   min-width: 0;
   padding: var(--qadam-space-5);
@@ -19,7 +20,7 @@
 }
 .qchat-head {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: var(--qadam-space-4);
   align-items: center;
 }
@@ -108,7 +109,10 @@
   gap: var(--qadam-space-2);
 }
 .qchat-suggestion {
-  min-height: 40px;
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
   padding: 8px 14px;
   border: 1px solid var(--qadam-line);
   border-radius: var(--qadam-radius-pill);
@@ -343,7 +347,7 @@
 }
 .qchat-input {
   display: grid;
-  grid-template-columns: 1fr auto auto auto;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
   gap: 6px;
   align-items: end;
   padding: 6px;
@@ -359,6 +363,8 @@
   box-shadow: 0 0 0 4px var(--qadam-accent-glow);
 }
 .qchat-input textarea {
+  min-width: 0;
+  width: 100%;
   min-height: 44px;
   max-height: 160px;
   padding: 10px 10px;

@@ -122,9 +122,10 @@ test("public venue/shop/catalog/inquiry routes and WebGL fallback — intercepte
         exact: true,
       }),
     ).toBeVisible();
+    // The home map falls back to the plain venue list without WebGL.
     await expect(
       page.getByText(
-        "3D недоступно в этом браузере. Карточки ниже работают как обычно.",
+        "3D недоступно на этом устройстве — показан список площадок.",
         { exact: true },
       ),
     ).toBeVisible();
