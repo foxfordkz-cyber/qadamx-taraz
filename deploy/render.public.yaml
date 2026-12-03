@@ -1,0 +1,63 @@
+# Blueprint for the PUBLIC release on a separate Render account/workspace.
+# It does not replace ../render.yaml (the original demo/production blueprint) and
+# must not be applied to the services that blueprint created.
+# Secrets (sync: false) are entered by the owner in the Render dashboard.
+services:
+  - type: web
+    name: qadam-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: release/public
+    buildCommand: cd apps/api && pip install uv==0.12.10 && uv sync --locked --no-dev
+    startCommand: cd apps/api && uv run --no-sync python deploy_start.py
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.12
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: DATABASE_URL # Supabase pooler URI with the database password
+        sync: false
+      - key: AI_API_KEY # Gemini key
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: JWT_ISSUER # <SUPABASE_URL>/auth/v1
+        sync: false
+      - key: JWT_AUDIENCE
+        value: authenticated
+      - key: ALLOWED_ORIGINS # exactly the public web origin, no wildcard
+        sync: false
+      - key: LIVESTOCK_DEMO_MODE # no photo storage on the public release
+        value: "true"
+      - key: AI_PROVIDER
+        value: gemini
+      - key: AI_MODEL
+        value: gemini-3.6-flash
+      - key: AI_FALLBACK_OPENAI
+        value: "false"
+      - key: ASSISTANT_ENABLED
+        value: "true"
+      - key: ASSISTANT_DAILY_LIMIT
+        value: "20"
+  - type: web
+    name: qadam-web
+    runtime: static
+    plan: free
+    branch: release/public
+    buildCommand: cd apps/web && npm ci && npm run build:hosted
+    staticPublishPath: apps/web/dist
+    envVars:
+      - key: VITE_API_BASE_URL # https://<qadam-api>.onrender.com/api/v1
+        sync: false
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_PUBLISHABLE_KEY # publishable key only, never service/secret key
+        sync: false
+      - key: VITE_PUBLIC_SITE_URL # https origin of this static site
+        sync: false
+      - key: VITE_ASSISTANT_ENABLED # must match the API ASSISTANT_ENABLED flag
+        value: "true"
+      - key: SPA_404_FALLBACK # Render static sites serve 404.html: copy of index.html
+        value: "true"

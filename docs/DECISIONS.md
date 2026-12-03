@@ -310,3 +310,23 @@ test. Статистические ошибки могут быть дробны
 исследовательские данные и участники требуют отдельной подготовки капитаном.
 Научное превосходство ML и завершённое исследование пользователей не заявляются.
 Подробнее: docs/diploma-evidence, docs/ml-evaluation-plan.md, docs/user-research-plan.md.
+
+## 2026-12-03 — Публичный релиз на отдельном Render/Supabase
+
+Ветка `release/public` деплоится на новые бесплатные сервисы `qadam-api`/`qadam-web`
+(Render) и новый Supabase-проект; исходный production не затрагивается. Решения:
+
+- **Регистрация.** Вошедший пользователь создаёт свою точку через `POST /api/v1/me/business`
+  (идемпотентно, lock на пользователя). Точки без 3D-геометрии лежат в скрытой площадке
+  `independent-sellers`, публичный `/venues` её не показывает. Прочие проверки членства не менялись.
+- **Callback.** `VITE_PUBLIC_SITE_URL` (bare https origin) задаёт адрес входа; по умолчанию —
+  прежний Cloudflare Pages, поведение исходного деплоя не меняется.
+- **SPA на Render.** Статический сайт отдаёт `404.html` как копию `index.html`
+  (`SPA_404_FALLBACK=true`, только для Render; для Cloudflare Pages выключено).
+- **Хранилище.** `LIVESTOCK_DEMO_MODE=true` на публичном стенде, ключ storage не требуется.
+- **AI.** Gemini (`gemini-3.6-flash`) через серверный адаптер; ключ — только секрет Render.
+- **Дизайн «Bazaar ledger».** Тёплая бумага, глубокий зелёный, шафран; Noto Serif
+  (OFL, self-hosted) для заголовков и сумм, табличные цифры. Цвета только из `tokens.css`;
+  слой `brand.css` подключается последним. Контракты API и бизнес-логика не менялись.
+
+Подробнее: `docs/PUBLIC_RELEASE.md`, `deploy/render.public.yaml`.

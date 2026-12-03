@@ -800,3 +800,17 @@ Fetch/prune и ff-only pull успешны; main остался 2518b2e. Пер�
 собственный hash доступен через `git log -1 --format=%H`. Код после тестов не менялся.
 Продолжение — только review и согласование release dependencies из отчёта,
 не автоматический merge или production rollout.
+
+## 2026-12-03 — release/public: редизайн, онбординг, публичный деплой
+
+Сделано: дизайн «Bazaar ledger» (`shared/tokens.css`, `shared/brand.css`, Noto Serif в
+`public/fonts`), цвета вынесены в токены; форма создания точки для нового продавца
+(`app/onboarding.tsx`, бэкенд `POST /api/v1/me/business`); сообщение «сервер просыпается»
+(`shared/api/wakeup.ts`); `VITE_PUBLIC_SITE_URL`; SPA-fallback `404.html` для Render.
+Контракт: `packages/contracts/openapi.json`, `generated.ts` перегенерированы.
+Проверки на коммите 6fc233b: `tsc -b` чисто, `npm run lint` чисто, `vitest` 644/644.
+Развёртывание и действия владельца — `docs/PUBLIC_RELEASE.md`.
+Ограничения: live-проверка в браузере ещё не выполнена (API ждёт `DATABASE_URL` и
+`AI_API_KEY` от владельца); остальные экраны (кабинет — долги, платежи, аналитика и др.)
+получают новый стиль через токены, но отдельно не пересняты. Следующий шаг: после секретов —
+пройти сценарий регистрации→продажа→оплата→аналитика на живом URL и снять скриншоты.
