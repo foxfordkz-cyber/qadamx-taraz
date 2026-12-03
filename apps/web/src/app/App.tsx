@@ -1,17 +1,13 @@
+import { NeuralLab } from "../features/seller/research/NeuralLab";
 import { useEffect, useState } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useAuth } from "./auth";
 import { RegistrationPage } from "./registration";
 import { AuthCallbackPage } from "./auth-callback";
-import {
-  BusinessProvider,
-  RuntimeProvider,
-  useMemberships,
-  useRuntime,
-} from "./runtime";
+import { BusinessOnboarding } from "./BusinessOnboarding";
+import { BusinessProvider, RuntimeProvider, useMemberships } from "./runtime";
 import { businessSelectionKey } from "./business-selection";
 import { SellerLayout } from "./layout";
-import { CreateBusinessForm } from "./onboarding";
 import { useServerWaking } from "../shared/api/wakeup";
 import { ResearchPage } from "../features/seller/research/ResearchPage";
 import {
@@ -36,7 +32,6 @@ function ProtectedSeller() {
   const auth = useAuth();
   const { t } = useI18n();
   const me = useMemberships();
-  const { gateway } = useRuntime();
   if (auth.loading) return <Spinner />;
   if (!auth.demo && !auth.session) return <Navigate to="/login" replace />;
   if (auth.expired)
@@ -47,22 +42,6 @@ function ProtectedSeller() {
       <div className="standalone-state">
         <LanguageHeader />
         <ErrorState error={me.error} retry={() => void me.refetch()} />
-      </div>
-    );
-  if (!me.data.businesses.length && gateway.createBusiness)
-    return (
-      <div className="standalone-state">
-        <LanguageHeader />
-        {auth.session?.user.email && (
-          <p style={{ overflowWrap: "anywhere" }}>
-            {t("email")}: <strong>{auth.session.user.email}</strong>
-          </p>
-        )}
-        <CreateBusinessForm
-          onCreated={() => void me.refetch()}
-          onRefresh={() => void me.refetch({ cancelRefetch: false })}
-          refreshing={me.isFetching}
-        />
       </div>
     );
   if (!me.data.businesses.length)
@@ -86,6 +65,17 @@ function ProtectedSeller() {
               {t(me.isFetching ? "loading" : "refreshAccess")}
             </Button>
           }
+        />
+        <BusinessOnboarding
+          onCreated={async (id) => {
+            const refreshed = await me.refetch();
+            if (
+              !refreshed.isSuccess ||
+              !refreshed.data?.businesses.some((business) => business.id === id)
+            ) {
+              throw refreshed.error ?? new ApiError(0, "INVALID_RESPONSE");
+            }
+          }}
         />
       </div>
     );
@@ -182,6 +172,15 @@ export function App({
           <Route path="customers" element={<CustomersPage />} />
           <Route path="catalog" element={<CatalogPage />} />
           <Route path="analytics" element={<AnalyticsPage />} />
+          <Route path="deep-learning" element={<NeuralLab />} />
+          <Route
+            path="deep-learning/basket"
+            element={<NeuralLab tool="basket" />}
+          />
+          <Route
+            path="deep-learning/stock"
+            element={<NeuralLab tool="stock" />}
+          />
           <Route path="research" element={<ResearchPage />} />
           {(["sale", "debts", "history", "summary"] as const).map((key) => (
             <Route

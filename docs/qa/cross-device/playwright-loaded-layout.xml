@@ -1,0 +1,24 @@
+<testsuites id="" name="" tests="10" failures="0" skipped="0" errors="0" time="428.52657700000003">
+<testsuite name="cross-device.acceptance.ts" timestamp="2026-11-06T13:51:03.805Z" hostname="" tests="10" failures="0" skipped="0" time="234.697" errors="0">
+<testcase name="Chrome viewport 360px (not physical device) › RU/KZ core pages and customer dialog: ru" classname="cross-device.acceptance.ts" time="38.234">
+</testcase>
+<testcase name="Chrome viewport 360px (not physical device) › RU/KZ core pages and customer dialog: kk" classname="cross-device.acceptance.ts" time="19.207">
+</testcase>
+<testcase name="Chrome viewport 390px (not physical device) › RU/KZ core pages and customer dialog: ru" classname="cross-device.acceptance.ts" time="29.639">
+</testcase>
+<testcase name="Chrome viewport 390px (not physical device) › RU/KZ core pages and customer dialog: kk" classname="cross-device.acceptance.ts" time="13.116">
+</testcase>
+<testcase name="Chrome viewport 768px (not physical device) › RU/KZ core pages and customer dialog: ru" classname="cross-device.acceptance.ts" time="15.912">
+</testcase>
+<testcase name="Chrome viewport 768px (not physical device) › RU/KZ core pages and customer dialog: kk" classname="cross-device.acceptance.ts" time="15.843">
+</testcase>
+<testcase name="Chrome viewport 1366px (not physical device) › RU/KZ core pages and customer dialog: ru" classname="cross-device.acceptance.ts" time="35.805">
+</testcase>
+<testcase name="Chrome viewport 1366px (not physical device) › RU/KZ core pages and customer dialog: kk" classname="cross-device.acceptance.ts" time="29.378">
+</testcase>
+<testcase name="Chrome viewport 1920px (not physical device) › RU/KZ core pages and customer dialog: ru" classname="cross-device.acceptance.ts" time="20.485">
+</testcase>
+<testcase name="Chrome viewport 1920px (not physical device) › RU/KZ core pages and customer dialog: kk" classname="cross-device.acceptance.ts" time="17.078">
+</testcase>
+</testsuite>
+</testsuites>

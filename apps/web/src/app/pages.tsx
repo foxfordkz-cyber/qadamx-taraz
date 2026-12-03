@@ -11,6 +11,7 @@ import {
   PageHeader,
   Spinner,
 } from "../shared/ui";
+import { loginErrorKey, checkApiHealth } from "./login-errors";
 import { Brand } from "../shared/ui/Brand";
 export function LoginPage() {
   const { t } = useI18n();
@@ -21,7 +22,9 @@ export function LoginPage() {
   const [show, setShow] = useState(false);
   const [pending, setPending] = useState(false);
   const submitLock = useRef(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<TranslationKey | null>(null);
+  const [health, setHealth] = useState<TranslationKey | null>(null);
+  const [checking, setChecking] = useState(false);
   if (auth.loading) return <Spinner />;
   if ((auth.session || auth.demo) && !auth.expired)
     return <Navigate to="/seller" replace />;
@@ -64,13 +67,13 @@ export function LoginPage() {
               if (!auth.configured || submitLock.current) return;
               submitLock.current = true;
               setPending(true);
-              setError(false);
+              setError(null);
               try {
                 await auth.signIn(email.trim(), password);
                 setPassword("");
                 navigate("/seller", { replace: true });
-              } catch {
-                setError(true);
+              } catch (cause) {
+                setError(loginErrorKey(cause, navigator.onLine));
               } finally {
                 submitLock.current = false;
                 setPending(false);
@@ -101,7 +104,30 @@ export function LoginPage() {
               />
               {t("passwordShow")}
             </label>
-            {error && <Alert tone="error">{t("authError")}</Alert>}
+            {error && <Alert tone="error">{t(error)}</Alert>}
+            {health && (
+              <Alert tone={health === "authHealthDown" ? "error" : undefined}>
+                {t(health)}
+              </Alert>
+            )}
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={checking || pending}
+              onClick={async () => {
+                setChecking(true);
+                setHealth(null);
+                try {
+                  setHealth(
+                    await checkApiHealth(import.meta.env.VITE_API_BASE_URL),
+                  );
+                } finally {
+                  setChecking(false);
+                }
+              }}
+            >
+              {t(checking ? "loading" : "authHealthCheck")}
+            </Button>
             <Button type="submit" disabled={!auth.configured || pending}>
               {t(pending ? "loading" : "login")}
             </Button>

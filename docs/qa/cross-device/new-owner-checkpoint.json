@@ -1,0 +1,50 @@
+{
+  "source": "Synthetic isolated issuer/PostgreSQL; offline AI; emulated Chrome",
+  "api": {
+    "date": "2026-11-06",
+    "timezone": "Asia/Almaty",
+    "currency": "KZT",
+    "sales_minor": 420000,
+    "receipts_minor": 220000,
+    "outstanding_minor": 200000,
+    "new_inquiries_count": 0
+  },
+  "sql": {
+    "source": "synthetic isolated PostgreSQL, independently queried",
+    "business_exists": true,
+    "members": [
+      {
+        "user_id": "0531a618-e0fb-41c2-afdd-01e5674feb4e",
+        "role": "owner"
+      }
+    ],
+    "customers": 1,
+    "operations": [
+      {
+        "id": "e64d0979-67f5-4d35-8920-1172d1dbfc4c",
+        "kind": "sale"
+      },
+      {
+        "id": "ccc664d5-b02a-4a99-922e-3eda8657334c",
+        "kind": "repayment"
+      },
+      {
+        "id": "24eaf3e2-8dcd-4a22-bd46-8487ca6ad07f",
+        "kind": "reversal"
+      },
+      {
+        "id": "8c98525d-193d-42b1-9491-71a382fc570a",
+        "kind": "sale"
+      }
+    ],
+    "sales": 420000,
+    "receipts": 220000,
+    "debt": 200000
+  },
+  "ui_tenge": [
+    4200,
+    2200,
+    2000
+  ],
+  "independent_context_verified": true
+}

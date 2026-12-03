@@ -29,21 +29,32 @@ const primaryLinks: SellerLink[] = [
   { path: "debts", label: "debts", icon: "debts" },
   { path: "analytics", label: "analytics", icon: "summary" },
 ];
-const secondaryLinks: SellerLink[] = [
+const businessLinks: SellerLink[] = [
   { path: "inquiries", label: "inquiries", icon: "inquiries" },
   { path: "customers", label: "customers", icon: "customers" },
   { path: "catalog", label: "catalog", icon: "catalog" },
   { path: "history", label: "history", icon: "history" },
   { path: "summary", label: "summary", icon: "summary" },
 ];
-/** Experimental tools live apart from daily work. */
-const labLinks: SellerLink[] = [
-  { path: "research", label: "research", icon: "summary" },
-];
-const allSecondary = [...secondaryLinks, ...labLinks];
+/** Forecasts, risk tools and experiments live apart from daily work. */
+const researchLink: SellerLink = {
+  path: "research",
+  label: "research",
+  icon: "summary",
+};
+const studioLink: SellerLink = {
+  path: "deep-learning",
+  label: "neuralLab",
+  icon: "summary",
+};
 export function SellerLayout() {
   const { t } = useI18n();
   const auth = useAuth();
+  // The risk studio needs the server; demo mode has no backend.
+  const labLinks: SellerLink[] = auth.demo
+    ? [researchLink]
+    : [studioLink, researchLink];
+  const allSecondary = [...businessLinks, ...labLinks];
   const { drafts } = useRuntime();
   const { business, businesses, selectBusiness } = useBusiness();
   const navigate = useNavigate();
@@ -223,7 +234,7 @@ export function SellerLayout() {
       >
         <nav className="section-menu" aria-label={t("more")}>
           <p className="section-menu-heading">{t("menuDaily")}</p>
-          {secondaryLinks.map((link) => (
+          {businessLinks.map((link) => (
             <NavLink
               key={link.path}
               end

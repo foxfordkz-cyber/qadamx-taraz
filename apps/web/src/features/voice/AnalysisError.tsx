@@ -2,6 +2,8 @@ import { ApiError } from "../../shared/api/client";
 import { ErrorMessage } from "../../shared/ui";
 import { TechDetails } from "../ledger/TechDetails";
 import { useVoiceText } from "./i18n";
+import { useI18n } from "../../shared/i18n";
+import { labError } from "../../shared/lab";
 
 // One message per failure: a known AI/audio reason; otherwise the caller's fallback
 // for server/unknown failures and the shared message (login, access…) for the rest.
@@ -13,6 +15,7 @@ export function AnalysisError({
   fallback?: string;
 }) {
   const { v } = useVoiceText();
+  const { locale } = useI18n();
   const serverSide =
     !(error instanceof ApiError) || error.status === 0 || error.status >= 500;
   const generic =
@@ -25,6 +28,7 @@ export function AnalysisError({
       <ErrorMessage error={error} />
     );
   if (!(error instanceof ApiError)) return generic;
+  if (error.code === "LAB_LIMIT") return <p>{labError(locale, error)}</p>;
   const key =
     error.status === 429 || error.code === "AI_QUOTA_EXCEEDED"
       ? "quotaError"

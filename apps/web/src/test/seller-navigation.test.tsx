@@ -12,7 +12,7 @@ function setup() {
   return renderQa({
     fetcher: vi.fn<typeof fetch>((input, init) => {
       const url = new URL(String(input));
-      if (url.pathname.endsWith(`/businesses/qa-${ids.shopA}`))
+      if (url.pathname.endsWith(`/businesses/${ids.shopA}/catalog`))
         return Promise.resolve(json({ id: ids.shopA, catalog: [] }));
       return defaultFetch(input, init);
     }),
@@ -30,6 +30,7 @@ const secondaryPaths = [
   "/seller/catalog",
   "/seller/history",
   "/seller/summary",
+  "/seller/deep-learning",
   "/seller/research",
 ];
 const paths = (node: HTMLElement) =>

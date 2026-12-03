@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-05",
+  "branch": "fix/qadam-core-functional-audit",
+  "chrome": "156.0.8078.80",
+  "screenshots": [
+    {
+      "file": "auth-invalid-ru-390.png",
+      "sha256": "70eea51abac565d6d83b920f61e242d30941585be9cef4837476aa2e919914b7",
+      "source": "Own local Chrome UI + isolated PostgreSQL; synthetic data; offline AI"
+    },
+    {
+      "file": "auth-invalid-kk-390.png",
+      "sha256": "7090ebb0d0b4756457804e84b8e4588d54a9918e5d3d91b441caf2bc8a6634e5",
+      "source": "Own local Chrome UI + isolated PostgreSQL; synthetic data; offline AI"
+    },
+    {
+      "file": "auth-api-down-ru-390.png",
+      "sha256": "bbba7215d64d11633e84b5681ea1583fac6e39adc94cc04d28c1856ca55814dd",
+      "source": "Own local Chrome UI + isolated PostgreSQL; synthetic data; offline AI"
+    },
+    {
+      "file": "auth-api-down-kk-390.png",
+      "sha256": "f3d1f1aa6292541aa39f64f6d68a59926904b1892ee96f8b276097b172c59044",
+      "source": "Own local Chrome UI + isolated PostgreSQL; synthetic data; offline AI"
+    },
+    {
+      "file": "core-financial-checkpoint.png",
+      "sha256": "5e8c1bcd4e65b40ec0145806babb22308ee45bb49b5ab94d29675d2faa39e612",
+      "source": "Own local Chrome UI + isolated PostgreSQL; synthetic data; offline AI"
+    },
+    {
+      "file": "research-sql-kk-360.png",
+      "sha256": "e36cbb38dabac02d940377970aaf1a4e8ed78689a178c3d71447effd546862c6",
+      "source": "Own local Chrome UI + isolated PostgreSQL; synthetic data; offline AI"
+    },
+    {
+      "file": "final-dashboard-ru-1440.png",
+      "sha256": "affbf68b6487991fb39e97acb20e9be187112eafe9ceba5cbc6ecf2b9304bb73",
+      "source": "Own local Chrome UI + isolated PostgreSQL; synthetic data; offline AI"
+    },
+    {
+      "file": "final-analytics-kk-390.png",
+      "sha256": "65fa82ddbc89d5e3909937527ddd3bfce6d4b08e81c7608c95d02239f0dc6ec5",
+      "source": "Own local Chrome UI + isolated PostgreSQL; synthetic data; offline AI"
+    },
+    {
+      "file": "research-error.png",
+      "sha256": "da0702fdf9563b21ed874ad4f8e1c93639baf56220e06e4adb0bba8c1491f1b8",
+      "source": "Own local Chrome UI + isolated PostgreSQL; synthetic data; offline AI"
+    }
+  ],
+  "base_commit": "8f5958bb0d7968730a37c87534c60d1fb5229c52",
+  "capture_source": "Audit working tree changes saved with this evidence; base commit is not the unchanged screenshot source"
+}

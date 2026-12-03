@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QadamX — локальный запуск</title>
+<style>body{max-width:720px;margin:30px auto;padding:16px;font:17px system-ui;color:#172a27;background:#f7f3eb}input,button{display:block;padding:12px;margin:8px 0;font:inherit;box-sizing:border-box;width:100%}button{background:#164c3e;color:white;border:0;border-radius:8px}pre{white-space:pre-wrap}a{color:#164c3e}</style>
+<h1>QadamX · LOCAL DEVELOPMENT</h1>
+<p>Жергілікті нұсқа / Локальная версия. Данные сохраняются на этом ноутбуке.
+Это отдельные аккаунты, не Supabase и не опубликованный сайт.</p>
+<p><a href="/login">Войти в QadamX / Кіру</a> · <a href="/seller">Открыть кабинет</a></p>
+<h2>Создать собственный локальный аккаунт</h2>
+<p>Укажите свою почту как идентификатор и придумайте пароль (минимум 12 символов).
+Письмо не отправляется. После входа создайте свой магазин: доступа к чужим магазинам нет.</p>
+<form id="register"><label>Электронная почта<input name="email" type="email" autocomplete="username" required></label>
+<label>Пароль<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required></label>
+<label>Повторите пароль<input name="confirmation" type="password" autocomplete="new-password" minlength="12" required></label>
+<button>Создать локальный аккаунт</button></form><p id="message" role="status"></p>
+<h2>Состояние компонентов</h2><pre id="status">Проверяем…</pre>
+<button id="retry">Проверить снова</button>
+<p id="local-voice" hidden>LOCAL ASR ONLY — бесплатный Whisper на ноутбуке: голос преобразуется в текст,
+но тип операции, суммы, оплата и клиент заполняются вручную. Для этого выберите
+«Продажа» → запишите и остановите голос → «Подготовить черновик» → проверьте текст.
+Қазақша/орысша мәтінді міндетті түрде тексеріңіз. Распознавание может ошибаться.</p>
+<p>Полное извлечение сумм и AI-помощник требуют настроенного реального провайдера.
+NOT CONFIGURED означает отсутствие подключения. Ручные продажи и аналитика доступны без интернета.
+Статус CONFIGURED не означает, что платный вызов проверен.</p>
+<p>Забыли пароль? Запустите <code>RESET_QADAM_PASSWORD.cmd</code> на этом ноутбуке.
+Существующие магазины и операции сохраняются. Для других людей используйте отдельную учётную запись Windows.</p>
+<script>
+const form=document.querySelector('form'), message=document.querySelector('#message');
+form.addEventListener('submit',async e=>{e.preventDefault();
+const data=new FormData(form); if(data.get('password')!==data.get('confirmation')){message.textContent='Пароли не совпадают';return;}
+form.querySelector('button').disabled=true;message.textContent='Создаём аккаунт…';
+try{const response=await fetch('/auth/v1/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:data.get('email'),password:data.get('password')})});
+if(response.ok){message.textContent='Аккаунт сохранён. Перейдите «Войти в QadamX» и используйте вашу почту и пароль.';form.reset();}
+else{const result=await response.json();message.textContent=result.msg||'Аккаунт не создан. Проверьте состояние Auth.';}}
+catch{message.textContent='Backend недоступен. Запустите START_QADAM.cmd.';}
+finally{form.querySelector('button').disabled=false;}});
+async function check(){try{const r=await fetch('/local/status'),s=await r.json();document.querySelector('#status').textContent=JSON.stringify(s,null,2);document.querySelector('#local-voice').hidden=!s.voice?.startsWith('LOCAL ASR ONLY');}catch{document.querySelector('#status').textContent='BACKEND UNAVAILABLE — START_QADAM.cmd';document.querySelector('#local-voice').hidden=true;}}
+document.querySelector('#retry').onclick=check;check();
+</script></html>

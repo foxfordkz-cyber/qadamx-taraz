@@ -248,7 +248,11 @@
   overflow: hidden;
   border: 1px solid var(--qadam-map-frame);
   margin: 22px 0 64px;
-  background: radial-gradient(ellipse at 50% 40%, var(--qadam-map-bg-from), var(--qadam-map-bg-to) 72%);
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    var(--qadam-map-bg-from),
+    var(--qadam-map-bg-to) 72%
+  );
   box-shadow: var(--qadam-shadow-raised);
 }
 .ex .scene canvas {

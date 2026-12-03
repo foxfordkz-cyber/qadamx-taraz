@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-05",
+  "note": "Per-run results; reruns are not summed as unique tests. Full initial runs had failures, subsequently resolved as documented.",
+  "runs": {
+    "backend_full": {
+      "tests": 830,
+      "failures": 1,
+      "skipped": 0,
+      "log_source": "backend.xml"
+    },
+    "backend_supplement": {
+      "tests": 6,
+      "failures": 0,
+      "skipped": 0,
+      "log_source": "backend-supplement.xml"
+    },
+    "frontend_full": {
+      "skipped": 4,
+      "log_source": "frontend.xml",
+      "junit_testcase_entries": 652,
+      "tests": 651,
+      "junit_failures_including_suite_hook": 2,
+      "failed_tests": 1,
+      "failed_suites": 1,
+      "passed": 646,
+      "note": "Vitest adds an artificial JUnit testcase for the failed beforeAll hook; console reports 651 real tests."
+    },
+    "frontend_recheck": {
+      "tests": 19,
+      "failures": 0,
+      "skipped": 0,
+      "log_source": "frontend-recheck.xml"
+    },
+    "browser_complete": {
+      "tests": 22,
+      "failures": 2,
+      "skipped": 0,
+      "log_source": "browser/results.xml"
+    },
+    "browser_auth_final": {
+      "tests": 2,
+      "failures": 0,
+      "skipped": 0,
+      "log_source": "tmp/core-audit/auth-results.xml"
+    }
+  }
+}

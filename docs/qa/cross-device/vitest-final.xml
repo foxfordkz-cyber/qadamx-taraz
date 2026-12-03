@@ -1,0 +1,1431 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="665" failures="0" errors="0" time="97.3949522">
+    <testsuite name="src/test/analytics-collection.test.tsx" timestamp="2026-11-07T04:11:49.172Z" hostname="vivobook" tests="29" failures="0" errors="0" skipped="0" time="0.2391921">
+        <testcase classname="src/test/analytics-collection.test.tsx" name="collection and debt aging presentation &gt; shows the same demo amounts, a rounded percentage and accessible bars in ru" time="0.1237551">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="collection and debt aging presentation &gt; shows the same demo amounts, a rounded percentage and accessible bars in kk" time="0.0224638">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="collection and debt aging presentation &gt; rounds collection for 7000000/4000000/800000 to 69 percent independently of period receipts" time="0.0098975">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="collection and debt aging presentation &gt; rounds collection for 200/1/0 to 1 percent independently of period receipts" time="0.0073835">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="collection and debt aging presentation &gt; rounds collection for 200/0/0 to 0 percent independently of period receipts" time="0.0089811">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="collection and debt aging presentation &gt; rounds collection for 200/100/100 to 100 percent independently of period receipts" time="0.0075507">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="collection and debt aging presentation &gt; rounds collection for 300/100/100 to 67 percent independently of period receipts" time="0.0088404">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="collection and debt aging presentation &gt; shows explicit zero states and no meaningless bars in ru" time="0.0058607">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="collection and debt aging presentation &gt; shows explicit zero states and no meaningless bars in kk" time="0.0046998">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="collection and debt aging presentation &gt; hides unavailable blocks (null), without synthesizing them from receipts" time="0.0016088">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="collection and debt aging presentation &gt; hides unavailable blocks (undefined), without synthesizing them from receipts" time="0.0013822">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="collection and debt aging presentation &gt; shows each optional block independently and does not warn for a zero older bucket" time="0.0086995">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="collection and debt aging presentation &gt; does not conflate a period without sales with old outstanding debt" time="0.0101194">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="optional analytics contract fields &gt; accepts the captain&apos;s published API 0.7.2 example" time="0.0056322">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="optional analytics contract fields &gt; keeps both demo invariants for 7 days" time="0.0011153">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="optional analytics contract fields &gt; keeps both demo invariants for 30 days" time="0.0017076">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="optional analytics contract fields &gt; keeps zero collection and aging for demo empty" time="0.0010919">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="optional analytics contract fields &gt; keeps zero collection and aging for demo reversal" time="0.0008733">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="optional analytics contract fields &gt; accepts legacy responses with null optional values" time="0.0005548">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="optional analytics contract fields &gt; accepts legacy responses with undefined optional values" time="0.0004175">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="optional analytics contract fields &gt; rejects malformed new data: collection total" time="0.0008326">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="optional analytics contract fields &gt; rejects malformed new data: collection scope" time="0.0004025">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="optional analytics contract fields &gt; rejects malformed new data: negative collection" time="0.00039">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="optional analytics contract fields &gt; rejects malformed new data: fractional collection" time="0.000371">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="optional analytics contract fields &gt; rejects malformed new data: aging total" time="0.0003621">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="optional analytics contract fields &gt; rejects malformed new data: duplicate bucket" time="0.0003471">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="optional analytics contract fields &gt; rejects malformed new data: missing bucket" time="0.0003829">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="optional analytics contract fields &gt; rejects malformed new data: invalid count" time="0.0003713">
+        </testcase>
+        <testcase classname="src/test/analytics-collection.test.tsx" name="optional analytics contract fields &gt; rejects malformed new data: unsafe money" time="0.0004719">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/analytics-data.test.tsx" timestamp="2026-11-07T04:11:49.188Z" hostname="vivobook" tests="48" failures="0" errors="0" skipped="0" time="0.5901056">
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; accepts captain example empty" time="0.0297628">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; accepts captain example sale_and_repayment" time="0.0020193">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; accepts captain example old_sale_reversed_today" time="0.0012324">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; returns exactly 7 local calendar days and 24 hours" time="0.003333">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; returns exactly 30 local calendar days and 24 hours" time="0.0011399">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; uses distinct period fixtures without recalculating current debt" time="0.0004328">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; keeps an empty period distinct from unavailable average ticket" time="0.0008138">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; preserves current debt from earlier dates even when the selected period is empty" time="0.0009119">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; keeps the second permitted Demo business empty and denies arbitrary IDs" time="0.0025053">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; preserves negative receipts from old-sale reversal without negative sales" time="0.0011338">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; reads the supplied integer average ticket and never substitutes receipts" time="0.0005659">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; validates today in Asia/Almaty across local midnight without a client date parameter" time="0.0007075">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; rejects a different business" time="0.0002292">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; rejects a different period" time="0.0001581">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; rejects unsafe money" time="0.0003418">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; rejects fractional money" time="0.0003468">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; rejects negative sales" time="0.000289">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; rejects missing average" time="0.0005992">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; rejects negative count" time="0.0004689">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; rejects missing day" time="0.0004032">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; rejects unordered dates" time="0.0004063">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; rejects invalid calendar date" time="0.0002313">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; rejects wrong local today" time="0.0003747">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; rejects wrong partial day" time="0.0005042">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; rejects missing hour" time="0.000423">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; rejects duplicate hour" time="0.0003987">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; rejects disagreeing totals" time="0.0005697">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="approved analytics DTO, frontend validation only &gt; rejects disagreeing counts" time="0.0004432">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="explicit Demo analytics adapter and scope isolation &gt; does not request an unconfigured live endpoint or substitute Demo on refetch" time="0.0069692">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="explicit Demo analytics adapter and scope isolation &gt; disables expired identity requests even when explicitly refetched" time="0.0015372">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="explicit Demo analytics adapter and scope isolation &gt; shows the selected Demo failure once and retries explicitly without a network request" time="0.0028736">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="explicit Demo analytics adapter and scope isolation &gt; aborts before fixture resolution and rejects a resolver that ignores cancellation" time="0.0017358">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="explicit Demo analytics adapter and scope isolation &gt; cancels the synthetic loading timer" time="0.0005036">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="explicit Demo analytics adapter and scope isolation &gt; never displays another business, period, or old identity epoch while requests finish late" time="0.4579586">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="published 0.6.0 live analytics binding using synthetic HTTP only &gt; requests the approved 7-day URL with Bearer and AbortSignal" time="0.0088164">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="published 0.6.0 live analytics binding using synthetic HTTP only &gt; requests the approved 30-day URL with Bearer and AbortSignal" time="0.0027247">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="published 0.6.0 live analytics binding using synthetic HTTP only &gt; rejects invalid periods and IDs before calling transport" time="0.0016456">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="published 0.6.0 live analytics binding using synthetic HTTP only &gt; preserves HTTP 401 without retries or Demo fallback" time="0.0030627">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="published 0.6.0 live analytics binding using synthetic HTTP only &gt; preserves HTTP 403 without retries or Demo fallback" time="0.0028184">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="published 0.6.0 live analytics binding using synthetic HTTP only &gt; preserves HTTP 404 without retries or Demo fallback" time="0.0021738">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="published 0.6.0 live analytics binding using synthetic HTTP only &gt; preserves HTTP 422 without retries or Demo fallback" time="0.0017301">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="published 0.6.0 live analytics binding using synthetic HTTP only &gt; preserves HTTP 503 without retries or Demo fallback" time="0.0014406">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="published 0.6.0 live analytics binding using synthetic HTTP only &gt; keeps network failure visible without synthetic substitution" time="0.001513">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="published 0.6.0 live analytics binding using synthetic HTTP only &gt; does not fetch for guest even when an API client is available" time="0.0009942">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="published 0.6.0 live analytics binding using synthetic HTTP only &gt; rejects malformed or mismatched live snapshots through the shared reader" time="0.0008509">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="published 0.6.0 live analytics binding using synthetic HTTP only &gt; classifies an ignored late response after cancellation as AbortError" time="0.0013894">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="published 0.6.0 live analytics binding using synthetic HTTP only &gt; classifies an ignored late 401 after cancellation as AbortError" time="0.000579">
+        </testcase>
+        <testcase classname="src/test/analytics-data.test.tsx" name="published 0.6.0 live analytics binding using synthetic HTTP only &gt; refetches active analytics on the existing money-write scope/business invalidation" time="0.034426">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/analytics-redesign.test.tsx" timestamp="2026-11-07T04:11:49.199Z" hostname="vivobook" tests="8" failures="0" errors="0" skipped="0" time="3.0212047">
+        <testcase classname="src/test/analytics-redesign.test.tsx" name="Analytics 0.7.1 summary &gt; loads server facts on entry, period, language and business change; AI requires the button" time="2.2026839">
+        </testcase>
+        <testcase classname="src/test/analytics-redesign.test.tsx" name="Analytics 0.7.1 summary &gt; hides assistant summary and reminder actions for ASSISTANT_DISABLED" time="0.2617081">
+        </testcase>
+        <testcase classname="src/test/analytics-redesign.test.tsx" name="Analytics 0.7.1 summary &gt; ignores a late summary from the old period" time="0.5263534">
+        </testcase>
+        <testcase classname="src/test/analytics-redesign.test.tsx" name="one coherent demo dataset &gt; ru 7: cards, daily totals, facts, debtors and four answers agree" time="0.0100756">
+        </testcase>
+        <testcase classname="src/test/analytics-redesign.test.tsx" name="one coherent demo dataset &gt; ru 30: cards, daily totals, facts, debtors and four answers agree" time="0.0066856">
+        </testcase>
+        <testcase classname="src/test/analytics-redesign.test.tsx" name="one coherent demo dataset &gt; kk 7: cards, daily totals, facts, debtors and four answers agree" time="0.0065929">
+        </testcase>
+        <testcase classname="src/test/analytics-redesign.test.tsx" name="one coherent demo dataset &gt; kk 30: cards, daily totals, facts, debtors and four answers agree" time="0.0029867">
+        </testcase>
+        <testcase classname="src/test/analytics-redesign.test.tsx" name="one coherent demo dataset &gt; empty business and reversal scenario do not reuse active demo debts" time="0.0013525">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/analytics-ui.test.tsx" timestamp="2026-11-07T04:11:49.201Z" hostname="vivobook" tests="20" failures="0" errors="0" skipped="0" time="6.9561711">
+        <testcase classname="src/test/analytics-ui.test.tsx" name="Analytics through the existing App, Auth, business and RU/KZ providers &gt; uses readable Kazakh calendar dates independently of Chromium&apos;s incomplete ICU month names" time="0.019662">
+        </testcase>
+        <testcase classname="src/test/analytics-ui.test.tsx" name="Analytics through the existing App, Auth, business and RU/KZ providers &gt; protects its direct route before any Analytics adapter request" time="0.131004">
+        </testcase>
+        <testcase classname="src/test/analytics-ui.test.tsx" name="Analytics through the existing App, Auth, business and RU/KZ providers &gt; labels Demo, formats integer tiyn as ₸ and exposes every day/hour with the incomplete current day" time="0.5210518">
+        </testcase>
+        <testcase classname="src/test/analytics-ui.test.tsx" name="Analytics through the existing App, Auth, business and RU/KZ providers &gt; switches 7/30 days, preserves the selected period across RU/KZ and keeps server scope unchanged" time="0.9719449">
+        </testcase>
+        <testcase classname="src/test/analytics-ui.test.tsx" name="Analytics through the existing App, Auth, business and RU/KZ providers &gt; keeps three main metrics, details and unfiltered debt links in both languages" time="0.7957138">
+        </testcase>
+        <testcase classname="src/test/analytics-ui.test.tsx" name="Analytics through the existing App, Auth, business and RU/KZ providers &gt; keeps zero days/hours and presents null average as no sales rather than zero or NaN" time="0.5225507">
+        </testcase>
+        <testcase classname="src/test/analytics-ui.test.tsx" name="Analytics through the existing App, Auth, business and RU/KZ providers &gt; keeps a pre-existing debt visible when the selected period has no sales or net receipts" time="0.2586227">
+        </testcase>
+        <testcase classname="src/test/analytics-ui.test.tsx" name="Analytics through the existing App, Auth, business and RU/KZ providers &gt; shows an old reversal as signed receipts while sales stay zero, including in the table and chart" time="0.6124252">
+        </testcase>
+        <testcase classname="src/test/analytics-ui.test.tsx" name="Analytics through the existing App, Auth, business and RU/KZ providers &gt; keeps offsetting receipts visible even when the period net is zero" time="0.3352486">
+        </testcase>
+        <testcase classname="src/test/analytics-ui.test.tsx" name="Analytics through the existing App, Auth, business and RU/KZ providers &gt; provides exact chart values and roving keyboard focus without requiring a pointer" time="0.4179489">
+        </testcase>
+        <testcase classname="src/test/analytics-ui.test.tsx" name="Analytics through the existing App, Auth, business and RU/KZ providers &gt; replaces a report with loading state and keeps failure retry explicit" time="0.5003343">
+        </testcase>
+        <testcase classname="src/test/analytics-ui.test.tsx" name="Analytics through the existing App, Auth, business and RU/KZ providers &gt; switches only permitted businesses and drops the previous report while the next loads" time="0.3667557">
+        </testcase>
+        <testcase classname="src/test/analytics-ui.test.tsx" name="Analytics through the existing App, Auth, business and RU/KZ providers &gt; leaves a signed-in seller waiting when its API URL is unconfigured and never implicitly enters Demo" time="0.0893425">
+        </testcase>
+        <testcase classname="src/test/analytics-ui.test.tsx" name="Analytics UI using the published 0.6 contract and the real authenticated API client &gt; loads 7/30-day snapshots with Bearer and ignores a foreign business URL parameter" time="0.4766005">
+        </testcase>
+        <testcase classname="src/test/analytics-ui.test.tsx" name="Analytics UI using the published 0.6 contract and the real authenticated API client &gt; renders live HTTP 404 as an error, retries only on request and never reads Demo" time="0.1704924">
+        </testcase>
+        <testcase classname="src/test/analytics-ui.test.tsx" name="Analytics UI using the published 0.6 contract and the real authenticated API client &gt; renders live HTTP 503 as an error, retries only on request and never reads Demo" time="0.1779541">
+        </testcase>
+        <testcase classname="src/test/analytics-ui.test.tsx" name="Analytics UI using the published 0.6 contract and the real authenticated API client &gt; expires the current session on an actual Analytics HTTP 401 without displaying private cards or Demo" time="0.042342">
+        </testcase>
+        <testcase classname="src/test/analytics-ui.test.tsx" name="Analytics UI using the published 0.6 contract and the real authenticated API client &gt; rejects a successful Analytics response from another business without showing any of its money" time="0.0725673">
+        </testcase>
+        <testcase classname="src/test/analytics-ui.test.tsx" name="Analytics UI using the published 0.6 contract and the real authenticated API client &gt; requests only the selected membership and clears old live cards while the next business is pending" time="0.2266675">
+        </testcase>
+        <testcase classname="src/test/analytics-ui.test.tsx" name="Analytics UI using the published 0.6 contract and the real authenticated API client &gt; does not let a late Analytics 401 from the first A session expire a fresh A session after A/B/A" time="0.2426176">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/assistant.test.tsx" timestamp="2026-11-07T04:11:49.205Z" hostname="vivobook" tests="28" failures="0" errors="0" skipped="0" time="7.5759713">
+        <testcase classname="src/test/assistant.test.tsx" name="assistant contract validation &gt; accepts published ai responses and exact integer tiyn" time="0.0034038">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant contract validation &gt; accepts published fallback responses and exact integer tiyn" time="0.00046">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant contract validation &gt; accepts published facts responses and exact integer tiyn" time="0.0002848">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant contract validation &gt; rejects unsafe or mismatched envelope {&quot;business_id&quot;:&quot;10000000-0000-4000-8000-000000000003&quot;}" time="0.001042">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant contract validation &gt; rejects unsafe or mismatched envelope {&quot;days&quot;:30}" time="0.0003088">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant contract validation &gt; rejects unsafe or mismatched envelope {&quot;locale&quot;:&quot;kk&quot;}" time="0.0002518">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant contract validation &gt; rejects unsafe or mismatched envelope {&quot;source&quot;:&quot;made-up&quot;}" time="0.0002114">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant contract validation &gt; rejects unsafe or mismatched envelope {&quot;facts&quot;:[{&quot;key&quot;:&quot;sales&quot;,&quot;label&quot;:&quot;Sales&quot;,&quot;value_minor&quot;:1.5}]}" time="0.0002006">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant contract validation &gt; rejects unsafe or mismatched envelope {&quot;facts&quot;:[{&quot;key&quot;:&quot;sales&quot;,&quot;label&quot;:&quot;Sales&quot;,&quot;value_minor&quot;:9007199254740992}]}" time="0.0002338">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant contract validation &gt; rejects unsafe or mismatched envelope {&quot;actions&quot;:[{&quot;kind&quot;:&quot;reminder_draft&quot;,&quot;customer_id&quot;:&quot;20000000-0000-4000-8000-000000000001&quot;,&quot;text&quot;:&quot;Unknown customer&quot;}]}" time="0.0002795">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant contract validation &gt; rejects unsafe or mismatched envelope {&quot;actions&quot;:[{&quot;kind&quot;:&quot;external_link&quot;,&quot;text&quot;:&quot;https://example.com&quot;}]}" time="0.0001989">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant panel through real Auth/runtime/API providers &gt; loads only facts and opens the panel without a paid request" time="0.5839521">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant panel through real Auth/runtime/API providers &gt; submits one authenticated question and copies the reminder without writing money" time="0.3619665">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant panel through real Auth/runtime/API providers &gt; opens a debtor reminder with that name and ai=true only on click" time="0.2400207">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant panel through real Auth/runtime/API providers &gt; prevents repeat submissions and retains typed input while pending" time="0.7079418">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant panel through real Auth/runtime/API providers &gt; times out without retry and ignores a late answer" time="0.3064132">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant panel through real Auth/runtime/API providers &gt; expires the session on a paid request&apos;s 401 and hides private data" time="0.2652177">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant panel through real Auth/runtime/API providers &gt; renders allowed navigation kinds only as local links" time="0.3334614">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant panel through real Auth/runtime/API providers &gt; labels fallback, zero and empty facts without pretending that AI succeeded" time="0.3312375">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant panel through real Auth/runtime/API providers &gt; shows the paid daily limit but retains the free period summary" time="0.3613011">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant panel through real Auth/runtime/API providers &gt; hides all assistant affordances after the panel reports ASSISTANT_DISABLED" time="0.3760364">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant panel through real Auth/runtime/API providers &gt; retries a failed paid question explicitly with the same body" time="0.4323579">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant panel through real Auth/runtime/API providers &gt; uses the chosen 30-day period and Kazakh in the panel" time="0.8283173">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant panel through real Auth/runtime/API providers &gt; aborts and ignores a pending paid response after an identity change" time="0.3876486">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant panel through real Auth/runtime/API providers &gt; rejects a foreign successful response" time="0.337781">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant panel through real Auth/runtime/API providers &gt; supports manual copying if clipboard access fails" time="0.3838448">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant panel through real Auth/runtime/API providers &gt; stays off when the build flag is false" time="0.144073">
+        </testcase>
+        <testcase classname="src/test/assistant.test.tsx" name="assistant panel through real Auth/runtime/API providers &gt; uses demo facts and four distinct answers without any assistant POST" time="1.1849436">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/auth-callback-config.test.ts" timestamp="2026-11-07T04:11:49.212Z" hostname="vivobook" tests="19" failures="0" errors="0" skipped="0" time="0.0130697">
+        <testcase classname="src/test/auth-callback-config.test.ts" name="exact Cloudflare callback scope &gt; accepts only the agreed HTTPS origin in a production bundle" time="0.0032442">
+        </testcase>
+        <testcase classname="src/test/auth-callback-config.test.ts" name="exact Cloudflare callback scope &gt; rejects https://qadamx-taraz.vercel.app even in development" time="0.0007199">
+        </testcase>
+        <testcase classname="src/test/auth-callback-config.test.ts" name="exact Cloudflare callback scope &gt; rejects https://pr43.qadamx-taraz.pages.dev even in development" time="0.0005147">
+        </testcase>
+        <testcase classname="src/test/auth-callback-config.test.ts" name="exact Cloudflare callback scope &gt; rejects https://hash.qadamx-taraz.pages.dev even in development" time="0.0003675">
+        </testcase>
+        <testcase classname="src/test/auth-callback-config.test.ts" name="exact Cloudflare callback scope &gt; rejects https://qadamx-taraz.pages.dev.evil.invalid even in development" time="0.0003727">
+        </testcase>
+        <testcase classname="src/test/auth-callback-config.test.ts" name="exact Cloudflare callback scope &gt; rejects https://qadamx-taraz.pages.dev:444 even in development" time="0.0003357">
+        </testcase>
+        <testcase classname="src/test/auth-callback-config.test.ts" name="exact Cloudflare callback scope &gt; rejects http://qadamx-taraz.pages.dev even in development" time="0.0002912">
+        </testcase>
+        <testcase classname="src/test/auth-callback-config.test.ts" name="exact Cloudflare callback scope &gt; rejects https://attacker.invalid even in development" time="0.0001603">
+        </testcase>
+        <testcase classname="src/test/auth-callback-config.test.ts" name="exact Cloudflare callback scope &gt; rejects https://attacker.invalid@qadamx-taraz.pages.dev even in development" time="0.0002197">
+        </testcase>
+        <testcase classname="src/test/auth-callback-config.test.ts" name="exact Cloudflare callback scope &gt; rejects null even in development" time="0.0004283">
+        </testcase>
+        <testcase classname="src/test/auth-callback-config.test.ts" name="exact Cloudflare callback scope &gt; rejects not-a-url even in development" time="0.0003425">
+        </testcase>
+        <testcase classname="src/test/auth-callback-config.test.ts" name="exact Cloudflare callback scope &gt; permits loopback http://localhost:5173 only for isolated development" time="0.0003529">
+        </testcase>
+        <testcase classname="src/test/auth-callback-config.test.ts" name="exact Cloudflare callback scope &gt; permits loopback http://127.0.0.1:4203 only for isolated development" time="0.0001945">
+        </testcase>
+        <testcase classname="src/test/auth-callback-config.test.ts" name="exact Cloudflare callback scope &gt; permits loopback http://[::1]:5173 only for isolated development" time="0.0012378">
+        </testcase>
+        <testcase classname="src/test/auth-callback-config.test.ts" name="exact Cloudflare callback scope &gt; rejects substituted callback https://unapproved.invalid/auth/callback" time="0.0003556">
+        </testcase>
+        <testcase classname="src/test/auth-callback-config.test.ts" name="exact Cloudflare callback scope &gt; rejects substituted callback https://qadamx-taraz.pages.dev/auth/callback?next=https://unapproved.invalid" time="0.0002025">
+        </testcase>
+        <testcase classname="src/test/auth-callback-config.test.ts" name="exact Cloudflare callback scope &gt; rejects substituted callback https://qadamx-taraz.pages.dev/auth/callback/" time="0.00021">
+        </testcase>
+        <testcase classname="src/test/auth-callback-config.test.ts" name="exact Cloudflare callback scope &gt; rejects substituted callback https://qadamx-taraz.pages.dev/seller" time="0.0001318">
+        </testcase>
+        <testcase classname="src/test/auth-callback-config.test.ts" name="exact Cloudflare callback scope &gt; rejects substituted callback https://qadamx-taraz.vercel.app/auth/callback" time="0.0001137">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/auth-callback.test.tsx" timestamp="2026-11-07T04:11:49.216Z" hostname="vivobook" tests="21" failures="0" errors="0" skipped="0" time="1.9842453">
+        <testcase classname="src/test/auth-callback.test.tsx" name="PKCE confirmation boundaries (isolated SDK/API) &gt; exchanges once across StrictMode and identity remount, validates /me, then shows empty membership state" time="0.2548804">
+        </testcase>
+        <testcase classname="src/test/auth-callback.test.tsx" name="PKCE confirmation boundaries (isolated SDK/API) &gt; does not navigate while /me is pending" time="0.1079048">
+        </testcase>
+        <testcase classname="src/test/auth-callback.test.tsx" name="PKCE confirmation boundaries (isolated SDK/API) &gt; /me 401 failure never becomes empty membership or Demo" time="0.0638832">
+        </testcase>
+        <testcase classname="src/test/auth-callback.test.tsx" name="PKCE confirmation boundaries (isolated SDK/API) &gt; /me 403 failure never becomes empty membership or Demo" time="0.1864095">
+        </testcase>
+        <testcase classname="src/test/auth-callback.test.tsx" name="PKCE confirmation boundaries (isolated SDK/API) &gt; /me 404 failure never becomes empty membership or Demo" time="0.09206">
+        </testcase>
+        <testcase classname="src/test/auth-callback.test.tsx" name="PKCE confirmation boundaries (isolated SDK/API) &gt; /me 500 failure never becomes empty membership or Demo" time="0.1121048">
+        </testcase>
+        <testcase classname="src/test/auth-callback.test.tsx" name="PKCE confirmation boundaries (isolated SDK/API) &gt; /me 200 failure never becomes empty membership or Demo" time="0.096157">
+        </testcase>
+        <testcase classname="src/test/auth-callback.test.tsx" name="PKCE confirmation boundaries (isolated SDK/API) &gt; uses an existing valid session and does not exchange a reopened link or replace identity" time="0.046414">
+        </testcase>
+        <testcase classname="src/test/auth-callback.test.tsx" name="PKCE confirmation boundaries (isolated SDK/API) &gt; cleans invalid callback ?error=access_denied&amp;error_code=otp_expired&amp;error_description=PRIVATE_TEXT without exchange, private text, or automatic email" time="0.0982129">
+        </testcase>
+        <testcase classname="src/test/auth-callback.test.tsx" name="PKCE confirmation boundaries (isolated SDK/API) &gt; cleans invalid callback ?code=one&amp;code=two without exchange, private text, or automatic email" time="0.1143792">
+        </testcase>
+        <testcase classname="src/test/auth-callback.test.tsx" name="PKCE confirmation boundaries (isolated SDK/API) &gt; cleans invalid callback #access_token=PRIVATE_TOKEN without exchange, private text, or automatic email" time="0.1175475">
+        </testcase>
+        <testcase classname="src/test/auth-callback.test.tsx" name="PKCE confirmation boundaries (isolated SDK/API) &gt; cleans invalid callback ?next=https://evil.invalid without exchange, private text, or automatic email" time="0.1249744">
+        </testcase>
+        <testcase classname="src/test/auth-callback.test.tsx" name="PKCE confirmation boundaries (isolated SDK/API) &gt; recovers SDK session after a lost exchange response without a second exchange" time="0.0458387">
+        </testcase>
+        <testcase classname="src/test/auth-callback.test.tsx" name="PKCE confirmation boundaries (isolated SDK/API) &gt; unknown exchange with no session permits explicit recovery actions only" time="0.0841181">
+        </testcase>
+        <testcase classname="src/test/auth-callback.test.tsx" name="PKCE confirmation boundaries (isolated SDK/API) &gt; missing verifier explains the original browser or password login" time="0.0415081">
+        </testcase>
+        <testcase classname="src/test/auth-callback.test.tsx" name="PKCE confirmation boundaries (isolated SDK/API) &gt; late exchange cannot navigate as A or sign out a newer B session" time="0.1085197">
+        </testcase>
+        <testcase classname="src/test/auth-callback.test.tsx" name="PKCE confirmation boundaries (isolated SDK/API) &gt; logout during exchange invalidates its eventual result" time="0.1200163">
+        </testcase>
+        <testcase classname="src/test/auth-callback.test.tsx" name="PKCE confirmation boundaries (isolated SDK/API) &gt; retains a shared promise for remounts and consumes the code only once" time="0.0022948">
+        </testcase>
+        <testcase classname="src/test/auth-callback.test.tsx" name="PKCE confirmation boundaries (isolated SDK/API) &gt; captures the URL only in memory and returns the same attempt after URL cleanup" time="0.000925">
+        </testcase>
+        <testcase classname="src/test/auth-callback.test.tsx" name="PKCE confirmation boundaries (isolated SDK/API) &gt; blocks a second callback attempt while the first exchange is pending" time="0.0815013">
+        </testcase>
+        <testcase classname="src/test/auth-callback.test.tsx" name="PKCE confirmation boundaries (isolated SDK/API) &gt; rejects a superseded HTTP response before the SDK can save its session" time="0.0808884">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/auth-deploy-integration.test.tsx" timestamp="2026-11-07T04:11:49.225Z" hostname="vivobook" tests="23" failures="0" errors="0" skipped="0" time="2.9451315">
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="registration deployment configuration boundaries &gt; does not construct an SDK client for the reported REST URL configuration" time="0.0111806">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="registration deployment configuration boundaries &gt; rejects an invalid project URL without repairing it: https://project.supabase.co/rest/v1" time="0.0014943">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="registration deployment configuration boundaries &gt; rejects an invalid project URL without repairing it: https://project.supabase.co/auth/v1/" time="0.0006722">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="registration deployment configuration boundaries &gt; rejects an invalid project URL without repairing it: https://project.supabase.co/storage/v1/object" time="0.0005611">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="registration deployment configuration boundaries &gt; rejects an invalid project URL without repairing it: https://project.supabase.co/?apikey=private-placeholder" time="0.0004575">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="registration deployment configuration boundaries &gt; rejects an invalid project URL without repairing it: https://user:private-placeholder@project.supabase.co" time="0.000305">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="registration deployment configuration boundaries &gt; rejects an invalid project URL without repairing it: https://project.supabase.co/#access_token=private-placeholder" time="0.0003658">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="registration deployment configuration boundaries &gt; rejects an invalid project URL without repairing it: not a URL" time="0.000396">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="registration deployment configuration boundaries &gt; rejects an invalid project URL without repairing it: javascript:alert(1)" time="0.0003692">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="registration deployment configuration boundaries &gt; preserves valid project/proxy URL or missing-config handling: undefined" time="0.0009788">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="registration deployment configuration boundaries &gt; preserves valid project/proxy URL or missing-config handling: https://project.supabase.co" time="0.0004644">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="registration deployment configuration boundaries &gt; preserves valid project/proxy URL or missing-config handling: https://project.supabase.co/" time="0.0002591">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="registration deployment configuration boundaries &gt; preserves valid project/proxy URL or missing-config handling: http://127.0.0.1:54321" time="0.0002374">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="registration deployment configuration boundaries &gt; preserves valid project/proxy URL or missing-config handling: http://127.0.0.1:5198/__qa_supabase" time="0.000208">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="registration deployment configuration boundaries &gt; shows a safe RU/KZ configuration notice and prevents Auth calls on /login" time="0.372985">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="registration deployment configuration boundaries &gt; shows a safe RU/KZ configuration notice and prevents Auth calls on /register" time="0.1209691">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="GET /me error is never a successful zero-membership response &gt; keeps HTTP 403 as an error without granting Demo or access" time="0.059707">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="GET /me error is never a successful zero-membership response &gt; keeps HTTP 404 as an error without granting Demo or access" time="0.0501361">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="GET /me error is never a successful zero-membership response &gt; keeps HTTP 500 as an error without granting Demo or access" time="1.0756418">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="GET /me error is never a successful zero-membership response &gt; keeps a network/CORS failure distinct, then allows explicit retry to a validated empty state" time="1.1172362">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="GET /me error is never a successful zero-membership response &gt; does not turn a malformed 200 response into empty membership or expose it" time="0.0475724">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="GET /me error is never a successful zero-membership response &gt; marks a rejected JWT as expired and never creates memberships" time="0.0457715">
+        </testcase>
+        <testcase classname="src/test/auth-deploy-integration.test.tsx" name="GET /me error is never a successful zero-membership response &gt; reports missing API configuration without making a network call or assuming zero memberships" time="0.0328647">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/auth-onboarding-readiness.test.tsx" timestamp="2026-11-07T04:11:49.236Z" hostname="vivobook" tests="12" failures="0" errors="0" skipped="0" time="2.7201174">
+        <testcase classname="src/test/auth-onboarding-readiness.test.tsx" name="existing Auth onboarding boundaries — synthetic SDK/HTTP &gt; keeps an authenticated zero-membership user on an empty state at /seller" time="0.3860018">
+        </testcase>
+        <testcase classname="src/test/auth-onboarding-readiness.test.tsx" name="existing Auth onboarding boundaries — synthetic SDK/HTTP &gt; keeps an authenticated zero-membership user on an empty state at /seller/customers" time="0.1155288">
+        </testcase>
+        <testcase classname="src/test/auth-onboarding-readiness.test.tsx" name="existing Auth onboarding boundaries — synthetic SDK/HTTP &gt; keeps an authenticated zero-membership user on an empty state at /seller/sale" time="0.1079074">
+        </testcase>
+        <testcase classname="src/test/auth-onboarding-readiness.test.tsx" name="existing Auth onboarding boundaries — synthetic SDK/HTTP &gt; keeps an authenticated zero-membership user on an empty state at /seller/debts" time="0.1127501">
+        </testcase>
+        <testcase classname="src/test/auth-onboarding-readiness.test.tsx" name="existing Auth onboarding boundaries — synthetic SDK/HTTP &gt; keeps an authenticated zero-membership user on an empty state at /seller/history" time="0.122632">
+        </testcase>
+        <testcase classname="src/test/auth-onboarding-readiness.test.tsx" name="existing Auth onboarding boundaries — synthetic SDK/HTTP &gt; keeps an authenticated zero-membership user on an empty state at /seller/summary" time="0.1144718">
+        </testcase>
+        <testcase classname="src/test/auth-onboarding-readiness.test.tsx" name="existing Auth onboarding boundaries — synthetic SDK/HTTP &gt; keeps an authenticated zero-membership user on an empty state at /seller/analytics" time="0.1041789">
+        </testcase>
+        <testcase classname="src/test/auth-onboarding-readiness.test.tsx" name="existing Auth onboarding boundaries — synthetic SDK/HTTP &gt; refetches only /me on request and unlocks only server-assigned memberships" time="0.2194491">
+        </testcase>
+        <testcase classname="src/test/auth-onboarding-readiness.test.tsx" name="existing Auth onboarding boundaries — synthetic SDK/HTTP &gt; lets a zero-membership user log out without manufacturing access" time="0.1447895">
+        </testcase>
+        <testcase classname="src/test/auth-onboarding-readiness.test.tsx" name="existing Auth onboarding boundaries — synthetic SDK/HTTP &gt; drops the empty user&apos;s scope when an existing owner signs in" time="0.1484888">
+        </testcase>
+        <testcase classname="src/test/auth-onboarding-readiness.test.tsx" name="existing Auth onboarding boundaries — synthetic SDK/HTTP &gt; describes Demo in RU/KZ and keeps financial confirmation read-only without auth or API requests" time="0.4226583">
+        </testcase>
+        <testcase classname="src/test/auth-onboarding-readiness.test.tsx" name="existing Auth onboarding boundaries — synthetic SDK/HTTP &gt; submits Login only once for synchronous duplicate submits while authentication is pending" time="0.719118">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/auth.test.tsx" timestamp="2026-11-07T04:11:49.240Z" hostname="vivobook" tests="6" failures="0" errors="0" skipped="0" time="0.2127079">
+        <testcase classname="src/test/auth.test.tsx" name="authentication identity boundaries (test auth client, no live Supabase) &gt; restores initial session and obtains its token" time="0.0326411">
+        </testcase>
+        <testcase classname="src/test/auth.test.tsx" name="authentication identity boundaries (test auth client, no live Supabase) &gt; clears cached data on user switch and invalidates old token callbacks" time="0.0057557">
+        </testcase>
+        <testcase classname="src/test/auth.test.tsx" name="authentication identity boundaries (test auth client, no live Supabase) &gt; does not clear cache for refresh of the same identity" time="0.004272">
+        </testcase>
+        <testcase classname="src/test/auth.test.tsx" name="authentication identity boundaries (test auth client, no live Supabase) &gt; logout clears data and removes the session" time="0.1018896">
+        </testcase>
+        <testcase classname="src/test/auth.test.tsx" name="authentication identity boundaries (test auth client, no live Supabase) &gt; retains session if signout fails, rather than claiming success" time="0.0622094">
+        </testcase>
+        <testcase classname="src/test/auth.test.tsx" name="authentication identity boundaries (test auth client, no live Supabase) &gt; unsubscribes on unmount" time="0.0036393">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/bindings.test.ts" timestamp="2026-11-07T04:11:49.242Z" hostname="vivobook" tests="18" failures="0" errors="0" skipped="0" time="0.0253006">
+        <testcase classname="src/test/bindings.test.ts" name="approved 193f6e5 response bindings (contract fixtures, not a database) &gt; requires a fresh token and signals reauthentication before any fetch" time="0.005018">
+        </testcase>
+        <testcase classname="src/test/bindings.test.ts" name="approved 193f6e5 response bindings (contract fixtures, not a database) &gt; reads memberships without inventing is_demo" time="0.0010231">
+        </testcase>
+        <testcase classname="src/test/bindings.test.ts" name="approved 193f6e5 response bindings (contract fixtures, not a database) &gt; rejects malformed identity" time="0.0022772">
+        </testcase>
+        <testcase classname="src/test/bindings.test.ts" name="approved 193f6e5 response bindings (contract fixtures, not a database) &gt; rejects malformed identity" time="0.000705">
+        </testcase>
+        <testcase classname="src/test/bindings.test.ts" name="approved 193f6e5 response bindings (contract fixtures, not a database) &gt; rejects malformed identity" time="0.0007115">
+        </testcase>
+        <testcase classname="src/test/bindings.test.ts" name="approved 193f6e5 response bindings (contract fixtures, not a database) &gt; rejects malformed identity" time="0.0005278">
+        </testcase>
+        <testcase classname="src/test/bindings.test.ts" name="approved 193f6e5 response bindings (contract fixtures, not a database) &gt; reads the server balance and accepts duplicate names with different IDs" time="0.0011419">
+        </testcase>
+        <testcase classname="src/test/bindings.test.ts" name="approved 193f6e5 response bindings (contract fixtures, not a database) &gt; rejects invalid balances -1" time="0.0003755">
+        </testcase>
+        <testcase classname="src/test/bindings.test.ts" name="approved 193f6e5 response bindings (contract fixtures, not a database) &gt; rejects invalid balances 1.5" time="0.00042">
+        </testcase>
+        <testcase classname="src/test/bindings.test.ts" name="approved 193f6e5 response bindings (contract fixtures, not a database) &gt; rejects invalid balances 150000" time="0.0005127">
+        </testcase>
+        <testcase classname="src/test/bindings.test.ts" name="approved 193f6e5 response bindings (contract fixtures, not a database) &gt; rejects invalid balances 9007199254740992" time="0.0003162">
+        </testcase>
+        <testcase classname="src/test/bindings.test.ts" name="approved 193f6e5 response bindings (contract fixtures, not a database) &gt; validates cursor and OpenAPI defaults" time="0.0008372">
+        </testcase>
+        <testcase classname="src/test/bindings.test.ts" name="approved 193f6e5 response bindings (contract fixtures, not a database) &gt; builds exactly CustomerCreate with optional null contact" time="0.0009832">
+        </testcase>
+        <testcase classname="src/test/bindings.test.ts" name="approved 193f6e5 response bindings (contract fixtures, not a database) &gt; keeps missing inquiries/catalog unbound and customer writes independent" time="0.001107">
+        </testcase>
+        <testcase classname="src/test/bindings.test.ts" name="approved 193f6e5 response bindings (contract fixtures, not a database) &gt; rejects a /me belonging to another identity" time="0.0004512">
+        </testcase>
+        <testcase classname="src/test/bindings.test.ts" name="approved 193f6e5 response bindings (contract fixtures, not a database) &gt; loads the private owner catalog and rejects a foreign empty response" time="0.0017088">
+        </testcase>
+        <testcase classname="src/test/bindings.test.ts" name="approved 193f6e5 response bindings (contract fixtures, not a database) &gt; rejects customer responses from a different business for GET and POST" time="0.0006372">
+        </testcase>
+        <testcase classname="src/test/bindings.test.ts" name="approved 193f6e5 response bindings (contract fixtures, not a database) &gt; sends documented URLs, query, Bearer and POST payload through the real transport" time="0.0045446">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/business-selection.test.tsx" timestamp="2026-11-07T04:11:49.245Z" hostname="vivobook" tests="6" failures="0" errors="0" skipped="0" time="0.3393676">
+        <testcase classname="src/test/business-selection.test.tsx" name="tab-local authorized business preference &gt; restores a selected membership after remount, storing only its ID" time="0.0777523">
+        </testcase>
+        <testcase classname="src/test/business-selection.test.tsx" name="tab-local authorized business preference &gt; rejects tampered/foreign IDs and ignores unauthorized selection" time="0.006803">
+        </testcase>
+        <testcase classname="src/test/business-selection.test.tsx" name="tab-local authorized business preference &gt; drops revoked and empty memberships without resurrecting them" time="0.0086891">
+        </testcase>
+        <testcase classname="src/test/business-selection.test.tsx" name="tab-local authorized business preference &gt; separates identities and API environments, even when provider is reused" time="0.0129543">
+        </testcase>
+        <testcase classname="src/test/business-selection.test.tsx" name="tab-local authorized business preference &gt; keeps working if browser storage is unavailable" time="0.0064615">
+        </testcase>
+        <testcase classname="src/test/business-selection.test.tsx" name="tab-local authorized business preference &gt; restores only after /me across full App reload and A → B → A generations" time="0.2249905">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/client.test.ts" timestamp="2026-11-07T04:11:49.247Z" hostname="vivobook" tests="20" failures="0" errors="0" skipped="0" time="0.0395304">
+        <testcase classname="src/test/client.test.ts" name="authorized HTTP transport &gt; adds a fresh token, prefix, abort signal and JSON headers" time="0.0060778">
+        </testcase>
+        <testcase classname="src/test/client.test.ts" name="authorized HTTP transport &gt; rejects unsafe path https://evil.test/path before token lookup" time="0.0024431">
+        </testcase>
+        <testcase classname="src/test/client.test.ts" name="authorized HTTP transport &gt; rejects unsafe path //evil.test before token lookup" time="0.0005241">
+        </testcase>
+        <testcase classname="src/test/client.test.ts" name="authorized HTTP transport &gt; rejects unsafe path /../../secret before token lookup" time="0.0003357">
+        </testcase>
+        <testcase classname="src/test/client.test.ts" name="authorized HTTP transport &gt; never uses fixtures as fallback when API is unavailable" time="0.0003612">
+        </testcase>
+        <testcase classname="src/test/client.test.ts" name="authorized HTTP transport &gt; handles HTTP 401 without exposing response text" time="0.0009291">
+        </testcase>
+        <testcase classname="src/test/client.test.ts" name="authorized HTTP transport &gt; handles HTTP 403 without exposing response text" time="0.0009379">
+        </testcase>
+        <testcase classname="src/test/client.test.ts" name="authorized HTTP transport &gt; handles HTTP 404 without exposing response text" time="0.0004825">
+        </testcase>
+        <testcase classname="src/test/client.test.ts" name="authorized HTTP transport &gt; handles HTTP 500 without exposing response text" time="0.0005608">
+        </testcase>
+        <testcase classname="src/test/client.test.ts" name="authorized HTTP transport &gt; distinguishes aborted requests and network failure" time="0.0010806">
+        </testcase>
+        <testcase classname="src/test/client.test.ts" name="authorized HTTP transport &gt; rejects malformed successful JSON" time="0.0005132">
+        </testcase>
+        <testcase classname="src/test/client.test.ts" name="contract safety and demo isolation &gt; does not send unconfirmed customer writes" time="0.0006544">
+        </testcase>
+        <testcase classname="src/test/client.test.ts" name="contract safety and demo isolation &gt; demo cannot write or return another business data" time="0.0008054">
+        </testcase>
+        <testcase classname="src/test/client.test.ts" name="contract safety and demo isolation &gt; clears private cache and cancels in-flight queries" time="0.0040273">
+        </testcase>
+        <testcase classname="src/test/client.test.ts" name="contract safety and demo isolation &gt; localizes HTTP 401" time="0.0002783">
+        </testcase>
+        <testcase classname="src/test/client.test.ts" name="contract safety and demo isolation &gt; localizes HTTP 403" time="0.0001743">
+        </testcase>
+        <testcase classname="src/test/client.test.ts" name="contract safety and demo isolation &gt; localizes HTTP 404" time="0.0002126">
+        </testcase>
+        <testcase classname="src/test/client.test.ts" name="contract safety and demo isolation &gt; localizes HTTP 500" time="0.0001276">
+        </testcase>
+        <testcase classname="src/test/client.test.ts" name="integer tiyn formatting &gt; formats whole and fractional KZT without losing tiyn" time="0.0165584">
+        </testcase>
+        <testcase classname="src/test/client.test.ts" name="integer tiyn formatting &gt; rejects fractional or unsafe minor units" time="0.0006167">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/customer-ids-contract.test.ts" timestamp="2026-11-07T04:11:49.251Z" hostname="vivobook" tests="9" failures="0" errors="0" skipped="0" time="0.0149178">
+        <testcase classname="src/test/customer-ids-contract.test.ts" name="PR61/f6b3a9 customer ids contract (synthetic responses only) &gt; is unavailable by default and when disabled" time="0.0022227">
+        </testcase>
+        <testcase classname="src/test/customer-ids-contract.test.ts" name="PR61/f6b3a9 customer ids contract (synthetic responses only) &gt; uses repeated ids, Bearer and AbortSignal, preserving the server balance" time="0.0058988">
+        </testcase>
+        <testcase classname="src/test/customer-ids-contract.test.ts" name="PR61/f6b3a9 customer ids contract (synthetic responses only) &gt; does not send an empty batch or an oversized/invalid batch" time="0.0019946">
+        </testcase>
+        <testcase classname="src/test/customer-ids-contract.test.ts" name="PR61/f6b3a9 customer ids contract (synthetic responses only) &gt; accepts missing ids without inventing a name or a balance" time="0.0006892">
+        </testcase>
+        <testcase classname="src/test/customer-ids-contract.test.ts" name="PR61/f6b3a9 customer ids contract (synthetic responses only) &gt; rejects foreign/unrequested/duplicate/paginated/invalid results 0" time="0.0006409">
+        </testcase>
+        <testcase classname="src/test/customer-ids-contract.test.ts" name="PR61/f6b3a9 customer ids contract (synthetic responses only) &gt; rejects foreign/unrequested/duplicate/paginated/invalid results 1" time="0.0004732">
+        </testcase>
+        <testcase classname="src/test/customer-ids-contract.test.ts" name="PR61/f6b3a9 customer ids contract (synthetic responses only) &gt; rejects foreign/unrequested/duplicate/paginated/invalid results 2" time="0.0004836">
+        </testcase>
+        <testcase classname="src/test/customer-ids-contract.test.ts" name="PR61/f6b3a9 customer ids contract (synthetic responses only) &gt; rejects foreign/unrequested/duplicate/paginated/invalid results 3" time="0.0004596">
+        </testcase>
+        <testcase classname="src/test/customer-ids-contract.test.ts" name="PR61/f6b3a9 customer ids contract (synthetic responses only) &gt; rejects foreign/unrequested/duplicate/paginated/invalid results 4" time="0.0005797">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/customer-recovery-coordinator.test.tsx" timestamp="2026-11-07T04:11:49.252Z" hostname="vivobook" tests="37" failures="0" errors="0" skipped="0" time="1.8888436">
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; persists only a new random key and body hash before POST, then clears on confirmed success" time="0.1232353">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; blocks a synchronous double submit before hashing or the first network response" time="0.0873723">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; coordinates simultaneous CustomerPicker and Customers hook instances in the same scope" time="0.0786466">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; shares completion status without selecting or clearing another mounted form&apos;s customer" time="0.0804994">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; separate tab coordinators claim one durable key with same body even before storage events arrive" time="0.0756475">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; separate tab coordinators claim one durable key with different bodies even before storage events arrive" time="0.0940677">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; keeps an unknown intent after not_observed and retries only the original key and exact body" time="0.0136341">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; does not assign a new key or send a changed body after an unknown result" time="0.0052727">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; recovers a simulated lost acknowledgement after commit using GET without another POST" time="0.0041294">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; does not bypass 409 by making a fresh key" time="0.0052241">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; treats a confirmed initial POST 401 rejection separately from unknown" time="0.0054106">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; treats a confirmed initial POST 404 rejection separately from unknown" time="0.0038031">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; treats a confirmed initial POST 422 rejection separately from unknown" time="0.0056676">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; does not clear an earlier unknown intent when retry/lookup fails with 404" time="0.0079153">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; does not clear an earlier unknown intent when retry/lookup fails with 422" time="0.0053814">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; does not clear an earlier unknown intent when retry/lookup fails with 503" time="0.0052455">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; reload checks the saved key, and not_observed leaves it unresolved without automatically posting" time="0.0837407">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; reload recovers a completed receipt and clears only that saved intent without a POST" time="0.0748028">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; K2 remains recoverable after late K1 success and a full hook remount" time="0.2335604">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; leaves an unknown-origin legacy marker untouched and sends no GET or POST to the configured server" time="0.002454">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; does not transfer a pending receipt to a different API origin" time="0.0022883">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; a storage event replacing the key prevents a late 201 from clearing another tab&apos;s intent" time="0.0736277">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; a storage event replacing the bodyHash prevents a late 201 from clearing another tab&apos;s intent" time="0.0796841">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; an unmounted form&apos;s late 201 neither clears its unresolved marker nor invalidates a new UI" time="0.1570188">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; an external removeItem is not confirmation and cannot unlock a fresh key" time="0.0073674">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; an external clear is not confirmation and cannot unlock a fresh key" time="0.0055063">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; rejects a malformed cross-tab marker without deleting it or sending a new request" time="0.0050522">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; A → B → A with a new session epoch ignores the old A response and retains its recoverable marker" time="0.1580806">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; logout during POST hides all late data and preserves the original account&apos;s recovery marker" time="0.0810334">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; does not start a request when the session changes while preparing its body hash" time="0.0790962">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; a request queued for another tab&apos;s storage lock cannot write after logout" time="0.0032846">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; business change isolates the form, and a foreign-business completion never becomes success" time="0.0772697">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; a completed GET for another business cannot clear the current intent or select a customer" time="0.0770075">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; fails closed before POST when Web Locks are unavailable" time="0.003702">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; does not POST when the recovery marker cannot be persisted" time="0.004489">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; turns a hanging POST into unknown at the deadline without an automatic retry" time="0.0710837">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-coordinator.test.tsx" name="customer recovery coordinator — synthetic gateway, no server idempotency claim &gt; a hanging lookup stops checking at the deadline and preserves the unresolved key" time="0.0034947">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/customer-recovery-forms.test.tsx" timestamp="2026-11-07T04:11:49.260Z" hostname="vivobook" tests="2" failures="0" errors="0" skipped="0" time="0.4844329">
+        <testcase classname="src/test/customer-recovery-forms.test.tsx" name="real customer forms share recovery without inheriting another form&apos;s completion &gt; unmounting the submitting form cancels its ownership even while the parent observer stays mounted" time="0.2732235">
+        </testcase>
+        <testcase classname="src/test/customer-recovery-forms.test.tsx" name="real customer forms share recovery without inheriting another form&apos;s completion &gt; completing form A calls only A and preserves form B&apos;s distinct fields and shared draft through B remount" time="0.2092074">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/dashboard-demo.test.tsx" timestamp="2026-11-07T04:11:49.261Z" hostname="vivobook" tests="3" failures="0" errors="0" skipped="0" time="2.7453337">
+        <testcase classname="src/test/dashboard-demo.test.tsx" name="cabinet teaching snapshot &gt; shows analytics&apos; last day, all-date debt and three named examples in ru without HTTP" time="0.8276081">
+        </testcase>
+        <testcase classname="src/test/dashboard-demo.test.tsx" name="cabinet teaching snapshot &gt; shows analytics&apos; last day, all-date debt and three named examples in kk without HTTP" time="0.7637083">
+        </testcase>
+        <testcase classname="src/test/dashboard-demo.test.tsx" name="cabinet teaching snapshot &gt; does not substitute demo amounts when a live overview fails" time="1.1504967">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/debounce.test.ts" timestamp="2026-11-07T04:11:49.262Z" hostname="vivobook" tests="2" failures="0" errors="0" skipped="0" time="0.0281065">
+        <testcase classname="src/test/debounce.test.ts" name="customer search debounce &gt; settles only the last input after 250 ms" time="0.022958">
+        </testcase>
+        <testcase classname="src/test/debounce.test.ts" name="customer search debounce &gt; cancels pending work on unmount" time="0.0025742">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/errors.test.ts" timestamp="2026-11-07T04:11:49.263Z" hostname="vivobook" tests="8" failures="0" errors="0" skipped="0" time="0.0113065">
+        <testcase classname="src/test/errors.test.ts" name="published error envelope (approved contract, not a live response) &gt; propagates validated metadata through the shared HTTP transport" time="0.0063319">
+        </testcase>
+        <testcase classname="src/test/errors.test.ts" name="published error envelope (approved contract, not a live response) &gt; reads the captain&apos;s checked-in example and keeps no raw server message" time="0.0016108">
+        </testcase>
+        <testcase classname="src/test/errors.test.ts" name="published error envelope (approved contract, not a live response) &gt; retains validated field codes in a synthetic validation error" time="0.0006223">
+        </testcase>
+        <testcase classname="src/test/errors.test.ts" name="published error envelope (approved contract, not a live response) &gt; uses a valid request header if the JSON response is absent" time="0.0003036">
+        </testcase>
+        <testcase classname="src/test/errors.test.ts" name="published error envelope (approved contract, not a live response) &gt; does not expose arbitrary request IDs, fields or malformed codes" time="0.0003973">
+        </testcase>
+        <testcase classname="src/test/errors.test.ts" name="published error envelope (approved contract, not a live response) &gt; localizes HTTP 409" time="0.0002514">
+        </testcase>
+        <testcase classname="src/test/errors.test.ts" name="published error envelope (approved contract, not a live response) &gt; localizes HTTP 422" time="0.000152">
+        </testcase>
+        <testcase classname="src/test/errors.test.ts" name="published error envelope (approved contract, not a live response) &gt; localizes HTTP 429" time="0.000117">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/home-purpose.test.tsx" timestamp="2026-11-07T04:11:49.264Z" hostname="vivobook" tests="4" failures="0" errors="0" skipped="0" time="0.2344087">
+        <testcase classname="src/test/home-purpose.test.tsx" name="Главная: цель продукта &gt; names the product in the hero, with the cabinet first and the shop search second" time="0.1355194">
+        </testcase>
+        <testcase classname="src/test/home-purpose.test.tsx" name="Главная: цель продукта &gt; explains the flow in three ordered steps without new figures" time="0.0312049">
+        </testcase>
+        <testcase classname="src/test/home-purpose.test.tsx" name="Главная: цель продукта &gt; switches the hero and the steps to Kazakh" time="0.0451014">
+        </testcase>
+        <testcase classname="src/test/home-purpose.test.tsx" name="Главная: цель продукта &gt; keeps Mal bazar compact: concept mark and links, no poster on the home page" time="0.0205073">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/inquiry-transport.test.tsx" timestamp="2026-11-07T04:11:49.265Z" hostname="vivobook" tests="8" failures="0" errors="0" skipped="0" time="0.2154522">
+        <testcase classname="src/test/inquiry-transport.test.tsx" name="rejects an invalid success receipt without claiming rejection of the POST: {&quot;id&quot;:&quot;not-a-uuid&quot;,&quot;created_at&quot;:&quot;2026-10-17T08:00:00Z&quot;}" time="0.0085829">
+        </testcase>
+        <testcase classname="src/test/inquiry-transport.test.tsx" name="rejects an invalid success receipt without claiming rejection of the POST: {&quot;id&quot;:&quot;20000000-0000-4000-8000-000000000001&quot;,&quot;created_at&quot;:&quot;tomorrow&quot;}" time="0.0012562">
+        </testcase>
+        <testcase classname="src/test/inquiry-transport.test.tsx" name="rejects an invalid success receipt without claiming rejection of the POST: {&quot;id&quot;:&quot;20000000-0000-4000-8000-000000000001&quot;,&quot;created_at&quot;:&quot;2026-10-17T08:00:00&quot;}" time="0.0009505">
+        </testcase>
+        <testcase classname="src/test/inquiry-transport.test.tsx" name="rejects an invalid success receipt without claiming rejection of the POST: {&quot;id&quot;:&quot;20000000-0000-4000-8000-000000000001&quot;,&quot;created_at&quot;:&quot;2026-99-17T08:00:00Z&quot;}" time="0.0007066">
+        </testcase>
+        <testcase classname="src/test/inquiry-transport.test.tsx" name="rejects an invalid success receipt without claiming rejection of the POST: null" time="0.0006948">
+        </testcase>
+        <testcase classname="src/test/inquiry-transport.test.tsx" name="rejects an invalid success receipt without claiming rejection of the POST: undefined" time="0.0008806">
+        </testcase>
+        <testcase classname="src/test/inquiry-transport.test.tsx" name="accepts an API receipt, clears its deadline and sends no seller credentials" time="0.0045962">
+        </testcase>
+        <testcase classname="src/test/inquiry-transport.test.tsx" name="deadline unlocks explicit retry while preserving the exact request after unknown outcome" time="0.1953307">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/inquiry.test.tsx" timestamp="2026-11-07T04:11:49.268Z" hostname="vivobook" tests="14" failures="0" errors="0" skipped="0" time="11.0892078">
+        <testcase classname="src/test/inquiry.test.tsx" name="public shop inquiry form &gt; validates every contract-required field and accepts free-form contacts" time="0.9677869">
+        </testcase>
+        <testcase classname="src/test/inquiry.test.tsx" name="public shop inquiry form &gt; locks duplicate submits and retries an uncertain result with the same request" time="0.8466428">
+        </testcase>
+        <testcase classname="src/test/inquiry.test.tsx" name="public shop inquiry form &gt; keeps entered values editable after a definitive API rejection" time="0.7584267">
+        </testcase>
+        <testcase classname="src/test/inquiry.test.tsx" name="public shop inquiry form &gt; shows Kazakh labels when the shared language is switched" time="0.0904422">
+        </testcase>
+        <testcase classname="src/test/inquiry.test.tsx" name="public shop inquiry form &gt; retains the original intent after unknown then 400; only a receipt unlocks it" time="0.9056822">
+        </testcase>
+        <testcase classname="src/test/inquiry.test.tsx" name="public shop inquiry form &gt; retains the original intent after unknown then 401; only a receipt unlocks it" time="0.8833453">
+        </testcase>
+        <testcase classname="src/test/inquiry.test.tsx" name="public shop inquiry form &gt; retains the original intent after unknown then 403; only a receipt unlocks it" time="0.8624279">
+        </testcase>
+        <testcase classname="src/test/inquiry.test.tsx" name="public shop inquiry form &gt; retains the original intent after unknown then 404; only a receipt unlocks it" time="0.8986275">
+        </testcase>
+        <testcase classname="src/test/inquiry.test.tsx" name="public shop inquiry form &gt; retains the original intent after unknown then 409; only a receipt unlocks it" time="0.8944557">
+        </testcase>
+        <testcase classname="src/test/inquiry.test.tsx" name="public shop inquiry form &gt; retains the original intent after unknown then 422; only a receipt unlocks it" time="0.8798683">
+        </testcase>
+        <testcase classname="src/test/inquiry.test.tsx" name="public shop inquiry form &gt; retains the original intent after unknown then 429; only a receipt unlocks it" time="0.9014781">
+        </testcase>
+        <testcase classname="src/test/inquiry.test.tsx" name="public shop inquiry form &gt; isolates the new shop from an old request&apos;s late resolve, without relying on a parent key" time="1.0013688">
+        </testcase>
+        <testcase classname="src/test/inquiry.test.tsx" name="public shop inquiry form &gt; isolates the new shop from an old request&apos;s late reject, without relying on a parent key" time="1.0612905">
+        </testcase>
+        <testcase classname="src/test/inquiry.test.tsx" name="public shop inquiry form &gt; validates Unicode code points like Pydantic, including upper limits" time="0.1347743">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/ios-compatibility.test.tsx" timestamp="2026-11-07T04:11:49.271Z" hostname="vivobook" tests="4" failures="0" errors="0" skipped="0" time="0.1530581">
+        <testcase classname="src/test/ios-compatibility.test.tsx" name="keeps the menu usable without native dialog methods and removes its backdrop on close" time="0.088708">
+        </testcase>
+        <testcase classname="src/test/ios-compatibility.test.tsx" name="uses the emitted MP4 type for the file instead of a pre-start MIME hint" time="0.0303432">
+        </testcase>
+        <testcase classname="src/test/ios-compatibility.test.tsx" name="rejects unaccepted emitted types instead of relabeling bytes as WebM" time="0.0127916">
+        </testcase>
+        <testcase classname="src/test/ios-compatibility.test.tsx" name="can record after permission was denied and then explicitly allowed" time="0.0198956">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/ledger-reading.test.tsx" timestamp="2026-11-07T04:11:49.272Z" hostname="vivobook" tests="23" failures="0" errors="0" skipped="0" time="1.6869092">
+        <testcase classname="src/test/ledger-reading.test.tsx" name="history request states &gt; announces initial loading and shows empty only after a successful response" time="0.156828">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="history request states &gt; explains a successful empty history in Kazakh" time="0.0367717">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="history request states &gt; keeps an initial failure separate from empty and retries the read" time="0.0783279">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="history request states &gt; retains rows and disables the pagination action while the next page is pending" time="0.1022235">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="history request states &gt; retries a failed next page with the same cursor without refetching or hiding the first" time="0.0703727">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="history request states &gt; does not call a disabled demo query an empty API history" time="0.0073722">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="history request states &gt; hides cached rows and names when the business changes" time="0.0691669">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="history request states &gt; hides cached rows and names when the user changes" time="0.0635866">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="history request states &gt; keeps server amounts visible if customer names fail to load" time="0.0318307">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="history request states &gt; shows loading instead of a cached empty result during refetch" time="0.0546541">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="history request states &gt; ignores a late name response after the business changes" time="0.0563476">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="history request states &gt; ignores a late name response after the user changes" time="0.0629446">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="debt amounts while customer names are unavailable &gt; keeps server debt rows and payment navigation on /seller/debts when names fail" time="0.0628582">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="debt amounts while customer names are unavailable &gt; keeps server debt rows and payment navigation on /seller/debts?customer_id=customer-51 when names fail" time="0.0451903">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="customer outside the first directory page &gt; resolves the name on direct opening /seller/debts with an empty cache" time="0.0806647">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="customer outside the first directory page &gt; resolves the name on direct opening /seller/debts?customer_id=customer-51 with an empty cache" time="0.0475355">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="customer outside the first directory page &gt; resolves the name on direct opening /seller/history with an empty cache" time="0.0633779">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="customer outside the first directory page &gt; ignores a late ids response after business changes" time="0.0491176">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="customer outside the first directory page &gt; ignores a late ids response after user changes" time="0.0314575">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="customer outside the first directory page &gt; requests more than 100 unique row/filter ids in bounded batches" time="0.4176736">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="customer outside the first directory page &gt; does not fetch an empty batch and resolves a filter even without rows" time="0.0426092">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="customer outside the first directory page &gt; preserves server amounts when ids lookup is missing" time="0.0201662">
+        </testcase>
+        <testcase classname="src/test/ledger-reading.test.tsx" name="customer outside the first directory page &gt; preserves server amounts when ids lookup is error" time="0.0320826">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/ledger.test.tsx" timestamp="2026-11-07T04:11:49.276Z" hostname="vivobook" tests="8" failures="0" errors="0" skipped="0" time="0.0363263">
+        <testcase classname="src/test/ledger.test.tsx" name="ledger transport with stubbed API (not live money) &gt; parses decimal tenge without rounding or accepting exponent/negative/blank" time="0.0023793">
+        </testcase>
+        <testcase classname="src/test/ledger.test.tsx" name="ledger transport with stubbed API (not live money) &gt; rejects malformed AI values" time="0.0010711">
+        </testcase>
+        <testcase classname="src/test/ledger.test.tsx" name="ledger transport with stubbed API (not live money) &gt; retains exact body/key on unknown result" time="0.01869">
+        </testcase>
+        <testcase classname="src/test/ledger.test.tsx" name="ledger transport with stubbed API (not live money) &gt; retains exact body/key on unknown result" time="0.0022896">
+        </testcase>
+        <testcase classname="src/test/ledger.test.tsx" name="ledger transport with stubbed API (not live money) &gt; retains exact body/key on unknown result" time="0.0022107">
+        </testcase>
+        <testcase classname="src/test/ledger.test.tsx" name="ledger transport with stubbed API (not live money) &gt; keeps pending per business and drops it at a different identity runtime" time="0.0050391">
+        </testcase>
+        <testcase classname="src/test/ledger.test.tsx" name="ledger transport with stubbed API (not live money) &gt; blocks duplicate click while in-flight" time="0.0015687">
+        </testcase>
+        <testcase classname="src/test/ledger.test.tsx" name="ledger transport with stubbed API (not live money) &gt; rejects a success response from another business and retains the attempt" time="0.0014405">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/login-errors.test.ts" timestamp="2026-11-07T04:11:49.279Z" hostname="vivobook" tests="12" failures="0" errors="0" skipped="0" time="0.0168634">
+        <testcase classname="src/test/login-errors.test.ts" name="classifies safe login feedback" time="0.0023678">
+        </testcase>
+        <testcase classname="src/test/login-errors.test.ts" name="classifies safe login feedback" time="0.0003299">
+        </testcase>
+        <testcase classname="src/test/login-errors.test.ts" name="classifies safe login feedback" time="0.0003651">
+        </testcase>
+        <testcase classname="src/test/login-errors.test.ts" name="classifies safe login feedback" time="0.0002909">
+        </testcase>
+        <testcase classname="src/test/login-errors.test.ts" name="classifies safe login feedback" time="0.0002692">
+        </testcase>
+        <testcase classname="src/test/login-errors.test.ts" name="classifies safe login feedback" time="0.000138">
+        </testcase>
+        <testcase classname="src/test/login-errors.test.ts" name="classifies safe login feedback" time="0.0000999">
+        </testcase>
+        <testcase classname="src/test/login-errors.test.ts" name="classifies safe login feedback" time="0.000104">
+        </testcase>
+        <testcase classname="src/test/login-errors.test.ts" name="does not treat a successful HTML response as healthy API" time="0.0038282">
+        </testcase>
+        <testcase classname="src/test/login-errors.test.ts" name="checks liveness without sending session credentials" time="0.0029602">
+        </testcase>
+        <testcase classname="src/test/login-errors.test.ts" name="can retry after network failure and handles missing configuration" time="0.000842">
+        </testcase>
+        <testcase classname="src/test/login-errors.test.ts" name="bounds a hanging health request and permits a fresh retry" time="0.003883">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/mal-bazar.test.tsx" timestamp="2026-11-07T04:11:49.283Z" hostname="vivobook" tests="4" failures="0" errors="0" skipped="0" time="3.0748459">
+        <testcase classname="src/test/mal-bazar.test.tsx" name="Мал базар &gt; has its own concept page beside the venues, without venue or shop requests" time="0.4672053">
+        </testcase>
+        <testcase classname="src/test/mal-bazar.test.tsx" name="Мал базар &gt; explains what works and shows no listings, stock or prices" time="0.0524386">
+        </testcase>
+        <testcase classname="src/test/mal-bazar.test.tsx" name="Мал базар &gt; keeps the poster when the concept model descriptor cannot be loaded" time="0.0305495">
+        </testcase>
+        <testcase classname="src/test/mal-bazar.test.tsx" name="Мал базар &gt; links the home section to the page and the app, with the concept mark" time="0.0130245">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/microphone-acceptance.test.tsx" timestamp="2026-11-07T04:11:49.284Z" hostname="vivobook" tests="22" failures="0" errors="0" skipped="0" time="0.3902396">
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; does not ask permission or emit a file before an explicit user action" time="0.0385888">
+        </testcase>
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; keeps recording and file selection disabled while the parent is busy" time="0.0597484">
+        </testcase>
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; selects the first supported MIME among [&quot;audio/webm;codecs=opus&quot;,&quot;audio/mp4&quot;,&quot;audio/ogg;codecs=opus&quot;] and emits only the stopped recording" time="0.0275988">
+        </testcase>
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; selects the first supported MIME among [&quot;audio/mp4&quot;,&quot;audio/ogg;codecs=opus&quot;] and emits only the stopped recording" time="0.0187297">
+        </testcase>
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; selects the first supported MIME among [&quot;audio/ogg;codecs=opus&quot;] and emits only the stopped recording" time="0.0287752">
+        </testcase>
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; falls back to file input when no recorder MIME is supported" time="0.0174922">
+        </testcase>
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; falls back without a permission request when MediaRecorder is absent" time="0.0122166">
+        </testcase>
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; falls back when mediaDevices is unavailable, as in an unsupported/insecure context" time="0.0124397">
+        </testcase>
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; keeps file fallback after permission/device failure NotAllowedError" time="0.0136772">
+        </testcase>
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; keeps file fallback after permission/device failure NotFoundError" time="0.0115926">
+        </testcase>
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; keeps file fallback after permission/device failure NotReadableError" time="0.0212082">
+        </testcase>
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; does not request permission twice while the first permission prompt is pending" time="0.0112504">
+        </testcase>
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; releases a late permission stream after unmount without starting or emitting" time="0.0092223">
+        </testcase>
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; stops at 30 seconds and releases tracks without emitting before the stop event" time="0.0137175">
+        </testcase>
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; cancels the duration timer after an explicit stop" time="0.0119786">
+        </testcase>
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; cleans up active recorder, tracks and timer on unmount and suppresses late callbacks" time="0.0097733">
+        </testcase>
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; accepts an uploaded audio file of 8388607 bytes without starting capture" time="0.0095962">
+        </testcase>
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; accepts an uploaded audio file of 8388608 bytes without starting capture" time="0.0076783">
+        </testcase>
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; rejects an uploaded audio file one byte above 8 MiB without a callback" time="0.0153424">
+        </testcase>
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; releases the granted stream if recorder constructor fails" time="0.0205795">
+        </testcase>
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; releases the granted stream if recorder start fails" time="0.0084036">
+        </testcase>
+        <testcase classname="src/test/microphone-acceptance.test.tsx" name="microphone acceptance: real AudioInput with synthetic browser boundaries &gt; keeps the permission-error fallback readable in Kazakh" time="0.008676">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/microphone-known-gaps.test.tsx" timestamp="2026-11-07T04:11:49.293Z" hostname="vivobook" tests="5" failures="0" errors="0" skipped="0" time="0.1743801">
+        <testcase classname="src/test/microphone-known-gaps.test.tsx" name="microphone safety regressions — ordinary assertions &gt; MIC-01: must not start a late permission stream after the parent becomes disabled" time="0.0959476">
+        </testcase>
+        <testcase classname="src/test/microphone-known-gaps.test.tsx" name="microphone safety regressions — ordinary assertions &gt; MIC-02: becoming disabled during capture must release tracks and discard the clip" time="0.0141241">
+        </testcase>
+        <testcase classname="src/test/microphone-known-gaps.test.tsx" name="microphone safety regressions — ordinary assertions &gt; MIC-05a: must reject a recorded clip larger than 8 MiB before onFile" time="0.0187398">
+        </testcase>
+        <testcase classname="src/test/microphone-known-gaps.test.tsx" name="microphone safety regressions — ordinary assertions &gt; MIC-05b: must not forward an empty recording as an audio file" time="0.0246573">
+        </testcase>
+        <testcase classname="src/test/microphone-known-gaps.test.tsx" name="microphone safety regressions — ordinary assertions &gt; MIC-04: recorder error must release microphone tracks and duration timer" time="0.0194024">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/owner-customer-edit.test.tsx" timestamp="2026-11-07T04:11:49.296Z" hostname="vivobook" tests="13" failures="0" errors="0" skipped="0" time="2.4181051">
+        <testcase classname="src/test/owner-customer-edit.test.tsx" name="owner onboarding — explicit writes and membership confirmation &gt; does not unlock access from POST alone; /me must independently confirm membership" time="0.4290473">
+        </testcase>
+        <testcase classname="src/test/owner-customer-edit.test.tsx" name="owner onboarding — explicit writes and membership confirmation &gt; guards duplicate submits; lost POST can recover through GET without posting again" time="0.2205371">
+        </testcase>
+        <testcase classname="src/test/owner-customer-edit.test.tsx" name="owner onboarding — explicit writes and membership confirmation &gt; not_observed never triggers automatic retry; explicit retry retains the same key and payload" time="0.2042724">
+        </testcase>
+        <testcase classname="src/test/owner-customer-edit.test.tsx" name="owner onboarding — explicit writes and membership confirmation &gt; reload preserves only the opaque intent and does not POST or recover without user action" time="0.0778664">
+        </testcase>
+        <testcase classname="src/test/owner-customer-edit.test.tsx" name="owner onboarding — explicit writes and membership confirmation &gt; late A response after A→B→A cannot unlock the newer session or erase its intent" time="0.1330038">
+        </testcase>
+        <testcase classname="src/test/owner-customer-edit.test.tsx" name="owner onboarding — explicit writes and membership confirmation &gt; counts Kazakh letters and non-BMP characters as Unicode code points at the 200 limit" time="0.0642567">
+        </testcase>
+        <testcase classname="src/test/owner-customer-edit.test.tsx" name="customer edit — compare-and-set and ambiguous response safety &gt; sends the original snapshot and normalized changes, blocks duplicate clicks, then refetches" time="0.2313722">
+        </testcase>
+        <testcase classname="src/test/owner-customer-edit.test.tsx" name="customer edit — compare-and-set and ambiguous response safety &gt; 409 preserves user changes, blocks overwrite, and hides raw server text" time="0.1710624">
+        </testcase>
+        <testcase classname="src/test/owner-customer-edit.test.tsx" name="customer edit — compare-and-set and ambiguous response safety &gt; lost PATCH response freezes fields and retries only the same expected/changes body" time="0.1700693">
+        </testcase>
+        <testcase classname="src/test/owner-customer-edit.test.tsx" name="customer edit — compare-and-set and ambiguous response safety &gt; rejects a successful response with foreign identity or unsaved fields: 10000000-0000-4000-8000-000000000003" time="0.1680991">
+        </testcase>
+        <testcase classname="src/test/owner-customer-edit.test.tsx" name="customer edit — compare-and-set and ambiguous response safety &gt; rejects a successful response with foreign identity or unsaved fields: 10000000-0000-4000-8000-000000000001" time="0.1519983">
+        </testcase>
+        <testcase classname="src/test/owner-customer-edit.test.tsx" name="customer edit — compare-and-set and ambiguous response safety &gt; late edit response after an account switch cannot replace the newer owner&apos;s list" time="0.2596759">
+        </testcase>
+        <testcase classname="src/test/owner-customer-edit.test.tsx" name="customer edit — compare-and-set and ambiguous response safety &gt; customer editor accepts 200 Unicode code points and rejects 201 without PATCH" time="0.1341304">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/qa-auth-regression.test.tsx" timestamp="2026-11-07T04:11:49.302Z" hostname="vivobook" tests="18" failures="0" errors="0" skipped="0" time="4.1714918">
+        <testcase classname="src/test/qa-auth-regression.test.tsx" name="QA auth and isolation — mock transport through production App &gt; signs in with the mock Supabase client and loads memberships using Bearer" time="0.9432372">
+        </testcase>
+        <testcase classname="src/test/qa-auth-regression.test.tsx" name="QA auth and isolation — mock transport through production App &gt; keeps failed login on the login screen without enabling Demo" time="0.7847068">
+        </testcase>
+        <testcase classname="src/test/qa-auth-regression.test.tsx" name="QA auth and isolation — mock transport through production App &gt; protects /seller with no session" time="0.0366503">
+        </testcase>
+        <testcase classname="src/test/qa-auth-regression.test.tsx" name="QA auth and isolation — mock transport through production App &gt; protects /seller/customers with no session" time="0.0296879">
+        </testcase>
+        <testcase classname="src/test/qa-auth-regression.test.tsx" name="QA auth and isolation — mock transport through production App &gt; protects /seller/inquiries with no session" time="0.0273945">
+        </testcase>
+        <testcase classname="src/test/qa-auth-regression.test.tsx" name="QA auth and isolation — mock transport through production App &gt; protects /seller/catalog with no session" time="0.0194975">
+        </testcase>
+        <testcase classname="src/test/qa-auth-regression.test.tsx" name="QA auth and isolation — mock transport through production App &gt; protects /seller/sale with no session" time="0.0265998">
+        </testcase>
+        <testcase classname="src/test/qa-auth-regression.test.tsx" name="QA auth and isolation — mock transport through production App &gt; protects /seller/debts with no session" time="0.0237143">
+        </testcase>
+        <testcase classname="src/test/qa-auth-regression.test.tsx" name="QA auth and isolation — mock transport through production App &gt; protects /seller/history with no session" time="0.0248586">
+        </testcase>
+        <testcase classname="src/test/qa-auth-regression.test.tsx" name="QA auth and isolation — mock transport through production App &gt; protects /seller/summary with no session" time="0.0284744">
+        </testcase>
+        <testcase classname="src/test/qa-auth-regression.test.tsx" name="QA auth and isolation — mock transport through production App &gt; restores INITIAL_SESSION and ignores a foreign business query parameter" time="0.0842955">
+        </testcase>
+        <testcase classname="src/test/qa-auth-regression.test.tsx" name="QA auth and isolation — mock transport through production App &gt; rejects a missing JWT before HTTP and enters reauthentication" time="0.0270358">
+        </testcase>
+        <testcase classname="src/test/qa-auth-regression.test.tsx" name="QA auth and isolation — mock transport through production App &gt; clears cached customers and private drafts on logout then account B" time="0.7523615">
+        </testcase>
+        <testcase classname="src/test/qa-auth-regression.test.tsx" name="QA auth and isolation — mock transport through production App &gt; drops a late successful A response after switching to B even if transport ignores abort" time="0.1526756">
+        </testcase>
+        <testcase classname="src/test/qa-auth-regression.test.tsx" name="QA auth and isolation — mock transport through production App &gt; does not expire B when a pending A request returns 401" time="0.2200493">
+        </testcase>
+        <testcase classname="src/test/qa-auth-regression.test.tsx" name="QA auth and isolation — mock transport through production App &gt; uses separate business query keys and restores only that business&apos;s draft" time="0.8248207">
+        </testcase>
+        <testcase classname="src/test/qa-auth-regression.test.tsx" name="QA auth and isolation — mock transport through production App &gt; ignores direct foreign selection and removes a revoked selected membership" time="0.107338">
+        </testcase>
+        <testcase classname="src/test/qa-auth-regression.test.tsx" name="document title &gt; names the cabinet only on login and seller routes" time="0.0554711">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/qa-contract-regression.test.ts" timestamp="2026-11-07T04:11:49.310Z" hostname="vivobook" tests="9" failures="0" errors="0" skipped="0" time="0.032313">
+        <testcase classname="src/test/qa-contract-regression.test.ts" name="QA accepted OpenAPI snapshot — static contract, not live backend &gt; requires Bearer for every published private operation" time="0.0059709">
+        </testcase>
+        <testcase classname="src/test/qa-contract-regression.test.ts" name="QA accepted OpenAPI snapshot — static contract, not live backend &gt; resolves every local reference and rejects external schema dependencies" time="0.0114093">
+        </testcase>
+        <testcase classname="src/test/qa-contract-regression.test.ts" name="QA accepted OpenAPI snapshot — static contract, not live backend &gt; pins UUID path parameters and customer pagination limits to the accepted schema" time="0.0009269">
+        </testcase>
+        <testcase classname="src/test/qa-contract-regression.test.ts" name="QA accepted OpenAPI snapshot — static contract, not live backend &gt; preserves nullable contact, optional note and server integer balance" time="0.0008987">
+        </testcase>
+        <testcase classname="src/test/qa-contract-regression.test.ts" name="QA accepted OpenAPI snapshot — static contract, not live backend &gt; money fields stay integer minor units, including nullable and signed deltas" time="0.0014018">
+        </testcase>
+        <testcase classname="src/test/qa-contract-regression.test.ts" name="QA accepted OpenAPI snapshot — static contract, not live backend &gt; documented errors reference ErrorResponse; robustness-only statuses are not invented contract responses" time="0.0007651">
+        </testcase>
+        <testcase classname="src/test/qa-contract-regression.test.ts" name="QA accepted OpenAPI snapshot — static contract, not live backend &gt; every enabled gateway request maps to an actual accepted path and method" time="0.0076618">
+        </testcase>
+        <testcase classname="src/test/qa-contract-regression.test.ts" name="QA accepted OpenAPI snapshot — static contract, not live backend &gt; keeps ambiguous multipart text/audio XOR in OpenAPI for future runtime validation" time="0.0003478">
+        </testcase>
+        <testcase classname="src/test/qa-contract-regression.test.ts" name="QA accepted OpenAPI snapshot — static contract, not live backend &gt; rejects duplicate customer IDs and duplicate memberships instead of silently merging" time="0.0011236">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/qa-customers-regression.test.tsx" timestamp="2026-11-07T04:11:49.315Z" hostname="vivobook" tests="33" failures="0" errors="0" skipped="0" time="13.8781017">
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; reuses the picker intent when the page form retries an unknown result" time="1.0643826">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; reuses the Customers page intent when CustomerPicker retries an unknown result" time="0.9619721">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; GET 403 is an error, never empty data or automatic Demo" time="0.0711602">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; GET 404 is an error, never empty data or automatic Demo" time="0.0644684">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; GET 409 is an error, never empty data or automatic Demo" time="0.084843">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; GET 422 is an error, never empty data or automatic Demo" time="0.0905398">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; GET 429 is an error, never empty data or automatic Demo" time="0.0899121">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; GET 500 is an error, never empty data or automatic Demo" time="1.0937712">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; POST 403 preserves fields, avoids success and never retries the mutation" time="0.7139252">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; POST 404 preserves fields, avoids success and never retries the mutation" time="0.6951632">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; POST 409 preserves fields, avoids success and never retries the mutation" time="0.7379036">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; POST 422 preserves fields, avoids success and never retries the mutation" time="0.7203529">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; POST 429 preserves fields, avoids success and never retries the mutation" time="0.7131469">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; POST 500 preserves fields, avoids success and never retries the mutation" time="0.7237517">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; 401 POST clears private queries, requests login and preserves the same user&apos;s draft" time="0.7989972">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; does not show success before POST; invalidates only the current business after 201" time="0.7249423">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; paginates with the same normalized q and distinct IDs for duplicate names" time="0.5940506">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; POST malformed success response cannot produce false success" time="0.6987456">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; POST foreign success response cannot produce false success" time="0.6471778">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; rejects empty name in the form without a POST" time="0.232128">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; a mocked transport timeout remains unknown and offers a safe same-key retry" time="0.7538422">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; recovers a saved result after reload without posting again" time="0.0468182">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; shows an unresolved saved result in Kazakh after the customer page reloads" time="0.1399348">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; creates a customer through the sale CustomerPicker using the recovery flow" time="0.5510686">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; enforces the display_name request limit at the boundary" time="0.0013375">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; enforces the note request limit at the boundary" time="0.0004934">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; enforces the contact request limit at the boundary" time="0.0003479">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; validates customer input limits by Unicode code points before any POST" time="0.8519827">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; rejects malformed membership and customer UUID bad-uuid" time="0.0010279">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; rejects malformed membership and customer UUID ../../other" time="0.0005085">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; rejects malformed membership and customer UUID " time="0.0004136">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; rejects malformed membership and customer UUID null" time="0.0004768">
+        </testcase>
+        <testcase classname="src/test/qa-customers-regression.test.tsx" name="QA Customers — real bindings, hooks and HTTP transport with mock responses &gt; supports a caller deadline via AbortSignal without mapping cancellation to success" time="0.0058484">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/qa-known-defects.test.tsx" timestamp="2026-11-07T04:11:49.328Z" hostname="vivobook" tests="3" failures="0" errors="0" skipped="0" time="0.9968046">
+        <testcase classname="src/test/qa-known-defects.test.tsx" name="QA known defects — desired behaviour, production unchanged &gt; QA-001: a late 401 from the first A session cannot expire a new A session after A/B/A" time="0.991483">
+        </testcase>
+        <testcase classname="src/test/qa-known-defects.test.tsx" name="QA known defects — desired behaviour, production unchanged &gt; QA-002: response next_cursor must declare the same UUID constraint as request cursor" time="0.0026693">
+        </testcase>
+        <testcase classname="src/test/qa-known-defects.test.tsx" name="QA known defects — desired behaviour, production unchanged &gt; QA-003: CustomerCreate accepts 200 Unicode code points within OpenAPI maxLength" time="0.0009948">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/recovery-late-review.test.tsx" timestamp="2026-11-07T04:11:49.330Z" hostname="vivobook" tests="1" failures="0" errors="0" skipped="0" time="0.1944057">
+        <testcase classname="src/test/recovery-late-review.test.tsx" name="late success from an unmounted form must not erase a newer unresolved intent" time="0.192598">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/registration.test.tsx" timestamp="2026-11-07T04:11:49.331Z" hostname="vivobook" tests="24" failures="0" errors="0" skipped="0" time="2.7574787">
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; blocks signup and resend at the provider boundary on an unapproved origin" time="0.1266956">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; keeps null-session signup anonymous, forgets passwords, supports RU/KZ and only explicit resend" time="0.3769136">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; validates email &quot;invalid-email&quot; without calling the SDK" time="0.1064644">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; validates email &quot;&quot; without calling the SDK" time="0.0624148">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; rejects too-short and mismatched passwords before SDK, focuses confirmation" time="0.1923084">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; handles SDK weak_password without logging/rendering its payload" time="0.1128189">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; handles SDK validation_failed without logging/rendering its payload" time="0.107791">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; handles SDK over_email_send_rate_limit without logging/rendering its payload" time="0.1114101">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; handles SDK signup_disabled without logging/rendering its payload" time="0.0916449">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; handles SDK unexpected_failure without logging/rendering its payload" time="0.1106655">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; masks explicit duplicate user_already_exists like the ordinary confirmation response" time="0.0777894">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; masks explicit duplicate email_exists like the ordinary confirmation response" time="0.1146938">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; handles network failure and malformed success without claiming creation" time="0.1196852">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; blocks synchronous duplicate signup and provider-level resend while pending" time="0.0608784">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; shows explicit resend network failure, never retries automatically" time="0.1263899">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; shows explicit resend rate failure, never retries automatically" time="0.1567522">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; shows explicit resend invalid failure, never retries automatically" time="0.168331">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; deduplicates a pending resend and keeps the neutral success message" time="0.0943325">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; restores only waiting state on remount, asks for email and sends nothing" time="0.0204736">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; uses SDK session events and /me, never manufactured memberships, when a session really exists" time="0.1222843">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; ignores a late registration UI result after another account establishes its session" time="0.1843274">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="approved registration MVP through the existing AuthProvider (synthetic SDK) &gt; works without sessionStorage and does not persist email/password" time="0.078362">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="prepared callback notices only — no callback route or token exchange approved &gt; renders a localized expired notice without any auth/network side effect" time="0.014717">
+        </testcase>
+        <testcase classname="src/test/registration.test.tsx" name="prepared callback notices only — no callback route or token exchange approved &gt; renders a localized invalid notice without any auth/network side effect" time="0.0167767">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/research-data.test.tsx" timestamp="2026-11-07T04:11:49.337Z" hostname="vivobook" tests="9" failures="0" errors="0" skipped="0" time="0.2369117">
+        <testcase classname="src/test/research-data.test.tsx" name="research contract and isolation &gt; preserves positive held-out errors smaller than a tiyn" time="0.1850576">
+        </testcase>
+        <testcase classname="src/test/research-data.test.tsx" name="research contract and isolation &gt; offers a read-only link to the existing customer&apos;s open sales" time="0.019446">
+        </testcase>
+        <testcase classname="src/test/research-data.test.tsx" name="research contract and isolation &gt; reads reproducible 7-day Demo only with explicit provenance" time="0.002996">
+        </testcase>
+        <testcase classname="src/test/research-data.test.tsx" name="research contract and isolation &gt; reads reproducible 30-day Demo only with explicit provenance" time="0.0017109">
+        </testcase>
+        <testcase classname="src/test/research-data.test.tsx" name="research contract and isolation &gt; rejects malformed money, missing days and a future-leaking split" time="0.0025691">
+        </testcase>
+        <testcase classname="src/test/research-data.test.tsx" name="research contract and isolation &gt; shows insufficient history without a graph or fabricated comparison" time="0.0069113">
+        </testcase>
+        <testcase classname="src/test/research-data.test.tsx" name="research contract and isolation &gt; makes rule status explicit and rejects inconsistent financial facts" time="0.0085745">
+        </testcase>
+        <testcase classname="src/test/research-data.test.tsx" name="research contract and isolation &gt; never substitutes Demo data when a live request fails or automatically retries" time="0.0047866">
+        </testcase>
+        <testcase classname="src/test/research-data.test.tsx" name="research contract and isolation &gt; keys by session epoch and business; cancellation rejects late responses" time="0.0030981">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/research-feedback.test.tsx" timestamp="2026-11-07T04:11:49.339Z" hostname="vivobook" tests="14" failures="0" errors="0" skipped="0" time="0.7605926">
+        <testcase classname="src/test/research-feedback.test.tsx" name="consented research feedback &gt; requires consent and counts Unicode code points" time="0.0023651">
+        </testcase>
+        <testcase classname="src/test/research-feedback.test.tsx" name="consented research feedback &gt; does not send an invalid form or Demo response" time="0.1054353">
+        </testcase>
+        <testcase classname="src/test/research-feedback.test.tsx" name="consented research feedback &gt; disables persistence in Demo" time="0.0160167">
+        </testcase>
+        <testcase classname="src/test/research-feedback.test.tsx" name="consented research feedback &gt; blocks double submission and accepts only a matching receipt" time="0.0511403">
+        </testcase>
+        <testcase classname="src/test/research-feedback.test.tsx" name="consented research feedback &gt; preserves exact body and key after a lost response; no automatic retry" time="0.1146868">
+        </testcase>
+        <testcase classname="src/test/research-feedback.test.tsx" name="consented research feedback &gt; keeps editable fields after server validation rejection" time="0.0832972">
+        </testcase>
+        <testcase classname="src/test/research-feedback.test.tsx" name="consented research feedback &gt; leaves loading on timeout even if transport ignores abort and ignores its late receipt" time="0.0528564">
+        </testcase>
+        <testcase classname="src/test/research-feedback.test.tsx" name="consented research feedback &gt; aborts pending work on session/business unmount" time="0.0223541">
+        </testcase>
+        <testcase classname="src/test/research-feedback.test.tsx" name="consented research feedback &gt; restores fields and consent within the same session without Web Storage or POST" time="0.0367466">
+        </testcase>
+        <testcase classname="src/test/research-feedback.test.tsx" name="consented research feedback &gt; never shows a draft in another business or authentication generation" time="0.0382368">
+        </testcase>
+        <testcase classname="src/test/research-feedback.test.tsx" name="consented research feedback &gt; retains the same immutable intent when a retry rejects after unknown result" time="0.0810904">
+        </testcase>
+        <testcase classname="src/test/research-feedback.test.tsx" name="consented research feedback &gt; preserves aborted POST intent across navigation and ignores its late response" time="0.0625638">
+        </testcase>
+        <testcase classname="src/test/research-feedback.test.tsx" name="consented research feedback &gt; retains confirmed receipt across navigation and prevents another POST" time="0.0585492">
+        </testcase>
+        <testcase classname="src/test/research-feedback.test.tsx" name="consented research feedback &gt; discards an unsubmitted draft only after explicit confirmation" time="0.0334611">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/sale-debts-polish.test.tsx" timestamp="2026-11-07T04:11:49.341Z" hostname="vivobook" tests="8" failures="0" errors="0" skipped="0" time="0.5468686">
+        <testcase classname="src/test/sale-debts-polish.test.tsx" name="Мне должны &gt; shows who owes and the server balance without internal ids" time="0.1539599">
+        </testcase>
+        <testcase classname="src/test/sale-debts-polish.test.tsx" name="Мне должны &gt; takes the total from the server summary, not from the loaded page" time="0.0277866">
+        </testcase>
+        <testcase classname="src/test/sale-debts-polish.test.tsx" name="Мне должны &gt; shows the filtered customer&apos;s own server balance" time="0.0330124">
+        </testcase>
+        <testcase classname="src/test/sale-debts-polish.test.tsx" name="Мне должны &gt; says so when nobody owes" time="0.0297349">
+        </testcase>
+        <testcase classname="src/test/sale-debts-polish.test.tsx" name="Новая запись &gt; opens a repayment from the debt list without ids in the sale choice" time="0.1202259">
+        </testcase>
+        <testcase classname="src/test/sale-debts-polish.test.tsx" name="Новая запись &gt; shows one AI error with retry and manual actions, then clears it for manual input" time="0.083113">
+        </testcase>
+        <testcase classname="src/test/sale-debts-polish.test.tsx" name="Новая запись &gt; moves through input, review and confirmation with one primary action" time="0.0466893">
+        </testcase>
+        <testcase classname="src/test/sale-debts-polish.test.tsx" name="Новая запись &gt; falls back to the general AI message for unknown server failures" time="0.050096">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/screens.test.tsx" timestamp="2026-11-07T04:11:49.343Z" hostname="vivobook" tests="21" failures="0" errors="0" skipped="0" time="9.9467256">
+        <testcase classname="src/test/screens.test.tsx" name="seller UI using explicitly injected test/demo gateways &gt; navigates through the mobile menu and closes it after selecting a section" time="0.6089733">
+        </testcase>
+        <testcase classname="src/test/screens.test.tsx" name="seller UI using explicitly injected test/demo gateways &gt; filters loaded catalog items locally and preserves filters across languages" time="0.5853929">
+        </testcase>
+        <testcase classname="src/test/screens.test.tsx" name="seller UI using explicitly injected test/demo gateways &gt; resets catalog search and availability after a no-results state" time="0.4987106">
+        </testcase>
+        <testcase classname="src/test/screens.test.tsx" name="seller UI using explicitly injected test/demo gateways &gt; searches inquiry text locally and keeps the search across language changes" time="0.6004187">
+        </testcase>
+        <testcase classname="src/test/screens.test.tsx" name="seller UI using explicitly injected test/demo gateways &gt; filters inquiries locally and preserves the selected status across languages" time="0.5362065">
+        </testcase>
+        <testcase classname="src/test/screens.test.tsx" name="seller UI using explicitly injected test/demo gateways &gt; does not claim no results in unrequested inquiry pages" time="0.3498713">
+        </testcase>
+        <testcase classname="src/test/screens.test.tsx" name="seller UI using explicitly injected test/demo gateways &gt; waits for the settled customer search and hides stale results" time="0.863023">
+        </testcase>
+        <testcase classname="src/test/screens.test.tsx" name="seller UI using explicitly injected test/demo gateways &gt; retains form fields when changing language and disables demo saves" time="0.7034021">
+        </testcase>
+        <testcase classname="src/test/screens.test.tsx" name="seller UI using explicitly injected test/demo gateways &gt; keeps duplicate names as distinct selectable customers" time="0.3361716">
+        </testcase>
+        <testcase classname="src/test/screens.test.tsx" name="seller UI using explicitly injected test/demo gateways &gt; shows empty states after selecting a different allowed business" time="0.3291461">
+        </testcase>
+        <testcase classname="src/test/screens.test.tsx" name="seller UI using explicitly injected test/demo gateways &gt; shows HTTP 401 as error instead of empty/success" time="0.2030269">
+        </testcase>
+        <testcase classname="src/test/screens.test.tsx" name="seller UI using explicitly injected test/demo gateways &gt; shows HTTP 403 as error instead of empty/success" time="0.2308421">
+        </testcase>
+        <testcase classname="src/test/screens.test.tsx" name="seller UI using explicitly injected test/demo gateways &gt; shows HTTP 404 as error instead of empty/success" time="0.2631871">
+        </testcase>
+        <testcase classname="src/test/screens.test.tsx" name="seller UI using explicitly injected test/demo gateways &gt; shows HTTP 409 as error instead of empty/success" time="0.2210187">
+        </testcase>
+        <testcase classname="src/test/screens.test.tsx" name="seller UI using explicitly injected test/demo gateways &gt; shows HTTP 422 as error instead of empty/success" time="0.2316689">
+        </testcase>
+        <testcase classname="src/test/screens.test.tsx" name="seller UI using explicitly injected test/demo gateways &gt; shows HTTP 429 as error instead of empty/success" time="0.2467737">
+        </testcase>
+        <testcase classname="src/test/screens.test.tsx" name="seller UI using explicitly injected test/demo gateways &gt; shows HTTP 500 as error instead of empty/success" time="1.2514161">
+        </testcase>
+        <testcase classname="src/test/screens.test.tsx" name="seller UI using explicitly injected test/demo gateways &gt; shows a support reference without rendering backend messages" time="0.3129966">
+        </testcase>
+        <testcase classname="src/test/screens.test.tsx" name="seller UI using explicitly injected test/demo gateways &gt; preserves customer fields after a rejected write and allows optional contact" time="0.5069706">
+        </testcase>
+        <testcase classname="src/test/screens.test.tsx" name="seller UI using explicitly injected test/demo gateways &gt; selects a newly created customer through the shared picker (test gateway only)" time="0.6805087">
+        </testcase>
+        <testcase classname="src/test/screens.test.tsx" name="seller UI using explicitly injected test/demo gateways &gt; updates inquiry display only after the mutation resolves" time="0.3842533">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/seller-navigation.test.tsx" timestamp="2026-11-07T04:11:49.346Z" hostname="vivobook" tests="4" failures="0" errors="0" skipped="0" time="1.2823263">
+        <testcase classname="src/test/seller-navigation.test.tsx" name="seller navigation priority &gt; keeps five main destinations in the same order on desktop and mobile" time="0.2886701">
+        </testcase>
+        <testcase classname="src/test/seller-navigation.test.tsx" name="seller navigation priority &gt; groups only secondary tools under More and closes after a navigation" time="0.2974468">
+        </testcase>
+        <testcase classname="src/test/seller-navigation.test.tsx" name="seller navigation priority &gt; restores focus to More after closing without navigating" time="0.2341276">
+        </testcase>
+        <testcase classname="src/test/seller-navigation.test.tsx" name="seller navigation priority &gt; preserves language, permitted business selection and logout" time="0.4596382">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/shop-page.test.tsx" timestamp="2026-11-07T04:11:49.347Z" hostname="vivobook" tests="3" failures="0" errors="0" skipped="0" time="0.2337006">
+        <testcase classname="src/test/shop-page.test.tsx" name="Страница магазина &gt; shows venue, point on the scheme, stock and demo marks from the API only" time="0.1631783">
+        </testcase>
+        <testcase classname="src/test/shop-page.test.tsx" name="Страница магазина &gt; does not mark live data as demo" time="0.0385221">
+        </testcase>
+        <testcase classname="src/test/shop-page.test.tsx" name="Страница магазина &gt; wires the inquiry form with the current shop id and name" time="0.0301232">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/summary-share.test.tsx" timestamp="2026-11-07T04:11:49.348Z" hostname="vivobook" tests="22" failures="0" errors="0" skipped="0" time="1.5629009">
+        <testcase classname="src/test/summary-share.test.tsx" name="summary message and URL &gt; formats exact ru copy, date, name, count and fractional tenge" time="0.0336849">
+        </testcase>
+        <testcase classname="src/test/summary-share.test.tsx" name="summary message and URL &gt; formats exact kk copy, date, name, count and fractional tenge" time="0.0014626">
+        </testcase>
+        <testcase classname="src/test/summary-share.test.tsx" name="summary message and URL &gt; keeps integer, zero and negative server amounts without recalculating debt" time="0.0008252">
+        </testcase>
+        <testcase classname="src/test/summary-share.test.tsx" name="summary message and URL &gt; uses the encoded text as the only WhatsApp query, without recipient or raw currency" time="0.0018993">
+        </testcase>
+        <testcase classname="src/test/summary-share.test.tsx" name="summary message and URL &gt; uses Taraz day at the UTC midnight boundary" time="0.0107032">
+        </testcase>
+        <testcase classname="src/test/summary-share.test.tsx" name="summary sharing states and isolation &gt; disables all actions while loading and does not build a WhatsApp link" time="0.2187687">
+        </testcase>
+        <testcase classname="src/test/summary-share.test.tsx" name="summary sharing states and isolation &gt; keeps errors unavailable, without zero or Demo fallback" time="0.0537926">
+        </testcase>
+        <testcase classname="src/test/summary-share.test.tsx" name="summary sharing states and isolation &gt; rejects a missing server field rather than sharing an invented count" time="0.0405837">
+        </testcase>
+        <testcase classname="src/test/summary-share.test.tsx" name="summary sharing states and isolation &gt; enables the loaded message without extra requests or financial POST" time="0.0873961">
+        </testcase>
+        <testcase classname="src/test/summary-share.test.tsx" name="summary sharing states and isolation &gt; reports Clipboard rejection honestly and retains amounts" time="0.0948968">
+        </testcase>
+        <testcase classname="src/test/summary-share.test.tsx" name="summary sharing states and isolation &gt; handles an unavailable Clipboard API without a false success" time="0.1099521">
+        </testcase>
+        <testcase classname="src/test/summary-share.test.tsx" name="summary sharing states and isolation &gt; hides native share without capability" time="0.0367374">
+        </testcase>
+        <testcase classname="src/test/summary-share.test.tsx" name="summary sharing states and isolation &gt; opens native sharing only on a click with the current text" time="0.0639367">
+        </testcase>
+        <testcase classname="src/test/summary-share.test.tsx" name="summary sharing states and isolation &gt; does not show an error for native cancellation" time="0.0735997">
+        </testcase>
+        <testcase classname="src/test/summary-share.test.tsx" name="summary sharing states and isolation &gt; shows a native failure and leaves WhatsApp and copy available" time="0.1146369">
+        </testcase>
+        <testcase classname="src/test/summary-share.test.tsx" name="summary sharing states and isolation &gt; updates RU/KZ text, labels and copy feedback without a fetch" time="0.1718577">
+        </testcase>
+        <testcase classname="src/test/summary-share.test.tsx" name="summary sharing states and isolation &gt; uses only the selected date and disables sharing during date changes" time="0.0775544">
+        </testcase>
+        <testcase classname="src/test/summary-share.test.tsx" name="summary sharing states and isolation &gt; disables stale cached data after a failed refresh" time="0.0487752">
+        </testcase>
+        <testcase classname="src/test/summary-share.test.tsx" name="summary sharing states and isolation &gt; does not expose an old message after business switch" time="0.0563144">
+        </testcase>
+        <testcase classname="src/test/summary-share.test.tsx" name="summary sharing states and isolation &gt; does not expose an old message after account switch" time="0.0546037">
+        </testcase>
+        <testcase classname="src/test/summary-share.test.tsx" name="summary sharing states and isolation &gt; does not display late Clipboard feedback for a different business" time="0.1263309">
+        </testcase>
+        <testcase classname="src/test/summary-share.test.tsx" name="summary sharing states and isolation &gt; shares the approved, fixed-date Demo example without any API request" time="0.0809749">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/venue-showcase.test.tsx" timestamp="2026-11-07T04:11:49.350Z" hostname="vivobook" tests="3" failures="0" errors="0" skipped="0" time="0.1637457">
+        <testcase classname="src/test/venue-showcase.test.tsx" name="Обзор площадок на главной &gt; starts with the first venue and its poster when WebGL is unavailable" time="0.1105193">
+        </testcase>
+        <testcase classname="src/test/venue-showcase.test.tsx" name="Обзор площадок на главной &gt; switches the card, the point count and the link with the chosen venue" time="0.0327306">
+        </testcase>
+        <testcase classname="src/test/venue-showcase.test.tsx" name="Обзор площадок на главной &gt; shows no point count or categories that the data does not have" time="0.0189478">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/voice-adaptation.test.tsx" timestamp="2026-11-07T04:11:49.351Z" hostname="vivobook" tests="19" failures="0" errors="0" skipped="0" time="1.9804523">
+        <testcase classname="src/test/voice-adaptation.test.tsx" name="archive AI flow adapted to the shared contract &gt; ru text uses one source and cannot create debt without a selected customer" time="0.4078554">
+        </testcase>
+        <testcase classname="src/test/voice-adaptation.test.tsx" name="archive AI flow adapted to the shared contract &gt; kk text uses one source and cannot create debt without a selected customer" time="0.217188">
+        </testcase>
+        <testcase classname="src/test/voice-adaptation.test.tsx" name="archive AI flow adapted to the shared contract &gt; auto text uses one source and cannot create debt without a selected customer" time="0.189268">
+        </testcase>
+        <testcase classname="src/test/voice-adaptation.test.tsx" name="archive AI flow adapted to the shared contract &gt; clarification includes original transcript, replaces only the draft and blocks stale confirmation" time="0.1707943">
+        </testcase>
+        <testcase classname="src/test/voice-adaptation.test.tsx" name="archive AI flow adapted to the shared contract &gt; a cancelled clarification keeps the checked fields but cannot confirm the old draft" time="0.126998">
+        </testcase>
+        <testcase classname="src/test/voice-adaptation.test.tsx" name="archive AI flow adapted to the shared contract &gt; rejects combined clarification over the API limit without a request" time="0.0934315">
+        </testcase>
+        <testcase classname="src/test/voice-adaptation.test.tsx" name="archive AI flow adapted to the shared contract &gt; AI error 429 preserves input, offers manual/retry and never invents an answer" time="0.1199078">
+        </testcase>
+        <testcase classname="src/test/voice-adaptation.test.tsx" name="archive AI flow adapted to the shared contract &gt; AI error 503 preserves input, offers manual/retry and never invents an answer" time="0.0863361">
+        </testcase>
+        <testcase classname="src/test/voice-adaptation.test.tsx" name="archive AI flow adapted to the shared contract &gt; AI error 0 preserves input, offers manual/retry and never invents an answer" time="0.0605316">
+        </testcase>
+        <testcase classname="src/test/voice-adaptation.test.tsx" name="archive AI flow adapted to the shared contract &gt; AI error 503 preserves input, offers manual/retry and never invents an answer" time="0.0754935">
+        </testcase>
+        <testcase classname="src/test/voice-adaptation.test.tsx" name="archive AI flow adapted to the shared contract &gt; normalizes missing picker MIME without admitting arbitrary files or unsupported AAC" time="0.0018284">
+        </testcase>
+        <testcase classname="src/test/voice-adaptation.test.tsx" name="supported recorder controls &gt; offers pause/resume only with browser support and cancel stops a paused recorder" time="0.0264731">
+        </testcase>
+        <testcase classname="src/test/voice-adaptation.test.tsx" name="supported recorder controls &gt; does not offer pause when recorder pause/resume are absent" time="0.0082318">
+        </testcase>
+        <testcase classname="src/test/voice-adaptation.test.tsx" name="supported recorder controls &gt; uses the browser default recorder when MIME probing is unavailable" time="0.0076673">
+        </testcase>
+        <testcase classname="src/test/voice-adaptation.test.tsx" name="AI request lifecycle with stub transport that deliberately ignores abort &gt; cancel aborts the signal, preserves input and ignores a late successful draft" time="0.0844695">
+        </testcase>
+        <testcase classname="src/test/voice-adaptation.test.tsx" name="AI request lifecycle with stub transport that deliberately ignores abort &gt; a cancelled old result cannot overwrite a newer successful request" time="0.1071766">
+        </testcase>
+        <testcase classname="src/test/voice-adaptation.test.tsx" name="AI request lifecycle with stub transport that deliberately ignores abort &gt; timeout leaves finite loading and manual input, even if transport never settles" time="0.0768165">
+        </testcase>
+        <testcase classname="src/test/voice-adaptation.test.tsx" name="AI request lifecycle with stub transport that deliberately ignores abort &gt; account switch aborts old analysis and never exposes its draft in new context" time="0.0624736">
+        </testcase>
+        <testcase classname="src/test/voice-adaptation.test.tsx" name="AI request lifecycle with stub transport that deliberately ignores abort &gt; point switch aborts old analysis and never exposes its draft in new context" time="0.0548792">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/voice.test.tsx" timestamp="2026-11-07T04:11:49.353Z" hostname="vivobook" tests="4" failures="0" errors="0" skipped="0" time="2.9257342">
+        <testcase classname="src/test/voice.test.tsx" name="voice form with stub provider responses &gt; keeps text and manual inputs after timeout" time="0.8249837">
+        </testcase>
+        <testcase classname="src/test/voice.test.tsx" name="voice form with stub provider responses &gt; keeps text and manual inputs after invalid-json" time="0.7329349">
+        </testcase>
+        <testcase classname="src/test/voice.test.tsx" name="voice form with stub provider responses &gt; keeps text and manual inputs after rate-limit" time="0.7256488">
+        </testcase>
+        <testcase classname="src/test/voice.test.tsx" name="voice form with stub provider responses &gt; keeps text and manual inputs after provider-unavailable" time="0.6402357">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/whatsapp-components.test.tsx" timestamp="2026-11-07T04:11:49.354Z" hostname="vivobook" tests="6" failures="0" errors="0" skipped="0" time="1.7979839">
+        <testcase classname="src/test/whatsapp-components.test.tsx" name="WhatsApp links in the actual seller components &gt; uses the server sale balance, resolved name and point for debts in ru" time="0.3885044">
+        </testcase>
+        <testcase classname="src/test/whatsapp-components.test.tsx" name="WhatsApp links in the actual seller components &gt; uses the server sale balance, resolved name and point for debts in kk" time="0.2638352">
+        </testcase>
+        <testcase classname="src/test/whatsapp-components.test.tsx" name="WhatsApp links in the actual seller components &gt; keeps the assistant draft text and resolves its exact customer contact +77011234567" time="0.283257">
+        </testcase>
+        <testcase classname="src/test/whatsapp-components.test.tsx" name="WhatsApp links in the actual seller components &gt; keeps the assistant draft text and resolves its exact customer contact null" time="0.2586411">
+        </testcase>
+        <testcase classname="src/test/whatsapp-components.test.tsx" name="WhatsApp links in the actual seller components &gt; removes A&apos;s links immediately when the account changes to B" time="0.1639243">
+        </testcase>
+        <testcase classname="src/test/whatsapp-components.test.tsx" name="WhatsApp links in the actual seller components &gt; supports demo debts without HTTP and keeps the second demo point empty" time="0.4367346">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/whatsapp.test.ts" timestamp="2026-11-07T04:11:49.355Z" hostname="vivobook" tests="23" failures="0" errors="0" skipped="0" time="0.0372886">
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp reminder text &gt; uses the agreed RU template and integer tiyn formatter" time="0.0279152">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp reminder text &gt; uses the agreed KZ template and preserves fractional tenge" time="0.0006773">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp reminder text &gt; preserves names and shop text, including ampersands" time="0.0004911">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp reminder text &gt; rejects non-integer money through the shared formatter" time="0.00042">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp URLs &gt; recognizes +77011234567 without leaking other contact text" time="0.0015536">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp URLs &gt; recognizes 87011234567 without leaking other contact text" time="0.0001628">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp URLs &gt; recognizes +7 (701) 123-45-67 without leaking other contact text" time="0.000134">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp URLs &gt; recognizes 8 (701) 123 45 67 without leaking other contact text" time="0.0001164">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp URLs &gt; recognizes Телефон: +7 701 123-45-67 without leaking other contact text" time="0.0007597">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp URLs &gt; uses the contact chooser for absent, invalid or ambiguous contact undefined" time="0.0002683">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp URLs &gt; uses the contact chooser for absent, invalid or ambiguous contact null" time="0.0001304">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp URLs &gt; uses the contact chooser for absent, invalid or ambiguous contact " time="0.0000923">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp URLs &gt; uses the contact chooser for absent, invalid or ambiguous contact demo@example.test" time="0.0000683">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp URLs &gt; uses the contact chooser for absent, invalid or ambiguous contact @87011234567" time="0.0000777">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp URLs &gt; uses the contact chooser for absent, invalid or ambiguous contact 87011234567@example.test" time="0.0000701">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp URLs &gt; uses the contact chooser for absent, invalid or ambiguous contact +1 202 555 0123" time="0.0000821">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp URLs &gt; uses the contact chooser for absent, invalid or ambiguous contact 77011234567" time="0.0000657">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp URLs &gt; uses the contact chooser for absent, invalid or ambiguous contact 870112345678" time="0.0000621">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp URLs &gt; uses the contact chooser for absent, invalid or ambiguous contact 8 701 123 45 678" time="0.0000636">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp URLs &gt; uses the contact chooser for absent, invalid or ambiguous contact +7 701 123 45" time="0.0000588">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp URLs &gt; uses the contact chooser for absent, invalid or ambiguous contact code87011234567" time="0.0000552">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp URLs &gt; uses the contact chooser for absent, invalid or ambiguous contact +77011234567 / +77017654321" time="0.0001056">
+        </testcase>
+        <testcase classname="src/test/whatsapp.test.ts" name="WhatsApp URLs &gt; round trips Cyrillic, tenge, punctuation and newlines in the text query" time="0.0010372">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/inquiry/InquiryForm.accessibility.test.tsx" timestamp="2026-11-07T04:11:49.358Z" hostname="vivobook" tests="5" failures="0" errors="0" skipped="0" time="2.5642731">
+        <testcase classname="src/features/inquiry/InquiryForm.accessibility.test.tsx" name="requires the agreed recipient props, without external callbacks" time="0.0033113">
+        </testcase>
+        <testcase classname="src/features/inquiry/InquiryForm.accessibility.test.tsx" name="focuses the first invalid field in order and links visible errors" time="1.1055863">
+        </testcase>
+        <testcase classname="src/features/inquiry/InquiryForm.accessibility.test.tsx" name="keeps accessible IDs local to each mounted form" time="0.0411026">
+        </testcase>
+        <testcase classname="src/features/inquiry/InquiryForm.accessibility.test.tsx" name="moves focus to API-confirmed success, then back to a new empty form" time="0.9779835">
+        </testcase>
+        <testcase classname="src/features/inquiry/InquiryForm.accessibility.test.tsx" name="keeps general contacts editable without mobile autocorrection and localizes errors" time="0.4333648">
+        </testcase>
+    </testsuite>
+</testsuites>

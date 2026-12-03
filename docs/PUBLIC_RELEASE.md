@@ -11,8 +11,9 @@ production (`qadamx-taraz.onrender.com`, `qadamx-taraz.pages.dev` и их Supaba
 | --- | --- | --- |
 | Web (статический сайт) | Render `qadam-web` | сборка `npm run build:hosted`, `SPA_404_FALLBACK=true` |
 | API | Render `qadam-api` (free, Frankfurt) | `deploy_start.py`, health `/api/v1/health` |
-| БД + Auth | Supabase проект `qadam-public` | схема `qadam` = результат Alembic 0001–0009 |
-| AI | Gemini через серверный адаптер | ключ только в `AI_API_KEY` |
+| БД + Auth | Supabase проект `qadam-public` | схема `qadam` = результат Alembic 0001–0010 |
+| AI | Gemini через серверный адаптер | ключ только в `AI_API_KEY`; модель в `AI_MODEL` |
+| Лаборатория | `qadam-api`, `/api/v1/businesses/{id}/lab/*` | малые модели на Python + Gemini; см. ниже |
 
 ## Что делает владелец (секреты не попадают в чат и репозиторий)
 
@@ -26,11 +27,24 @@ production (`qadamx-taraz.onrender.com`, `qadamx-taraz.pages.dev` и их Supaba
 
 ## Самостоятельная регистрация
 
-`POST /api/v1/me/business` создаёт для вошедшего пользователя собственную торговую
-точку (идемпотентно, под advisory-lock на пользователя). Точка попадает в скрытую
-площадку `independent-sellers` (`geometry_status=none`), поэтому не появляется на 3D-карте.
-Все остальные запросы по-прежнему проверяют членство в точке (тест
-`apps/api/tests/test_onboarding.py` — изоляция между продавцами).
+Каноническое создание точки — `POST /api/v1/businesses` из ветки
+`feature/qadam-cross-device-readiness` (Idempotency-Key, приватная точка без площадки,
+`is_public=false`, лимит 20 точек на владельца, восстановление через
+`GET /business-creation-result`). Временный `POST /me/business` этой ветки удалён при слиянии.
+Все остальные запросы проверяют членство в точке.
+
+## Какая модель реально работает (hosted)
+
+| Функция | Где считается | Модель |
+| --- | --- | --- |
+| Риск кассового разрыва, приоритет долгов, автоэнкодер 7-3-7 (≥91 день), прогноз Conv1D на 7 дней (≥112 дней), стресс-тест 7 дней | процесс `qadam-api` | чистый Python, веса JSON в `apps/api/tools/research_data` |
+| Корзина и запасы | браузер | веса JSON, обучены на UCI Online Retail II (Великобритания, не Тараз) |
+| Помощник по исследованию (источники, TXT/MD до 4 файлов по 32 КиБ) | сервер | Gemini (`AI_MODEL`); при сбое — только найденные фрагменты, без «ответа» |
+| Разбор плана продаж, бизнес-совет, текст из записи | сервер | Gemini (`AI_MODEL`) |
+| Ollama/Qwen3, Whisper | — | **только локально** (`tools/local_app.py`), на Render не запускаются |
+
+Лимит Gemini для лаборатории — `LAB_DAILY_LIMIT` (по умолчанию 30 на пользователя в сутки,
+счётчик в памяти процесса, сбрасывается при перезапуске). Аудио и тексты не сохраняются.
 
 ## Проверено на живом стенде (2026-12-03, Playwright, 390 px)
 
@@ -61,5 +75,5 @@ Gemini отвечал 503/504.
 
 ## Откат
 
-Render → сервис → Deploys → предыдущий деплой → «Rollback». Миграций сверх 0009 нет;
-данные не мигрируются при откате.
+Render → сервис → Deploys → предыдущий деплой → «Rollback». Миграция 0010 аддитивна (столбец `is_public`, таблица `business_creation_requests`);
+старый API с ней совместим, откат кода не требует отката БД.

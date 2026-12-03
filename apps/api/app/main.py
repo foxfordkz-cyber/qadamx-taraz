@@ -17,12 +17,14 @@ from app.config import Settings
 from app.db import make_engine
 from app.draft_routes import router as draft_router
 from app.errors import APIError
+from app.lab_routes import router as lab_router
 from app.livestock_routes import router as livestock_router
 from app.public_routes import router as public_router
 from app.research_routes import router as research_router
 from app.routers import router
 from app.services.ai_provider import ProviderPlan
 from app.services.assistant import Assistant
+from app.services.lab_llm import LabLLM
 from app.services.photos import PhotoBodyLimit, SupabasePhotoStore
 
 
@@ -33,6 +35,14 @@ def private_response(request):
         or (path.startswith("/api/v1/businesses/") and "/research/" in path)
         or path.endswith("/customer-creation-result")
         or (request.method == "POST" and path.endswith("/customers"))
+        or path == "/api/v1/business-creation-result"
+        or (path.startswith("/api/v1/businesses/") and path.endswith("/catalog"))
+        or (request.method == "POST" and path == "/api/v1/businesses")
+        or (
+            request.method == "PATCH"
+            and path.startswith("/api/v1/businesses/")
+            and "/customers/" in path
+        )
     )
 
 
@@ -72,6 +82,7 @@ def create_app(settings: Settings | None = None):
     app.state.engine = make_engine(settings) if settings.database_url else None
     app.state.ai = ProviderPlan(settings)
     app.state.assistant = Assistant(settings)
+    app.state.lab = LabLLM(settings)
     app.state.photos = SupabasePhotoStore(settings)
     app.state.livestock_demo_mode = settings.livestock_demo_mode
     app.state.verifier = (
@@ -152,6 +163,7 @@ def create_app(settings: Settings | None = None):
     app.include_router(research_router)
     app.include_router(draft_router)
     app.include_router(assistant_router)
+    app.include_router(lab_router)
     app.include_router(public_router)
     app.include_router(livestock_router)
 

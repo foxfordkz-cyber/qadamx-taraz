@@ -111,6 +111,26 @@ describe("approved 193f6e5 response bindings (contract fixtures, not a database)
     );
     await expect(gateway.me()).rejects.toMatchObject({ status: 403 });
   });
+  it("loads the private owner catalog and rejects a foreign empty response", async () => {
+    const request = vi
+      .fn()
+      .mockResolvedValueOnce({ id: business.id, catalog: [] })
+      .mockResolvedValueOnce({
+        id: "10000000-0000-4000-8000-000000000099",
+        catalog: [],
+      });
+    const gateway = createLiveGateway({ request }, backendBindings);
+    await expect(gateway.catalog(business)).resolves.toEqual({
+      items: [],
+      next_cursor: null,
+    });
+    expect(request).toHaveBeenCalledWith(`/businesses/${business.id}/catalog`, {
+      signal: undefined,
+    });
+    await expect(gateway.catalog(business)).rejects.toMatchObject({
+      code: "ACCESS_DENIED",
+    });
+  });
   it("rejects customer responses from a different business for GET and POST", async () => {
     const foreign = {
       ...examples.CustomerResponse,

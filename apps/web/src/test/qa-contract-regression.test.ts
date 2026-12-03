@@ -165,7 +165,7 @@ describe("QA accepted OpenAPI snapshot — static contract, not live backend", (
       if (path.endsWith("/me")) return json(meA);
       if (path.endsWith("/inquiries"))
         return json({ items: [], next_cursor: null });
-      if (path.endsWith("/" + meA.businesses[0].slug))
+      if (path.endsWith(`/businesses/${ids.shopA}/catalog`))
         return json({
           ...meA.businesses[0],
           venue_id: ids.shopA,

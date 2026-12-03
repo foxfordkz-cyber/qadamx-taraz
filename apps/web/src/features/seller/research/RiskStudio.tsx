@@ -1,0 +1,366 @@
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
+import { useBusiness, useRuntime } from "../../../app/runtime";
+import { useI18n } from "../../../shared/i18n";
+import { formatKZT } from "../../../shared/format";
+import {
+  Button,
+  Card,
+  Input,
+  Select,
+  Spinner,
+  ErrorState,
+} from "../../../shared/ui";
+import { localDate, useSummary } from "../../summary/Summary";
+import { RiskReport } from "./ResearchPage";
+import { demoRisk, readRisk, researchQuery } from "./data";
+import { ShopPattern } from "./ShopStudio";
+import { WeekForecast } from "./WeekForecast";
+import { riskScenario, type ScenarioInputs } from "./riskScenario";
+
+export function RiskStudio() {
+  const { locale } = useI18n();
+  const { business } = useBusiness();
+  const t = (kk: string, ru: string) => (locale === "kk" ? kk : ru);
+  const [tab, setTab] = useState("cash");
+  const summary = useSummary();
+  return (
+    <section className="neural-lab risk-studio">
+      <header className="neural-cover">
+        <div>
+          <h1>{t("Бизнес тәуекелдері", "Риски бизнеса")}</h1>
+          <p>
+            {business.name} ·{" "}
+            {t(
+              "Ақша тапшылығын алдын ала есептеңіз. Қай қарызға назар аудару керегін анықтаңыз.",
+              "Рассчитайте возможную нехватку денег и определите, какие долги требуют внимания.",
+            )}
+          </p>
+        </div>
+      </header>
+      {summary.isError ? (
+        <ErrorState
+          error={summary.error}
+          retry={() => void summary.refetch()}
+        />
+      ) : !summary.data ? (
+        <Spinner />
+      ) : (
+        <div className="ledger-stats">
+          <Card>
+            <p>
+              {t("Бүгінгі сатылым", "Продажи сегодня")} · {localDate()}
+            </p>
+            <strong>{formatKZT(summary.data.sales, locale)}</strong>
+          </Card>
+          <Card>
+            <p>{t("Бүгін түскен ақша", "Поступления сегодня")}</p>
+            <strong>{formatKZT(summary.data.receipts, locale)}</strong>
+          </Card>
+          <Card>
+            <p>{t("Қайтарылмаған қарыз", "Непогашенный долг")}</p>
+            <strong>{formatKZT(summary.data.balance, locale)}</strong>
+          </Card>
+        </div>
+      )}
+      <nav
+        className="neural-tabs"
+        aria-label={t("Тәуекел құралдары", "Инструменты риска")}
+      >
+        {[
+          ["cash", t("Ақша тапшылығы", "Нехватка денег")],
+          ["debt", t("Қарыздар", "Долги")],
+          ["pattern", t("Сатылымдағы ауытқу", "Отклонения продаж")],
+          ["forecast", t("7 күндік болжам", "Прогноз на 7 дней")],
+        ].map(([key, name]) => (
+          <button
+            type="button"
+            key={key}
+            aria-pressed={tab === key}
+            onClick={() => setTab(key)}
+          >
+            {name}
+          </button>
+        ))}
+      </nav>
+      {tab === "cash" ? (
+        <CashRisk />
+      ) : tab === "debt" ? (
+        <DebtRisk />
+      ) : tab === "pattern" ? (
+        <>
+          <Card>
+            <p>
+              {t(
+                "Белгіленген кезеңнің себебін сатылым тарихынан тексеріңіз. Ауытқу сатылымның өсуінен де пайда болуы мүмкін.",
+                "Сверьте отмеченный период с историей продаж. Отклонение может отражать и рост продаж.",
+              )}
+            </p>
+            <Link to="/seller/history">
+              {t("Операциялар тарихы", "История операций")}
+            </Link>
+          </Card>
+          <ShopPattern />
+        </>
+      ) : (
+        <>
+          <Card>
+            <p>
+              {t(
+                "Болжам сатылым көлемін бағалайды. Ақша түсуі төлем үлесіне байланысты. Сценарийге өзіңіз тексерген соманы енгізіңіз.",
+                "Прогноз оценивает продажи. Поступления зависят от доли оплаты. В сценарий внесите сумму после проверки прогноза.",
+              )}
+            </p>
+          </Card>
+          <WeekForecast allowPublic={false} />
+        </>
+      )}
+    </section>
+  );
+}
+
+function CashRisk() {
+  const { locale } = useI18n();
+  const t = (kk: string, ru: string) => (locale === "kk" ? kk : ru);
+  const money = (v: number) => formatKZT(v, locale);
+  const [values, setValues] = useState<ScenarioInputs>({
+    cash: "",
+    sales: "",
+    fixed: "",
+    variable: "",
+    collected: "",
+  });
+  const [paid, setPaid] = useState(100);
+  const [drop, setDrop] = useState(20);
+  const base = riskScenario(values, paid, 0);
+  const stress = riskScenario(values, paid, drop);
+  const labels: Record<keyof ScenarioInputs, string> = {
+    cash: t("Қазір қолдағы ақша", "Деньги на руках сейчас"),
+    sales: t("7 күндегі күтілетін сатылым", "Ожидаемые продажи за 7 дней"),
+    fixed: t("7 күндік тұрақты шығын", "Постоянные расходы за 7 дней"),
+    variable: t("Осы сатылымның өзіндік құны", "Себестоимость этих продаж"),
+    collected: t(
+      "7 күнде күтілетін қарыз қайтарымы",
+      "Ожидаемые погашения за 7 дней",
+    ),
+  };
+  return (
+    <Card>
+      <h2>
+        {t("Келесі 7 күнге стресс-тест", "Стресс-тест на ближайшие 7 дней")}
+      </h2>
+      <p>
+        {t(
+          "Өз сандарыңызды енгізіңіз. Тұрақты шығынға жалдау мен басқа міндетті төлемдерді қосыңыз. Өзіндік құн толық осы аптада төленеді деп есептеледі. Сомалар сақталмайды.",
+          "Введите свои суммы. В постоянные расходы включите аренду и другие обязательные платежи. Себестоимость предполагается полностью оплаченной на этой неделе. Суммы не сохраняются.",
+        )}
+      </p>
+      <div className="neural-controls">
+        {(Object.keys(labels) as (keyof ScenarioInputs)[]).map((key) => (
+          <Input
+            key={key}
+            label={labels[key] + ", ₸"}
+            inputMode="decimal"
+            value={values[key]}
+            onChange={(e) => setValues({ ...values, [key]: e.target.value })}
+          />
+        ))}
+        <Select
+          label={t(
+            "Сатылымның бірден төленетін бөлігі",
+            "Доля немедленной оплаты",
+          )}
+          value={paid}
+          onChange={(e) => setPaid(Number(e.target.value))}
+        >
+          {[100, 75, 50, 25, 0].map((x) => (
+            <option key={x} value={x}>
+              {x}%
+            </option>
+          ))}
+        </Select>
+        <Select
+          label={t("Сатылымның төмендеуі", "Снижение продаж")}
+          value={drop}
+          onChange={(e) => setDrop(Number(e.target.value))}
+        >
+          {[10, 20, 30, 50].map((x) => (
+            <option key={x} value={x}>
+              {x}%
+            </option>
+          ))}
+        </Select>
+      </div>
+      {!base || !stress ? (
+        <p role="status">
+          {t(
+            "Барлық бес соманы енгізіңіз. Шығын немесе қайтарым болмаса, 0 жазыңыз. Теріс және тым үлкен сомалар қабылданбайды.",
+            "Введите все пять сумм. При отсутствии расходов или погашений укажите 0. Отрицательные и слишком большие суммы не принимаются.",
+          )}
+        </p>
+      ) : (
+        <section aria-live="polite" className="risk-results">
+          <h3>
+            {stress.endCash < 0
+              ? t("Сценарийде ақша жетіспейді", "В сценарии не хватает денег")
+              : stress.withoutCollection < 0
+                ? t(
+                    "Қарыз қайтарымына тәуелділік бар",
+                    "Есть зависимость от погашений",
+                  )
+                : t(
+                    "Сценарийдегі төлемдерге ақша жетеді",
+                    "Денег хватает на платежи сценария",
+                  )}
+          </h3>
+          <p>
+            {t(
+              "Есеп сіз енгізген болжамдарға негізделген. Шығынсыз жұмысқа кепілдік бермейді. Апта ішіндегі төлем күндері есептелмеген.",
+              "Расчёт основан на ваших предположениях и не гарантирует отсутствие убытков. Даты платежей внутри недели не учтены.",
+            )}
+          </p>
+          <div className="neural-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>{t("Көрсеткіш", "Показатель")}</th>
+                  <th>{t("Бастапқы жоспар", "Исходный план")}</th>
+                  <th>
+                    {t("Сатылым төмендесе", "При снижении продаж")} {drop}%
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {(
+                  [
+                    ["stressedSales", t("Сатылым", "Продажи")],
+                    [
+                      "receipts",
+                      t("Жаңа сатылымнан түсім", "Поступления от новых продаж"),
+                    ],
+                    [
+                      "profit",
+                      t(
+                        "Сатылым − өзіндік құн − тұрақты шығын",
+                        "Продажи − себестоимость − постоянные расходы",
+                      ),
+                    ],
+                    [
+                      "endCash",
+                      t("Апта соңындағы ақша", "Деньги к концу недели"),
+                    ],
+                    [
+                      "withoutCollection",
+                      t(
+                        "Қарыз қайтарылмаса қалған ақша",
+                        "Остаток без погашений долгов",
+                      ),
+                    ],
+                  ] as const
+                ).map(([key, label]) => (
+                  <tr key={key}>
+                    <th>{label}</th>
+                    <td>{money(base[key])}</td>
+                    <td>{money(stress[key])}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>
+            {t("Шығынды жабатын сатылым", "Продажи для покрытия затрат")} ·{" "}
+            <strong>
+              {base.breakEven === null
+                ? t("Оң маржа қажет", "Нужна положительная маржа")
+                : money(base.breakEven)}
+            </strong>
+          </p>
+          <h3>{t("Неге назар аудару керек", "Что требует внимания")}</h3>
+          <ul>
+            {stress.gap > 0 && (
+              <li>
+                {t("Төлем тапшылығы", "Дефицит для платежей")} ·{" "}
+                {money(stress.gap)}.{" "}
+                {t(
+                  "Жаңа сатып алуды жоспарламас бұрын міндетті төлемдер мен қолдағы ақшаны тексеріңіз.",
+                  "Перед новой закупкой проверьте обязательные платежи и доступные деньги.",
+                )}
+              </li>
+            )}
+            {stress.profit < 0 && (
+              <li>
+                {t(
+                  "Жоспарланған түсім шығындарды жаппайды. Өзіндік құнды, тұрақты шығындарды және бағаны қайта тексеріңіз.",
+                  "Плановая выручка не покрывает затраты. Перепроверьте себестоимость, постоянные расходы и цену.",
+                )}
+              </li>
+            )}
+            {stress.withoutCollection < 0 && (
+              <li>
+                {t(
+                  "Қарыз кеш қайтарылса, ақша жетіспейді. Клиенттермен төлем күнін нақтылаңыз.",
+                  "При задержке погашений возникает нехватка денег. Уточните даты платежей с клиентами.",
+                )}
+              </li>
+            )}
+            <li>
+              {t(
+                "Қолдағы ақша мен төлем күндерін апта ішінде қайта тексеріңіз.",
+                "Перепроверяйте доступные деньги и даты платежей в течение недели.",
+              )}
+            </li>
+          </ul>
+        </section>
+      )}
+    </Card>
+  );
+}
+
+function DebtRisk() {
+  const { api, scope } = useRuntime();
+  const { business } = useBusiness();
+  const { locale } = useI18n();
+  const [cursor, setCursor] = useState("");
+  const q = useQuery(
+    researchQuery({
+      api,
+      scope,
+      businessId: business.id,
+      enabled: true,
+      demo: false,
+      resource: "debt-risk",
+      params: { limit: "25", ...(cursor ? { cursor } : {}) },
+      sample: () => demoRisk(business.id),
+      read: (v) => readRisk(v, business.id),
+    }),
+  );
+  return (
+    <Card>
+      <h2>
+        {locale === "kk"
+          ? "Қай қарызды бірінші тексеру керек"
+          : "Какие долги проверить первыми"}
+      </h2>
+      {q.isError ? (
+        <ErrorState error={q.error} retry={() => void q.refetch()} />
+      ) : !q.data ? (
+        <Spinner />
+      ) : (
+        <RiskReport snapshot={q.data} allowNavigation />
+      )}
+      <div className="actions">
+        {cursor && (
+          <Button variant="secondary" onClick={() => setCursor("")}>
+            {locale === "kk" ? "Басына" : "В начало"}
+          </Button>
+        )}
+        {q.data?.next_cursor && (
+          <Button onClick={() => setCursor(q.data!.next_cursor!)}>
+            {locale === "kk" ? "Келесі" : "Далее"}
+          </Button>
+        )}
+      </div>
+    </Card>
+  );
+}

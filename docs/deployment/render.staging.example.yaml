@@ -1,0 +1,40 @@
+# REVIEW TEMPLATE ONLY. This file does not deploy or identify an approved target.
+# Owner must replace the branch, approve a separate service/project and supply
+# isolated DB/Auth/origin values. Do not import it into the existing demo service.
+# Runtime does not run migrations or seed. AI/photos intentionally unconfigured.
+services:
+  - type: web
+    name: qadam-api-staging-template
+    runtime: python
+    plan: free
+    region: singapore
+    branch: OWNER_APPROVED_BRANCH_REQUIRED
+    rootDir: apps/api
+    autoDeployTrigger: "off"
+    buildCommand: pip install uv==0.12.10 && uv sync --locked --no-dev
+    startCommand: uv run --no-sync python deploy_start.py
+    # Liveness only. The owner must perform the separate DB/schema/Auth gates below.
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.12
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: JWT_ISSUER
+        sync: false
+      - key: JWT_AUDIENCE
+        value: authenticated
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: AI_PROVIDER
+        value: gemini
+      - key: AI_FALLBACK_OPENAI
+        value: "false"
+      - key: ASSISTANT_ENABLED
+        value: "false"
+      - key: LIVESTOCK_DEMO_MODE
+        value: "false"

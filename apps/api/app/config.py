@@ -30,6 +30,7 @@ class Settings(BaseSettings):
     ai_model: str = Field(default="", pattern=r"^(?:gemini-[a-zA-Z0-9._-]+)?$")
     assistant_enabled: bool = False
     assistant_daily_limit: int = Field(default=20, ge=1, le=200)
+    lab_daily_limit: int = Field(default=30, ge=1, le=300)
 
     @field_validator(
         "database_url",

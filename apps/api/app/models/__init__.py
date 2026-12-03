@@ -56,9 +56,13 @@ class Venue(Base):
 
 class Business(Base):
     __tablename__ = "businesses"
-    __table_args__ = tuple(i18n_constraint(field) for field in ("name", "description"))
+    __table_args__ = (
+        *tuple(i18n_constraint(field) for field in ("name", "description")),
+        CheckConstraint("NOT is_public OR venue_id IS NOT NULL", name="public_venue"),
+    )
     id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
-    venue_id: Mapped[UUID] = mapped_column(ForeignKey("qadam.venues.id"), index=True)
+    venue_id: Mapped[UUID | None] = mapped_column(ForeignKey("qadam.venues.id"), index=True)
+    is_public: Mapped[bool] = mapped_column(Boolean, server_default="true", default=True)
     slug: Mapped[str] = mapped_column(String(100), unique=True)
     name: Mapped[str] = mapped_column(String(200))
     category: Mapped[str] = mapped_column(String(100))
@@ -74,6 +78,18 @@ class Membership(Base):
     user_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
     business_id: Mapped[UUID] = mapped_column(ForeignKey("qadam.businesses.id"), primary_key=True)
     role: Mapped[str] = mapped_column(String(20), default="owner")
+
+
+class BusinessCreationRequest(Base):
+    __tablename__ = "business_creation_requests"
+    created_by: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    key: Mapped[str] = mapped_column(String(200), primary_key=True)
+    request_hash: Mapped[str] = mapped_column(String(64))
+    business_id: Mapped[UUID] = mapped_column(ForeignKey("qadam.businesses.id"))
+    response_json: Mapped[dict] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.clock_timestamp()
+    )
 
 
 class CatalogItem(Base):

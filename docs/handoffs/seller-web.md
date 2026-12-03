@@ -1,3 +1,15 @@
+# Seller web — публичный релиз QadamX: слияние локальных функций, 2026-12-03
+
+Ветка `integrate/local-features` → `release/public`. Слиты `feature/qadam-cross-device-readiness`
+(65638fb) и hosted-изменения. Сделано: hosted-лаборатория `/lab/*` (малые модели на Python +
+Gemini вместо Ollama/Whisper), `shared/lab.ts` (статус модели, лимит, тексты RU/KZ),
+`LabAdvice`, перевод `Sale`/`NeuralLab`/`CourseworkLab`/`ShopStudio`/`WeekForecast` на `/lab/*`,
+снят флаг `VITE_LOCAL_AI`; CSS лаборатории переведён на токены; миграция 0010 применена к
+Supabase `qadam-public`. Проверки: API pytest 1004 passed + ruff; web tsc, eslint, prettier,
+vitest 690 passed, check:api, Playwright e2e 44 passed (демо, заглушки API). Живая проверка —
+см. `docs/PUBLIC_RELEASE.md`. Ограничения: лимит Gemini в памяти процесса; голос на телефоне
+не проверен. Следующий шаг: живая проверка после деплоя, правило Rewrite `/*` в Render.
+
 # Seller web — главная кабинета и помощник, 2026-10-18
 
 Ветка `feature/cabinet-ai-first`, [PR #88](https://github.com/foxfordkz-cyber/qadamx-taraz/pull/88).
@@ -814,3 +826,358 @@ Fetch/prune и ff-only pull успешны; main остался 2518b2e. Пер�
 `AI_API_KEY` от владельца); остальные экраны (кабинет — долги, платежи, аналитика и др.)
 получают новый стиль через токены, но отдельно не пересняты. Следующий шаг: после секретов —
 пройти сценарий регистрации→продажа→оплата→аналитика на живом URL и снять скриншоты.
+## Stage 6 — локальная интеграция Research и factual validation, 2026-10-25
+
+Отдельный worktree `work/qadam-diploma-integration`, ветка
+`integration/diploma-research-ai-validation`, без upstream и без push.
+Research PR100/head `1ece13a1a255e301526af93bb7ac38faeba0b047` и исходные
+ветки не изменены. Main по финальному fetch: `2518b2e80b8c8ef881063a968645382d61aeb37e`.
+Проверенный локальный Stage1 bundle: delivery `17f6f6037d6bcc2eadb9711aa2d04f275833a751`,
+implementation `6ac5266abddffa7f1278d403ece55cc3eba457a1`.
+Merge только в локальную integration: `ae43dc25543ab261511c8b5f5982c7dfe8112da8`.
+Единственный конфликт в DECISIONS: сохранены обе добавленные секции.
+
+Новые harness/E2E: `3c9ed301a0e0d087298b0fb80b558f527d8b75d3`.
+Пути: `apps/api/tests/diploma_browser_server.py`,
+`apps/web/e2e/diploma.acceptance.ts`, `apps/web/e2e/diploma.playwright.config.ts`.
+Production Auth/ledger/UI, generated contracts и frozen 42 не редактировались
+поверх исходных реализаций. Новых production-дефектов в combined-прогонах не выявлено.
+
+Фактически прошли 526 backend, 639 frontend unit/component и 86 E2E;
+typecheck/lint/format/build/check:api/Ruff — passed. Первый backend запуск
+потребовал исправления только shell isolation variables, второй — pytest basetemp;
+полный повтор прошёл без пропусков. Детали, команды и ограничения:
+`docs/diploma-evidence/integration/combined-test-report.md`.
+
+Полный seller SQL-сценарий: клиент → продажа 3000/1000 → доплата 500 → reversal
+доплаты → текстовый offline AI draft 1200/1200 → явное сохранение → analytics,
+assistant, Research, risk/open-sales, feedback/reload/account switch. Итог SQL:
+4200₸ продаж, 2200₸ поступлений, 2000₸ долга; повтор не создаёт дубль.
+Assistant read-only проверен fingerprint всех journal rows. Stage1 comparison:
+старый валидатор 19 false accepts из 24 invalid, новый 0; все 18 valid сохранены.
+Это 42 синтетических paired cases, не показатель качества живой модели.
+
+19 реальных browser screenshots, пять editable Mermaid, test/experiment results,
+release/readiness и границы авторства: `docs/diploma-evidence/integration/`.
+Тестовые перезаписи старых screenshot-документов сохранены в `tmp/stage6/`
+и восстановлены в исходных путях; новые доказательства лежат отдельно.
+
+Новая демонстрация этого этапа: http://127.0.0.1:4297/login, API 8316,
+новая disposable БД `qadam_research_browser_stage6_demo_test` на loopback 55439.
+Это **локальный synthetic JWT issuer + OFFLINE AI stub**, не Supabase live.
+Тестовый вход и точные команды: `docs/diploma-evidence/integration/demo-scenarios.md`.
+PID текущего запуска/логи только локально: `tmp/stage6/demo-processes.json`.
+Предыдущий адрес 4298 выше относится к прошлому этапу и этим запуском не проверялся.
+
+GO для локального командного review/учебной демонстрации; NO-GO для production.
+PR100 остаётся Draft/mergeable, Vercel status success только для Research.
+Preview требует Vercel login, новый hosted OpenAPI probe завершился timeout 40s;
+предыдущее наблюдение 0.7.2 не считается свежей проверкой. Live AI, hosted auth,
+физические устройства, реальные исследования и shared migration — не запускались.
+Следующий шаг: review капитана и отдельное разрешение на публикацию integration,
+затем staging rollout/0009/backup и live acceptance. Main merge/deploy не выполнялись.
+Финальный docs commit этого этапа: `git log -1 --format=%H` в integration worktree.
+
+
+## 2026-11-05 — core functional audit (local only)
+
+- Branch: `fix/qadam-core-functional-audit`; source `8f5958bb0d7968730a37c87534c60d1fb5229c52`.
+- Fixed CORE-AUTH-001: safe RU/KZ error categories, explicit five-second API liveness check and retry. No AuthProvider, JWT, ledger or contract changes.
+- Production files: `apps/web/src/app/pages.tsx`, new `app/login-errors.ts`, `shared/i18n/ru.ts`, `shared/i18n/kk.ts`.
+- New regression coverage: login classifier/health timeout, real-browser RU/KZ login errors, three exact offline extraction phrases; real PostgreSQL four Kazakh assistant questions and full repayment of one of multiple debts. Existing financial browser test now explicitly compares `/summary`, UI after reload and SQL.
+- Financial checkpoint verified: sales 4200 KZT, receipts 2200 KZT, debt 2000 KZT. Synthetic isolated DB only. AI responses and local identity provider are test doubles, not live-provider acceptance.
+- Authoritative run results, environment incidents and commands: root `QADAM_FUNCTIONAL_AUDIT.md`; bug reproduction: `QADAM_BUGFIX_REPORT.md`; 40 scenario groups: `QADAM_REGRESSION_MATRIX.md`. Raw local logs in `tmp/core-audit/`; curated evidence in `docs/qa/core-functional-audit/`.
+- Customer editing is NOT IMPLEMENTED. Real Supabase/provider/device acceptance and merchant model accuracy remain NOT VERIFIED. Do not promote offline tests to live acceptance.
+- No push, PR, merge or deploy authorized in this task. Local result commit: `git log -1 --format=%H fix/qadam-core-functional-audit`. Review the reports before any later publication; no automatic integration.
+
+## 2026-11-07 — cross-device readiness candidate (local only)
+
+- Branch: `feature/qadam-cross-device-readiness`, base `f2156fa6bb92016eb455b7fc1c6abf6de5ef40a8`.
+  Verified implementation: `d4420fe6bc7d136b9f58bf737633840519491f78`; later documentation
+  commits do not change the application. Task worktree: `work/qadam-cross-device-readiness`.
+- Added `app/BusinessOnboarding.tsx`: zero-membership signup/login can create a private
+  shop, recover a lost result using the same opaque user/API-scoped key, and enter the
+  cabinet only after `/me` confirms membership. No auto-POST or local owner grant.
+- Added `features/seller/EditCustomer.tsx` and Customers dialog: normalized metadata
+  snapshots, safe same-assignment retry, conflict/refetch, returned ID/tenant/field
+  validation, Unicode limits and late-session isolation. Historical "not implemented"
+  statements above describe the earlier candidate, not this branch.
+- Owner catalog now uses authenticated `/businesses/{id}/catalog`; private shops stay
+  off public listings. API schemas/examples/generated TS are synchronized at additive
+  version0.8.0. Backend migration0010 was applied only to isolated local test databases.
+- Existing financial ledger, AuthProvider/JWT implementation, RU/KZ visual design,
+  research, feedback, public modules and mobile sources are preserved. Manual-only
+  hosting validation no longer requires optional AI/storage secrets. Runtime SQL
+  provisioning is an inert reviewed template, not an applied cloud change.
+- Actual tests: pytest911/911, final runtime-role9/9, Vitest665/665 (49 files), new-owner
+  browser11/11, strengthened layout10/10, existing full-flow browser22/22; TypeScript,
+  lint, format, build, Ruff and both contract checks passed. Initial failures and
+  exact reruns are disclosed in `QADAM_CROSS_DEVICE_TEST_RESULTS.md`.
+- New-owner financial scenario:4200 KZT sales/2200 receipts/2000 debt, four rows,
+  same-key replay, customer editing with unchanged ledger, reload, logout/login,
+  independent context and accountB denial. UI/API/SQL matched;16 restored table
+  hashes/counts matched. These use synthetic isolated Auth/AI and real PostgreSQL.
+- Screenshots: `docs/qa/cross-device/README.md` (15 curated images,360/390/768/1366/1920,
+  RU/KZ). **EMULATED**, not physical phone or second-laptop verification.
+- Reproduce from `apps/web`: `npm ci`, `npm run typecheck`, `npm run lint`,
+  `npm run build`, `npm run format:check`, `npm run check:api`,
+  `npm test -- --maxWorkers=1 --testTimeout=15000 --hookTimeout=60000`.
+  For real local SQL/browser commands and NEW EMPTY DB safety gates, follow
+  `QADAM_CROSS_DEVICE_TEST_RESULTS.md`; do not run fixture migrations against shared DBs.
+- Public NO-GO: hosted API observed0.7.2 lacks this candidate; real Supabase/email,
+  approved hosted origins/migration/runtime role, physical devices and live AI remain
+  unverified. No real or paid provider request was made. Seven moderate dev dependency
+  advisories remain; production npm audit reports zero findings.
+- Next owner step: review five root `QADAM_*` reports and approve isolated hosting,
+  exact callback/allowlist, managed DB/backup/migration and live acceptance separately.
+  No push, PR, merge, deploy or shared DB mutation is authorized or performed here.
+
+### 2026-11-07 — actual local login CORS defect and running user session
+
+The user reproduced login failure despite API health200. Direct browser preflight
+returned400: the local test issuer omitted Supabase SDK apikey/x-client-info/
+x-supabase-api-version headers. Previous routed Playwright requests concealed it.
+Only the loopback test issuer now allows these headers; exact origin restrictions,
+JWT, memberships and production CORS remain unchanged. Regression verifies normal
+browser login/reload without request interception, and HTTP preflight accepts SDK
+headers while rejecting unrelated origins/headers. Pytest1/1 and browser4/4 passed
+(new-owner ledger workflow, mobile RU/KZ pages, un-intercepted login).
+
+Current user environment: http://127.0.0.1:4316 (API8336, PostgreSQL55444), isolated
+`qadam_research_browser_user_cors_20261107_test`. Owner a@research.example.test uses
+the fixture's documented synthetic-local-only password; c is also registered by the
+financial regression. This is not real Supabase or live AI. Identity state is in
+process memory; the fixture refuses restarting over a nonempty DB. Preserve its DB.
+Browser login and loaded analytics/research were also verified interactively in IAB.
+The earlier4314/8334 environment and its data were preserved. Background launch
+commands were policy-blocked; new servers run in managed terminal sessions and were
+left running at the user's request. Details/logs: ignored tmp/user-session-20261107/.
+No push, merge, deploy or shared database changes.
+
+## 2026-11-07 — persistent local restoration
+
+New START_QADAM/STOP_QADAM/CHECK_QADAM and RESET_QADAM_PASSWORD launch a persistent
+LOCAL DEVELOPMENT environment at http://127.0.0.1:4318/local. Real React build is
+served by FastAPI; owned PostgreSQL17/55445 stores ledger, durable SQLite stores
+local identities/hashed passwords/rotating refresh sessions, disk ES256 key keeps
+sessions valid across restart. Existing JWT claim validation and tenant membership
+remain enabled. Production AuthProvider, ledger and shared contracts unchanged.
+Files: scripts/local_runtime.py, apps/api/tools/local_auth.py, local_app.py,
+local_console.html; standalone tests/test_persistent_local_auth.py and opt-in
+web e2e/persistent-local.*. Data/credentials/models stay outside Git in
+%LOCALAPPDATA%/QadamX-local, protected by Windows user ACL. Old55444 cluster dump
+preserved in tmp/local-restoration-backup; old ephemeral identities not reassigned.
+
+Own checks: pytest11, Vitest68/6files, TypeScript/build, Ruff/targeted ESLint and
+Chrome full financial+STOP/START+SQL/tenant/research/feedback scenario1 passed
+(2.1min). UI/API/SQL matched4200/2200/2000 KZT,4 immutable operations. Initial
+temp ACL/startup/cold-build failures disclosed in QADAM_LOCAL_FUNCTIONAL_READINESS.md.
+No real AI/provider call, physical microphone or Windows reboot is claimed here.
+See QADAM_LOCAL_START_GUIDE.md. User now requests free local AI feasibility; models
+are being evaluated separately, not silently substituted for production providers.
+No push/PR/merge/deploy/shared DB changes. Leave owned runtime running for user.
+
+### Final acceptance result
+
+Chrome: 2/2 passed (1.4m), separate cluster tmp/local-final-acceptance-1794037541.
+UI/API/SQL agree: sales4200, receipts2200, debt2000 KZT, four ledger operations.
+Owner/customer creation, sale, partial payment, repayment/reversal, history,
+Dashboard, 7/30-day analytics, research insufficient history, debt rules,
+feedback, tenant isolation, logout/login and full STOP/START passed.
+Actual local Whisper file -> API normalization -> model -> draft -> visible UI
+passed; all financial fields stayed empty and balances unchanged. Browser supports
+secure context/MediaRecorder/getUserMedia; physical microphone not exercised.
+No cloud calls. TypeScript, targeted ESLint, API type check and project Ruff passed.
+Screenshots and actual audio timing: apps/web/test-results/persistent-local.*.
+No push, merge, deploy, shared DB change or Windows reboot.
+
+## 2026-11-07 — Whisper to configured cloud extraction
+
+Added request-scoped WhisperExtractionProvider in tools/local_ai.py, wired only
+by local_app when a real provider is configured and local Whisper exists. Audio
+stays local, only pinned STT text reaches existing Gemini/OpenAI adapter. Existing
+25-second deadline, strict JSON, factual grounding, memberships and explicit
+confirmation remain. No extra parsing retry. Assistant implementation already
+selects authenticated fact IDs and renders RU/KZ on server; it remains disabled
+without configuration, not falsely represented as a working live model.
+Current ai.env has no key/model. Hardware i3-1220P, 7.7GiB RAM, ~0.8GiB free;
+only downloaded Qwen3:0.6b available, prior real evaluation 3 timeouts and a wrong
+amount. No larger model installed or live cloud call made. Full AI/physical-mic
+acceptance is BLOCKED; previous Whisper-file/financial E2E does not prove it.
+New bridge tests are explicit provider doubles, not real AI measurements.
+Validation: 30 extraction/voice boundary tests and 89 assistant semantics tests passed; Ruff and diff check passed. Live provider and physical microphone not run.
+
+## 2026-11-17 — editable free Whisper text, advice mode and Taraz reference
+
+Local build only: VITE_LOCAL_AI gates free transcription and a separate labelled
+Gemini business-advice tab. Existing shop-fact mode stays intact. Quota0 is explicit;
+no automatic request/retry/save. Advice clears/cancels on business/account/locale
+change. Local status fetch has5s deadline and retry UI. START offers synthetic AI
+runtime versus original offline runtime, never merges their data.
+
+Research includes TarazReference.tsx and downloadable taraz-open-data.json:
+4 Taraz markets from the regional administration's publication28.05.2025;
+retail161.5/wholesale108.1 billionKZT are Jan–Apr2025 Zhambyl REGION aggregates,
+not Taraz city or shop totals. Source and check date17.11.2026 shown in RU/KK.
+No private merchant transactions, assumed addresses, partner claims, seed writes
+or forecast input. Exact source is recorded in JSON and QADAM_LOCAL_START_GUIDE.md.
+
+65 focused frontend tests PASS across6files; final advice/reference edits rechecked
+5/5. TypeScript, targeted ESLint, API contract check PASS. Local production build
+PASS, existing >500kB chunk warning. Backend79PASS. No new live Gemini calls;
+the prior grant is exhausted, local money operations remain available.
+Browser reproduction (synthetic existing account, no money writes/cloud calls):
+set QADAM_LOCAL_TOOLS_HOME to checkout/tmp/gemini-browser-20261115, then from
+apps/web run `npx playwright test -c e2e/local-tools.playwright.config.ts`.
+First run passed reference/download/RU-KK/Whisper, then failed because the test
+looked for the Dashboard assistant trigger on Sale. Corrected test navigates to
+/seller before opening the panel. Second run exposed an overly exact accessible
+name (the actual Dashboard button includes its description); fixed the locator.
+Full corrected Chrome rerun:1PASS/23.2s (35.3s including startup). Verified real
+login, RU/KK reference, JSON download,390px no horizontal overflow, real Whisper
+file→editable transcript, correction, quota0 disabled advice, zero draft/financial/
+assistant/advice POSTs and unchanged cloud allowance. No product failure is hidden
+by a targeted rerun. Screenshots remain ignored under apps/web/test-results.
+Physical microphone not exercised; audio is
+the existing Windows Irina synthetic WAV, processed by real offline Whisper.
+
+## 2026-11-17 — actual paid model acceptance under renewed owner grant
+
+Owner explicitly renewed10calls/$0.30 synthetic-only. Added optional editable
+Whisper transcript path and RU/KK advice live acceptance in local-gemini.acceptance.ts.
+No key in source; allowance outside Git. Five actual calls used,5left; $0.15 reserved,
+actual billing unavailable. All five provider calls succeeded; no paid auto-retries.
+Voice full browser/API/SQL7,000/3,000/4,000 KZT PASS53.9s, including post-ASR name
+correction Морат→Марат, real Gemini candidate selection, explicit save, fact-bound
+RU/KK Assistant and reload. This synthetic account is separate from the previously
+open user's test account; all prior records remain.
+
+Real general RU advice was displayed; initial combined live test then found a
+product defect: locale remount reset the advice tab. Preserve the selected tab in
+identity/business-scoped ModeContext outside the locale-keyed private Session.
+Private question/answer still clear on locale change; identity/business resets mode.
+Remove fact-only intro in advice mode. Added Dashboard regression;33component tests
+PASS, TypeScript/lint/build/contracts PASS. First new test had a test-only TypeScript
+option error and then targeted Analytics (whose panel closes on locale change);
+corrected Dashboard regression passes. KK-only live continuation PASS18s, no RU
+resend. Combined two-language test was not rerun; don't report a clean full suite.
+
+Local runtime remains ready; chat browser has existing signed-in AI TEST account,
+advice tab and voice sale tab left open. Background Chrome auto-login helper was
+blocked by automatic approval review; used regular browser UI without a helper.
+No microphone was activated by agent. Physical audio acceptance remains user's
+next check; displayed evidence comes from real model calls plus synthetic WAV.
+
+## 2026-11-17 — expanded official Taraz reference
+
+Research reference now includes seven named markets (added Ақсай, Нұралы,
+Ауыл Береке) and city infrastructure totals: 14 markets, 4 specialized / 10
+universal, 9,200 trading places, 355,914 m². Source:
+https://www.gov.kz/org/zhambyl-kasipkerlik/activities/67953 . The source describes
+2024 results and 2023–2025 plans but does not date the city counts precisely;
+JSON uses null dates and both languages explicitly warn these are not 2026 totals.
+Existing regional figures and dated source remain unchanged. No ledger, forecast,
+customer, backend or Auth data changed; downloadable JSON retains provenance.
+
+Verified: reference component 1 PASS, TypeScript and targeted ESLint PASS,
+local frontend build PASS (existing large-chunk warning), diff check PASS.
+Running local app verified in browser in RU and KK with all seven names,
+city totals and historical scope visible. Updated old local-tools E2E's market
+count; did not run that exhausted-budget scenario against an active allowance.
+Backend/database/Auth report READY. No model requests made in this task;
+status at verification showed 3 remaining calls (previous task snapshot was 5).
+Do not treat this allowance as a Google quota or replenish it by replacing a key.
+
+## 2026-11-17 — hide local diagnostic banner
+
+At the user's request, local_app no longer injects /local/banner.js into React
+pages. Diagnostics remain at /local; model budgets, confirmation, Auth and data
+are unchanged. Python compile and diff check passed. Restarted the same owned
+synthetic runtime; frontend/backend/database/Auth READY, 3 AI calls remaining.
+Browser dashboard verified without the yellow strip; screenshot tmp/banner-removed.jpg.
+
+## 2026-11-23 — local coursework laboratory
+
+Open /seller/research#coursework-lab with the local seller account. The local API
+replays the approved GRU-42 checkpoint on the UK holdout (7/30 days), compares
+weekly naive and observed gross sales in GBP, and serves the aggregate workbook.
+The extension covers Dec 2009–Nov 2010 from Chen, Online Retail II (CC BY 4.0).
+It is disjoint from the 373 coursework dates and excluded from model training.
+Rebuild aggregates with scripts/build_coursework_data.py using the approved
+Coursework_Submission.zip and the UCI-502 archive. Source DOI links and filter
+definitions are in the workbook. Qwen3:0.6b uses Ollama on localhost:11434 and
+selects sentences from retrieved public research passages in RU/KK. When Ollama
+is unavailable, the UI labels retrieved passages separately. Start Ollama on
+Windows before the local Qadam launcher. No Gemini budget is required.
+Three backend regressions passed; signed-in Chrome acceptance (30-day chart,
+table, local generation and Excel download) passed. All 738 exported workbook
+rows were reconciled with the processed CSV.
+
+## Local research assistant — 2026-11-23
+
+The research lab now indexes excerpts from 18 approved coursework pages, four
+repository contracts and public data. Loopback Ollama Qwen3 1.7B generates prose
+from ranked passages. Evidence opens locally by document ID. Unsupported figures,
+incomplete or missing responses show excerpts only. The small models can still
+misinterpret a source; Kazakh debt-age acceptance returned excerpts only.
+Four backend checks passed. Signed-in Chrome typed a free-form debt-age question,
+received a Qwen answer referring to the sale, verified the analytics source and
+downloaded the workbook (52.9s). Cloud counter stayed at two.
+
+## 2026-11-23 · Local shop studio
+
+Open `/seller/deep-learning` in a signed-in local cabinet. The first screen plans today's receipts from the active shop's server summary. The seller can describe a target, new sales and expected debt collections to loopback Qwen3 1.7B, review its proposed amounts, edit the payment share and inspect the remaining gap. This is a read-only calculation. The language model receives the entered text and candidate amounts. It does not need store balances or a Gemini allowance.
+
+The shop-pattern tool trains a 7→3→7 autoencoder on up to 180 complete days from that specific ledger. It reserves 28 days for threshold calibration and seven days for scoring. Weekday medians come exclusively from training. Fewer than 91 days or insufficient training variation produce an explicit data requirement. Flags indicate unusual windows and require human interpretation.
+
+The optional benchmark uses public UK sales in GBP. MLP, LSTM and GRU replay seed-42 checkpoints, with a seasonal reference, editable history, weekly occlusion and held-out error inspection. A separate public-data autoencoder has its own weights. Download the existing workbook from that section. Feedback collection and the public Taraz panel were removed from the research screen. The feedback API and stored records remain available to existing clients.
+
+Verified locally: 11 backend tests, 27 related component tests, TypeScript, lint of the new screens and React build. Two signed-in Chrome scenarios exercised shop planning, model comparison, counterfactuals, memory, anomaly thresholds, RU/KZ, 390 px, source retrieval and dataset download. A further Chrome run parsed “25 мың / 15 мың” using local Qwen into 25000 / 15000 before applying and editing the plan. Two separate browser regressions exercised business research navigation and errors. Model performance on a merchant population has not been evaluated.
+
+## 2026-11-24 · Seven-day sales forecast
+
+Open `/seller/deep-learning#week` after local sign-in. The shop tab forecasts seven daily sales totals in KZT using up to a year of completed ledger days. It requires 112 days and sufficient activity. A CPU-trained temporal Conv1D reads a 14-day window and predicts seven days directly. Four earlier seven-day windows select between it and repeating the previous week by aggregate MAE. Selection precedes the final refit and uses no test observations. The screen reads ledger data under the existing business membership check.
+
+The UCI Online Retail tab replays the first seven held-out days, 9–15 November 2011, in GBP. The initial fit used 315 days, validation used the following 28, and the final fit used 343. Test MAE/RMSE were 13,043.74/20,102.87 for Conv1D and 10,501.73/14,393.42 for the seasonal baseline, which also won validation. This is a separate seed-42 experiment. Reproduce the public replay from `apps/api` with `.venv/Scripts/python.exe -m tools.weekly_cnn`.
+
+Verified locally with 14 backend tests, 13 related frontend tests, TypeScript, lint checks on the change, the frontend build and an authenticated Chrome scenario in RU/KZ including a 390 px viewport. The current test shop has six complete days and displayed the short-history message. The seven-day forecast and observed sales were verified on the public replay.
+
+## 2026-11-25 · Basket recommendations in the local sales studio
+
+Open the local seller cabinet, then **Студия продаж → Дополнить корзину** or **Сауда студиясы → Себетті толықтыру** at `/seller/deep-learning/basket`. Choose up to three catalogue items or reveal a masked historical receipt. All inference runs in the browser from a lazy-loaded checkpoint. The page uses a public UK gift catalogue. Local merchant adoption would require line-item receipts with stable product IDs and separate evaluation.
+
+Training source: D. Chen, [Online Retail II](https://doi.org/10.24432/C5CG6D), UCI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Train with `python scripts/train_basket_model.py <UCI-502.zip>` using numpy and openpyxl. Data preprocessing keeps positive UK purchases and distinct catalogue products per receipt. Select 120 products by training-period receipt frequency. Training covers December 2009 through October 2010. Model: learned 24-dimensional item embeddings, mean pooling, a 48-unit ReLU layer and a masked softmax objective. Seed 42; 20 epochs. Shipped data contains weights, aggregate metrics, catalogue labels and the product sets for six held-out examples. No customer or invoice identifiers are exported.
+
+Held-out evaluation: November 2010, one fixed mask per eligible receipt, seed 73. One to three products are visible; all remaining catalogue items form the target set. At least one of the top three matched in 822/1685 receipts for the neural model, 498/1685 for training popularity, and 823/1685 for the cosine co-purchase baseline. Training used 10,773 eligible receipts. These figures measure recovery of hidden products; commercial impact requires a separate field evaluation.
+
+Verified locally in signed-in Chrome: entry through the studio, RU/KZ, all three recommendations, revealing a real match, switching receipts, removing all items, recomputing a custom basket, reload and a 390 px viewport. The existing seven-day Conv1D browser regression also passed. Two inference unit tests passed, including parity with the offline rankings across all six samples. TypeScript, the local Vite build, targeted ESLint and Python Ruff passed.
+
+## 2026-11-25 · Weekly stock planning by product
+
+Open `/seller/deep-learning/stock` from the local seller studio. Compare a quantile MLP (8 → 32 → 16 → 2), a radial basis function network (24 training-set centres with a learned output layer), and empirical P50/P90 from the last eight weeks. Switch SKU and held-out week, reveal observed unit sales, or enter eight weekly totals for your own item. The editable stock level determines the indicative top-up, rounded up to whole units. Own-item figures stay in the browser and carry no store-specific accuracy claim.
+
+Source: D. Chen, [UCI Online Retail II](https://doi.org/10.24432/C5CG6D), CC BY 4.0. Aggregate positive UK lines with numeric invoices and merchandise codes into Monday–Sunday totals; deduplicate identical invoice/SKU/quantity/timestamp/price lines. Keep the 80 most frequent products by distinct pre-validation invoice count. Complete weeks span 2009-12-07 through 2010-11-28. Calendar weeks with no retained sales are zero. Observed sales exclude returns and omit unmet demand.
+
+Rebuild with `python scripts/train_stock_models.py tmp/uci-retail-ii.zip` (numpy, openpyxl, seed 42). Only preceding weeks enter the scale and features. Both networks use 45 epochs and train on 2,480 SKU-weeks. On the next 640 SKU-weeks (September 6–October 31), mean pinball loss across P50 and P90 selected MLP. Freeze weights and method selection before the final 320 SKU-weeks (November 1–28). Test MAE / mean pinball loss / count covered by P90: MLP 146.80 / 64.99 / 290, RBF 146.41 / 65.89 / 287, empirical baseline 145.99 / 69.35 / 244. The empirical baseline had the lowest median absolute-prediction error averaged over the test cases (MAE); MLP had the lowest combined quantile loss. Real inventory levels and supplier lead times are unavailable.
+
+Verified locally: six model unit tests (including inference parity for every held-out SKU-week), three signed-in Chrome scenarios (stock, basket and seven-day forecast), TypeScript, Vite build, targeted ESLint and Ruff. Stock acceptance exercised RU/KZ, both networks, P50/P90, actual sales, switching weeks and products, custom/zero history and 390 px layout.
+
+## 2026-11-25 · Local research assistant
+
+Open `/seller/deep-learning#research-rag` after signing in. Auto mode searches the project's documents and studio artifacts. For other topics it can answer from the installed Qwen model. The screen identifies the basis of each answer. In the personal-text mode, paste a passage or select up to four UTF-8 TXT/Markdown files (32 KiB each). Search ranks overlapping excerpts within the request. The answer links to the project source or identifies the selected file and passage. Closing the form clears its material. The feature uses loopback Ollama and requires no cloud key. Store totals remain available through the seller report.
+
+Two signed-in Chrome scenarios passed with local Qwen3 1.7B. The assistant cited the basket evaluation on 1,685 receipts, explained day and night in Russian, and selected the Kazakh club schedule from two files. The coursework validation source remained accessible. A separate general-knowledge question about lunar phases in Kazakh produced an inaccurate explanation. Use the source excerpts to check important claims. Live web search is unavailable.
+
+The seven related backend test modules passed all 48 tests in the isolated local PostgreSQL test run, including membership and file limits. TypeScript, the local Vite build, targeted ESLint and Python Ruff passed.
+
+## 2026-11-25 · Risk-focused seller studio
+
+The default /seller/deep-learning screen now opens Business risks, with cash stress, debt priorities, sales anomalies and a seven-day forecast. Experimental comparisons, basket recommendations and the research assistant are absent from this screen's navigation. Existing direct routes remain accessible. The Research entry is labelled Business risks in RU/KZ.
+
+The new seven-day cash scenario uses five explicit seller inputs: current available cash, expected sales, fixed payments, variable cost of those sales, and expected debt collections. Receipts depend on the selected immediate-payment share. A 10/20/30/50% sales decline scales revenue and variable costs while keeping fixed payments constant. Results show operating contribution after the entered costs, closing cash, cash without debt collections and break-even sales when contribution margin is positive. Inputs stay in component memory, reset on reload and business/session changes, and never become ledger writes. Existing ledger totals are displayed separately. No current cash balance is inferred from today's receipts.
+
+Debt priorities reuse the validated, paginated server debt-risk response and existing rule explanations. Neural anomaly detection and forecasts use existing business-scoped endpoints with their data sufficiency states. The scenario is arithmetic using seller assumptions. Default probability, a trained loss model and guaranteed profit are unverified. Costs are assumed paid within seven days, collection amounts are hypothetical, and intraweek due dates, inventory timing and omitted costs limit interpretation.
+
+Validation: 18 unit/contract-reader tests passed, plus TypeScript, targeted ESLint and the local Vite build. Signed-in Chrome checked a 20% sales reduction, collection dependency, a 13,000 KZT cash shortage at zero immediate payment, RU/KZ, 390 px layout, debt API and reload clearing.
+
+Final Chrome run passed all three scenarios: the risk screen (including real anomaly/forecast API responses), existing stock planning and basket recommendations. Build retains the existing large-chunk advisory.

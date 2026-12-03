@@ -15,18 +15,12 @@ import type {
   SellerIdentity,
 } from "./models";
 
-export interface BusinessInput {
-  name: string;
-  category: "clothes" | "food" | "home" | "other";
-}
 export interface SellerGateway {
   readonly mode: "live" | "demo";
   readonly canWrite: boolean;
   readonly canCreateCustomer?: boolean;
   readonly canUpdateInquiry?: boolean;
   me(signal?: AbortSignal): Promise<SellerIdentity>;
-  /** Self-service onboarding: the server creates the caller's own business. */
-  createBusiness?(input: BusinessInput): Promise<void>;
   inquiries(
     business: Business,
     cursor: string | null,
@@ -91,16 +85,6 @@ export function createLiveGateway(
       if (expectedUserId && identity.id !== expectedUserId)
         throw new ApiError(403, "ACCESS_DENIED");
       return identity;
-    },
-    async createBusiness(input) {
-      // Identity comes from the token on the server, never from this body.
-      await api.request("/me/business", {
-        method: "POST",
-        body: JSON.stringify({
-          name: input.name.trim(),
-          category: input.category,
-        }),
-      });
     },
     async inquiries(b, cursor, signal) {
       const read = requireBinding("inquiries");
@@ -194,12 +178,11 @@ export function createLiveGateway(
     },
     async catalog(b, signal) {
       const read = requireBinding("catalog");
-      // Contract has no private GET /catalog. Use the documented public shop-by-slug endpoint.
-      const result = read(
-        await api.request(`/businesses/${encodeURIComponent(b.slug)}`, {
-          signal,
-        }),
-      );
+      // Owner access must also work for private, self-service businesses.
+      const raw = await api.request(`${path(b)}/catalog`, { signal });
+      if (!raw || (raw as { id?: unknown }).id !== b.id)
+        throw new ApiError(403, "ACCESS_DENIED");
+      const result = read(raw);
       if (result.items.some((row) => row.business_id !== b.id))
         throw new ApiError(403, "ACCESS_DENIED");
       return result;

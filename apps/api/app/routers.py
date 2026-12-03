@@ -13,8 +13,9 @@ from app.auth import current_user
 from app.db import session_for_request
 from app.errors import APIError
 from app.localization import Language, localized
-from app.models import Business, Membership
-from app.services import analytics, customers, ledger, onboarding
+from app.models import Business, CatalogItem, Membership
+from app.services import analytics, customers, ledger
+from app.services import businesses as owner_businesses
 
 router = APIRouter(prefix="/api/v1")
 DB = Annotated[Session, Depends(session_for_request)]
@@ -43,27 +44,42 @@ def me(db: DB, user: User, lang: Language | None = None):
 
 
 @router.post(
-    "/me/business",
+    "/businesses",
     response_model=schemas.BusinessMembership,
-    responses={201: {"description": "Created"}, 200: {"description": "Already existed"}},
     status_code=201,
-    tags=["auth"],
-    description="Self-service onboarding: creates the caller's own (non-demo) business and "
-    "owner membership. Identity comes only from the verified token. Idempotent: if the "
-    "caller already owns a non-demo business, it is returned with 200 and nothing is created.",
+    tags=["onboarding"],
+    description="Create a private business and owner membership atomically. "
+    "Required Idempotency-Key scopes retries to the authenticated user. "
+    "No public listing is created.",
 )
-def create_own_business(
-    payload: schemas.BusinessCreate,
-    db: DB,
-    user: User,
-    response: Response,
-    lang: Language | None = None,
-):
-    business, created = onboarding.create_own_business(db, user, payload.name, payload.category)
+def create_business(payload: schemas.BusinessCreate, db: DB, user: User, key: Key):
+    result = owner_businesses.create(db, user, key, payload)
     db.commit()
-    if not created:
-        response.status_code = 200
-    return localized(business, schemas.BusinessMembership, lang)
+    return result
+
+
+@router.get(
+    "/business-creation-result",
+    response_model=schemas.BusinessCreationResult,
+    tags=["onboarding"],
+    description="Recover this user's creation by Idempotency-Key. "
+    "not_observed is not proof that an in-flight request failed.",
+)
+def business_creation_result(db: DB, user: User, key: Key):
+    return owner_businesses.result(db, user, key)
+
+
+@router.get(
+    "/businesses/{id}/catalog", response_model=schemas.OwnerCatalogResponse, tags=["catalog"]
+)
+def owner_catalog(id: UUID, db: DB, user: User, lang: Language | None = None):
+    ledger.require_membership(db, id, user)
+    rows = db.scalars(
+        select(CatalogItem).where(CatalogItem.business_id == id).order_by(CatalogItem.id)
+    )
+    return schemas.OwnerCatalogResponse(
+        id=id, catalog=[localized(row, schemas.CatalogResponse, lang) for row in rows]
+    )
 
 
 @router.get(
@@ -115,6 +131,23 @@ def create_customer(
 ):
     ledger.require_membership(db, id, user)
     result = customers.create(db, id, user, payload, key)
+    db.commit()
+    return result
+
+
+@router.patch(
+    "/businesses/{id}/customers/{customer_id}",
+    response_model=schemas.CustomerResponse,
+    tags=["customers"],
+    description="Update full editable customer fields with expected snapshot concurrency. "
+    "Already-saved desired state returns success; otherwise a stale expected snapshot returns "
+    "409 CUSTOMER_EDIT_CONFLICT. Customer identity and ledger references never change.",
+)
+def update_customer(
+    id: UUID, customer_id: UUID, payload: schemas.CustomerUpdate, db: DB, user: User
+):
+    ledger.require_membership(db, id, user)
+    result = customers.update(db, id, customer_id, payload)
     db.commit()
     return result
 

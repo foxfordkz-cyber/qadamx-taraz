@@ -110,9 +110,7 @@ describe("GET /me error is never a successful zero-membership response", () => {
       });
       // GET retries once after 1s; let the real retry policy finish.
       await screen.findByText(message, {}, { timeout: 3000 });
-      expect(
-        screen.queryByText(ru.createBusinessTitle),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByText(ru.noBusiness)).not.toBeInTheDocument();
       expect(screen.queryByLabelText(ru.business)).not.toBeInTheDocument();
       expect(document.body.textContent).not.toContain("private-placeholder");
       expect(qa.auth().demo).toBe(false);
@@ -127,10 +125,10 @@ describe("GET /me error is never a successful zero-membership response", () => {
       .mockRejectedValue(new TypeError("private-placeholder"));
     const qa = renderQa({ route: "/seller", fetcher });
     await screen.findByText(ru.network, {}, { timeout: 3000 });
-    expect(screen.queryByText(ru.createBusinessTitle)).not.toBeInTheDocument();
+    expect(screen.queryByText(ru.noBusiness)).not.toBeInTheDocument();
     fetcher.mockResolvedValue(json({ id: ids.a, businesses: [] }));
     await userEvent.click(screen.getByRole("button", { name: ru.retry }));
-    await screen.findByRole("heading", { name: ru.createBusinessTitle });
+    await screen.findByRole("heading", { name: ru.noBusiness });
     expect(qa.auth().session?.user.id).toBe(ids.a);
     expect(qa.auth().demo).toBe(false);
   });
@@ -142,7 +140,7 @@ describe("GET /me error is never a successful zero-membership response", () => {
       ),
     });
     await screen.findByText(ru.invalidResponse);
-    expect(screen.queryByText(ru.createBusinessTitle)).not.toBeInTheDocument();
+    expect(screen.queryByText(ru.noBusiness)).not.toBeInTheDocument();
     expect(document.body.textContent).not.toContain("private-placeholder");
   });
   it("marks a rejected JWT as expired and never creates memberships", async () => {
@@ -154,7 +152,7 @@ describe("GET /me error is never a successful zero-membership response", () => {
     });
     await screen.findByText(ru.unauthorized);
     await waitFor(() => expect(qa.auth().expired).toBe(true));
-    expect(screen.queryByText(ru.createBusinessTitle)).not.toBeInTheDocument();
+    expect(screen.queryByText(ru.noBusiness)).not.toBeInTheDocument();
     expect(qa.auth().demo).toBe(false);
   });
   it("reports missing API configuration without making a network call or assuming zero memberships", async () => {
@@ -177,7 +175,7 @@ describe("GET /me error is never a successful zero-membership response", () => {
       </QueryClientProvider>,
     );
     await screen.findByText(ru.apiUnavailable);
-    expect(screen.queryByText(ru.createBusinessTitle)).not.toBeInTheDocument();
+    expect(screen.queryByText(ru.noBusiness)).not.toBeInTheDocument();
     expect(fetcher).not.toHaveBeenCalled();
   });
 });

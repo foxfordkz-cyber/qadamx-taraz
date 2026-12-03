@@ -359,3 +359,266 @@ UI показывает ошибку и ручной ввод, а помощни
   черновика/ручного ввода (кроме демо). Кнопка выбора аудиофайла локализована.
 - Supabase: `public.alembic_version` под RLS, у `anon`/`authenticated` отозваны права на схему `qadam`
   (API ходит под ролью владельца БД и не затронут).
+## 2026-10-24 — Stage1 private ID-only assistant validation (local branch)
+
+Implementation `6ac5266abddffa7f1278d403ece55cc3eba457a1` replaces numeric-membership/free-prose validation with scoped
+fact identifiers and deterministic RU/KK server rendering. Every model-supplied name,
+value,unit,prose field is forbidden;reminder recipient/balance comes from current request.
+PublicRequest/Response/action/source enums andfinancial journal stay unchanged. Legacy
+validator exists only in offline tests. Valid signed daily journal deltas are retained.
+Frozen paired42case comparison passes finite FP0/FN0;not a live LLM accuracy claim.
+Not merged/deployed;laterresearchcandidate untouched;realDB/liveAI acceptance pending.
+
+## 2026-10-25 — Stage 7: source-grounded extraction, unchanged money boundary
+
+The existing private sales/repayment extraction now grounds supported RU/KK/mixed
+numeric evidence in integer tiyn and requires a spoken customer name form.
+Provider paid/debt labels cannot silently replace an explicitly quoted partial receipt.
+Unknown payment stays null; ambiguous source fragments request clarification.
+Duplicate JSON keys are rejected. This is bounded deterministic validation after the
+existing provider/schema checks, not a replacement LLM or learned classifier.
+
+Public contracts, provider configuration/retries, Auth, tenant checks, operation
+confirmation/idempotency, ledger, Research and Stage 1 factual assistant remain unchanged.
+No AI output writes money automatically. Unsupported grammar is handled conservatively,
+including one recorded over-clarification regression rather than a benchmark-specific fix.
+
+Frozen synthetic 100-case comparison: 71→99 full matches, 29 improved and 1 regressed.
+These injected-response results do not measure live LLM/ASR performance.
+Dataset, raw results, PostgreSQL/browser checks and limitations:
+`docs/diploma-evidence/ai-extraction/`. No deployment/shared DB modification.
+
+## 2026-10-25 — Stage 8: freeze before evaluation; preserve negative evidence
+
+Stage 7 is integrated unchanged onto the verified Stage 6 history in a separate
+local branch. Stage 8 adds tooling/tests/evidence, not another production parser.
+The 120-case constructed holdout and protocol were committed before comparison.
+The same exposed Codex author generated it; no blind independence or live provider
+accuracy is claimed. Same authored replies produce 75→104 exact matches, with
+12 new conservative regressions preserved. Stage 1/7 frozen corpora are unchanged.
+
+The common validator rejects duplicate JSON keys, but the existing OpenAI adapter
+may canonicalize them first. A new characterization test records this gap.
+Direct-fixture 12/12 rejection must not be promoted to complete adapter protection.
+Any fix requires a separately reviewed change and fresh development/validation
+evidence; do not relabel the holdout or weaken financial checks to raise its score.
+
+The opt-in live tool defaults to zero-budget dry planning, sequential single attempts,
+exact-plan owner approval, private local artifacts and no financial API. No live
+request or ASR measurement occurred. Local SQL/Chrome integration is synthetic
+acceptance, not production, Supabase or physical-device acceptance.
+Evidence and reproducible commands: `docs/diploma-evidence/ai-evaluation-stage8/`.
+
+## 2026-10-25 — Stage 9: inspect raw JSON before normalization
+
+Strict duplicate detection now runs on HTTP bytes and inner extraction text before
+OpenAI re-encoding; Gemini/common extraction share the same raw decoder.
+Already-parsed objects cannot establish key uniqueness and are refused at this
+boundary. Envelope metadata remains supported; extraction extra fields remain
+forbidden. Public API and financial confirmation/idempotency rules are unchanged.
+
+Source-supported RU/KK receipt and name grammar repairs all twelve recorded Stage 8
+regressions while retaining unknown payment and original-sale clarification.
+The frozen corpus is now an exposed regression set, not a new independent holdout:
+104→118/120, two remaining failures, zero new regressions. All prior gold stays fixed.
+Strict raw transport and local SQL/browser tests are separate evidence from
+deterministic fixture metrics; neither measures live provider/ASR accuracy.
+
+Independent annotation/privacy/adjudication templates and a disabled live plan
+are prepared only. No participants, consent, WER, actual billing or live accuracy
+are invented. New owner approval is required for any paid execution or audio.
+Evidence: `docs/diploma-evidence/ai-evaluation-stage9/`.
+
+## 2026-10-25 — Stage 10: preserve integrated source and verify the real local path
+
+Stage 9 already contains main and Stages 6–8; the separate final-candidate
+worktree is based on it without duplicate merges. No confirmed integration
+defect justified a production rewrite. New code is isolated acceptance tooling
+and a guarded offline academic launcher, with real API/SQL and visible synthetic
+labels. Source/test/evidence commits are distinguished in the provenance report.
+
+Fresh 42-case gold was frozen before execution. The same exposed author and
+eleven aligned semantic families across languages prevent a blind independent
+accuracy claim. Known frozen ambiguities remain errors; no gold is retuned.
+Financial writes still require explicit confirmation and exact idempotency reuse;
+read-only AI/Research actions preserve the journal. Physical/live/staging boundaries
+are not inferred from desktop Chrome or local signed JWT tests.
+
+Local demonstration is distinct from staging GO. No automatic push/PR/deployment,
+shared migration or paid AI is authorized. Evidence and next acceptance gates:
+`docs/diploma-evidence/final-integration/`.
+
+## 2026-10-26 — Stage11 separates local proof from release approval
+
+Review branch starts at verified Stage10 e825dd9a; no production rebuild or merge.
+New tooling2073960 rehearses0009 and restores synthetic data into NEW loopback DBs;
+destructive downgrade is demonstrated only on the restored copy and is not the
+default release rollback. Raw backup files remain local, checksums are evidence.
+
+The current exact Pages callback intentionally blocks registration on arbitrary
+staging production origins. Staging requires an approved Auth origin/callback
+decision, managed DB/role review, independent human review and bounded liveAI
+acceptance; local tests do not satisfy these gates. Feedback collection awaits
+assigned retention/withdrawal operations. No production guard was weakened.
+
+The60-case blind packet is unannotated and uses developer-exposed synthetic texts;
+it is preparation for human label review, not independent model performance.
+Publication, PR100 changes, deploy and paid calls remain prohibited in this stage.
+Evidence: `docs/diploma-evidence/stage11-release-readiness/`.
+
+## 2026-10-26 — Stage 12 publishes into the existing repository
+
+The owner cancelled personal-repository migration and authorized publication of
+Stage 1–11 into `foxfordkz-cyber/qadamx-taraz`, branch
+`integration/qadam-diploma-v1`. Preserve history and authorship. Use one stacked
+Draft over Research PR #100 to avoid repeating its eleven commits in the review
+diff; do not change #100, merge or deploy. Source is Stage11 `e94d9a71`, containing
+Stage10 `e825dd9a`. A verified full local Git backup protects the original sources.
+
+Fresh tests and synthetic local demonstration are separate from live acceptance.
+Only test-output isolation and publication/development evidence are added; product
+source, contracts and frozen datasets are unchanged. Newly reported npm development
+dependency advisories are retained as an unresolved release-review item, without
+an unreviewed major upgrade. Local academic demo remains distinct from production
+approval. Details: `docs/diploma-evidence/stage12-publication/`.
+
+## 2026-10-26 — Stage13 security fix and isolated staging candidate
+
+Stage13 branches from verified Stage12 55b39549 on
+feature/diploma-stage13-security-staging. Vitest3.2.7 is replaced with exact4.1.12:
+patched mocker and removal of tinypool reduce fresh npm audit findings3→0;
+production audit remains0. Runtime dependencies, ledger, Auth, migrations and
+contracts remain unchanged. New local fixture/launcher uses4313/8333, strips
+inherited provider credentials and preserves Stage12 on4303/8322. Live provider
+budget remains0; no shared migration/deploy is authorized.
+
+Use an incremental Draft over PR101 only: it contains the new dependency/isolation
+changes and explicitly depends on PR101→PR100. Do not replace, retarget or merge
+those PRs automatically. Future integrations must preserve ancestry. Hosted
+staging remains NO-GO pending exact Auth/callback, managed role/DB/privacy review
+and independently approved live acceptance. Evidence, the initial unit timeout
+and passing serial rerun are in docs/diploma-evidence/stage13-security-staging/.
+
+## 2026-10-27 — Stage14 Auth/staging preparation, no hosted authorization
+
+Stage14 starts from a42c72d7 in feature/diploma-stage14-auth-staging-readiness,
+stacked over PR102. Offline inventory validation rejects unsafe targets, callbacks,
+public secrets, live keys/budgets and fixture entrypoints without connecting.
+Fresh isolated Auth/SQL/restore and synthetic response evidence is separate from
+real Supabase and paid AI/ASR, which remain NOT RUN. Hosted/production NO-GO.
+
+Vercel Git integration automatically builds prior PRs. Versioned git.deploymentEnabled
+false is scoped only to the new Stage14 branch (root and apps/web config), preserving
+all other branches and cloud protection settings. Its purpose is Git-only publication,
+not a preview rollout. No production Auth/ledger/API/migration change. Staging email
+still requires an owner-approved callback decision; zero-provider hosted startup,
+managed DB roles/RLS, privacy retention and a hard provider budget need approval.
+Evidence: docs/diploma-evidence/stage14-auth-staging/README.md.
+
+
+## 2026-11-05 — login diagnostics are not readiness or access grants
+
+The core functional audit keeps production AuthProvider/JWT and membership checks unchanged.
+Login UI classifies safe Supabase error codes/status, never renders raw provider errors,
+and offers an explicit credential-free, bounded API health GET. A successful `/health`
+proves liveness only, not PostgreSQL or user authorization. Retry remains a user action;
+health results never grant access. See `QADAM_BUGFIX_REPORT.md` (CORE-AUTH-001).
+
+## 2026-11-06 — private, atomic owner provisioning
+
+Self-service onboarding creates a new private business and only the authenticated
+caller's owner membership in one transaction. It never attaches callers to an
+existing business or invents a public venue. Public catalog/inquiry endpoints filter
+is_public; legacy stores keep their visibility. Mandatory user-scoped idempotency
+and durable recovery protect unknown outcomes; receipts cannot restore revoked
+membership. Migration0010 refuses a downgrade that would expose or delete private
+stores. Details: packages/contracts/OWNER_ONBOARDING_API.md. Auth/JWT and monetary
+ledger invariants remain unchanged; no shared database was migrated by this work.
+
+## 2026-11-07 — owner UI confirmation and safe metadata edits
+
+The zero-membership form stores only an opaque operation key scoped to API/user.
+Business creation never unlocks the cabinet from its POST response alone: a fresh
+authenticated `/me` must include that business. Unknown outcomes retain the key;
+explicit retries preserve identity and cannot silently create another business.
+Customer edits compare the original metadata snapshot and desired state on the
+server. A conflict requires refetch/reopen; the UI validates both returned tenant/ID
+and saved fields. These edits do not recalculate or rewrite money operations.
+The authenticated owner catalog supports private shops without exposing them through
+public lists or inquiry endpoints. Publishing/invitations/catalog writes remain out
+of scope. Hosted onboarding still requires approved migration0010 and real Auth
+acceptance; loopback test credentials are not production credentials.
+
+## 2026-11-07 — persistent, explicitly local application runtime
+
+Replace user-facing test-fixture startup with scripts/local_runtime.py and Windows
+launchers. It serves the unchanged built React application and real FastAPI on
+one loopback origin4318, owns a separate SCRAM PostgreSQL17 cluster55445, backs up
+before additive migrations and never reseeds. Durable local Auth is explicitly
+development-only, not Supabase email verification: salted PBKDF2, ES256 JWT with
+existing issuer/audience/signature/role checks, rotating hashed refresh tokens,
+revocation, per-user memberships and loopback Host/Origin checks. Credentials/key
+live under the Windows-user ACL outside Git; local CLI recovery preserves identity.
+Cloud entrypoint/financial services/contracts remain unchanged. Old fixture DBs
+are preserved, not imported by guessing identities. AI without configuration is
+explicitly unavailable; physical recognition is distinct from component tests.
+
+## 2026-11-07 — local ASR and isolated Windows acceptance
+
+Whisper base CPU INT8 is opt-in local speech-to-text only. No financial fields are
+inferred and no local LLM is wired into the ledger/assistant. Small Qwen trials
+failed deadline/amount checks. Cloud Gemini configuration remains server-only in
+ai.env and is not live-verified. Acceptance uses a separate owned cluster and
+restores the persistent user runtime. SCRAM role tests now use generated passwords
+instead of relying on trust authentication. Production Auth and ledger unchanged.
+
+## 2026-11-15 — explicit bounded Gemini acceptance, separate from user data
+
+The owner's synthetic-only grant does not authorize unlimited cloud use on real
+merchant records. Keep the ordinary persistent runtime unchanged; enable existing
+Whisper→Gemini and fact-binding Assistant only in the separate acceptance home.
+Use durable shared SQLite grants, reserve before sending, no automatic reset/retry
+or provider fallback. Only an explicitly renewed owner grant may replenish calls.
+Gemini3.5-flash-lite was verified against real synthetic PostgreSQL in Chrome;
+physical microphone and general RU/KK quality are not implied by these small tests.
+The pricing basis for conservative per-call reservation is the verified standard
+text rate at https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite;
+the reservation is not a claim about actual billed cost.
+
+## 2026-11-17 — local speech tools and independently sourced public reference
+
+Provide a separate authenticated local-only transcription endpoint: Whisper returns
+editable text without a cloud call. Keep extraction and saving explicit. A separate
+bounded Gemini advice mode receives only the user's question/locale, no shop facts,
+and cannot write money. Preserve the existing fact-binding Assistant; expose exhausted
+local allowance as LOCAL_AI_LIMIT rather than swallowing it into a facts fallback.
+No new cloud grant or live call in this change. Production entrypoint/OpenAPI,
+Auth, ledger and migrations unchanged.
+
+The requested real Taraz data is a historical public reference, not fabricated
+merchant transactions. Four markets named in the regional administration's dated
+2025-05-28 publication and two Jan–Apr2025 regional trade aggregates are versioned
+with provenance in taraz-open-data.json. Regional totals are not Taraz city totals.
+Display RU/KK and download alongside Research, never as forecast/training or ledger
+inputs. No private data, inferred addresses, claimed partnership or current status.
+
+## 2026-11-17 — advice mode survives locale changes, content does not
+
+Actual live RU advice succeeded, but switching to KK remounted the Assistant card
+and silently selected shop facts. Preserve only the non-sensitive selected mode
+outside the locale-keyed Session, still keyed by account/business/auth state.
+Questions, answers, pending work and financial context keep their existing reset
+boundaries. No changes to Auth or ledger. Renewed owner grant10/$0.30 used5 real
+synthetic-only model calls; reserve and remaining allowance persist outside Git.
+
+## 2026-12-03 — local features merged into the public release; hosted lab replaces Ollama/Whisper
+
+`feature/qadam-cross-device-readiness` (65638fb) merged into `release/public`. Owner
+onboarding is the branch's `POST /businesses` (private business, Idempotency-Key, receipts in
+migration 0010); the temporary `POST /me/business` was dropped. Hosted changes kept: configurable
+auth URL, CORS list, wake-up notice, design tokens, Gemini transient retry, RLS hardening.
+`/local-ai/*` stays a local-only router; production mounts `/api/v1/businesses/{id}/lab/*` with the
+same small pure-Python models and Gemini in place of Ollama Qwen3 (research assistant, plan
+reading, advice) and Whisper (editable transcript). Every lab route checks JWT + membership and
+releases the lock before the model call; no ledger writes, no stored audio or text. Per-user
+`LAB_DAILY_LIMIT` (in-process, resets on restart). UI and docs name Gemini as the model that runs.

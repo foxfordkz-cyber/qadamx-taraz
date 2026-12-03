@@ -1,0 +1,77 @@
+{
+  "source": "Synthetic disposable PostgreSQL after clean restart + pg_dump/pg_restore. Not managed-cloud backup acceptance.",
+  "match": true,
+  "tables": {
+    "business_creation_requests": {
+      "count": 1,
+      "sha256": "eba6a3ede523e77a23e37ad108f05b40c036ed92e05750cc567d2526a9fb873b"
+    },
+    "businesses": {
+      "count": 10,
+      "sha256": "1814b877b00126c97e8dca61a1419e0c9bd2ad6fbe254d77605e762d07fd3a6c"
+    },
+    "catalog_items": {
+      "count": 9,
+      "sha256": "ddba988b40d5a713991c1cf1c78b61edd872faca55d749fba5006917e19a252e"
+    },
+    "customer_creation_requests": {
+      "count": 1,
+      "sha256": "118b125cdbb77d6879fbe8fdd8c4e33ee4b34caae0aa9d0eae4101b7528a96cc"
+    },
+    "customers": {
+      "count": 15,
+      "sha256": "ea6651aa0f054ffd5da569c386dc3b5640abea5111932c2c3817cc9ef187116a"
+    },
+    "drafts": {
+      "count": 1,
+      "sha256": "53dd57a866a2fbc0cc87f7542b45fbe5846869c84c7667130f8503de8f484ecb"
+    },
+    "idempotency_records": {
+      "count": 4,
+      "sha256": "6ac7e30328f9486864da15027e1025b2451f76f12b40e44a31de5d1de34f1c0a"
+    },
+    "inquiries": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "livestock_listings": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "livestock_markets": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "livestock_photos": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "livestock_requests": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "memberships": {
+      "count": 10,
+      "sha256": "f8b2f377c3a1af76af177711ffe4f108e77f297c665b4667f78159f003f8eb88"
+    },
+    "operations": {
+      "count": 185,
+      "sha256": "0878c6e48ff4ddc4a8645bd1174d2f4d753eda5f7d6e2e990afea28169bf9164"
+    },
+    "research_feedback": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "venues": {
+      "count": 3,
+      "sha256": "ad3e048ace874d3f3cc80605e49fa02dd836b1cc7e94c57cb397df5c30859ada"
+    }
+  },
+  "money": {
+    "operations": 4,
+    "sales": 420000,
+    "receipts": 220000,
+    "debt": 200000
+  },
+  "migration": "0010_owner_onboarding"
+}

@@ -1189,3 +1189,522 @@ Release **a8e358f9d3f555bb1456847f980e931597bfd6a6** в deploy-062; Vercel event
 - Photo-to-drafts (model C) is not implemented yet; the third-party-model labelling rule and approved RU/KZ wording are fixed in `docs/ml/README.md`.
 - `.github/workflows/deploy-web.yml`: manual `workflow_dispatch` deploy; required secrets/variables in `docs/deploy-web-workflow.md`. Not executed.
 - `render.yaml` and README configuration NOT changed: waiting for the real Render values from the captain.
+### 2026-10-24 — Stage1 assistant fact bindings, local feature branch
+
+`feature/stage1-factual-validation` от main `2518b2e80b8c8ef881063a968645382d61aeb37e`. Implementation `6ac5266abddffa7f1278d403ece55cc3eba457a1`;
+freeze `3cb1ee19cc43a4b9fe5fcfd8436503cc864dbf8d`. Модель выбирает только scoped factIDs;сервер пишет
+RU/KK имена,суммы,единицы и reminder. Свободная prose/numeric-membership validation
+убрана из runtime;original сохранён только в tests/evaluation_baselines. Provider transport,
+collector,fallback,лимиты иpublicDTO сохранены. Ledger/models/migrations не менялись.
+
+Frozen42paired syntheticcases:18valid/24invalid;originalTP18/FP19/TN5/FN0,newTP18/FP0/TN24/FN0.
+Это смена protocol representation,не доказательство реальной LLM accuracy. Final pytest
+`-m "not postgres"`:318passed,32skipped,129deselected,1warning;Ruff check/format и
+export_contracts --check passed. Web check:api/typecheck/lint passed;assistant/WhatsApp57tests
+в3files passed. HTTP/providers stubbed. Initial103pass/1fail escape assertion log сохранён.
+
+Docs: `docs/diploma/04_Implementation_Evidence/stage1_implementation_report.md`,
+`03_Datasets_and_Experiments/stage1_experiment_results.md`,editable08diagram;raw/config/logs
+вstage1/. Git LF/WindowsCRLF hashes portable,fixture/gold неизменны. Source/treehash guard827
+прочих apps/packages файлов unchanged;publicOpenAPI/examples/generatedTS unchanged.
+
+Нет Postgres daemon;realDB suite/Flutter/liveAI не запускались. No push/PR/merge/deploy,
+sharedDB/serviceconfig не трогали. Latercandidate `b7c4750b158a6b1fc747e63a68ae7b2d078b5107` untouched. Следующий шаг:
+captain review,isolatedDB acceptance ипоследующийStage2;не возвращать unsafelegacy parser.
+CodexAI assistance раскрыта,студент/личный вклад не установлены;teamcode не присвоен студенту.
+
+## 2026-10-25 — Stage 7: RU/KK extraction grounding (local feature branch)
+
+Ветка `feature/multilingual-ai-extraction`, отдельный worktree от Stage 6
+`eb954bf7c2c6b1d18bf360e436ccf12bdbde30dd`; application baseline
+`ae43dc25543ab261511c8b5f5982c7dfe8112da8`. Чужие ветки и незавершённое
+изменение Stage 6 demo-scenarios.md сохранены.
+
+Изменены только production `app/services/ai.py` и новый
+`app/services/extraction_grounding.py`: проверка duplicate JSON keys, ограниченная
+нормализация RU/KK сумм по цитате, сохранение неизвестной оплаты, проверка названного
+клиента, противоречий и границ чисел. AI сохраняет лишь Draft; подтверждение,
+идемпотентность и ledger остаются существующими. API, миграции, Auth, Stage 1 и
+Research не менялись.
+
+100 синтетических примеров и provider doubles заморожены commit
+`0313038e33b3f518b777682b7006c82f448ac483` до изменений. Offline full match:
+71/100 → 99/100; 29 улучшений, один сохранённый регресс-уточнение S7-090.
+Это проверка post-provider validation, не live LLM/ASR accuracy.
+Stage 1 frozen corpus не менялся.
+
+Проверено: полный pytest с отдельной PostgreSQL — 615 passed, без skips;
+Ruff/format, export_contracts --check; web check:api/typecheck/lint/format/build;
+82 frontend-теста в шести связанных файлах; 3 Chrome→API→SQL сценария.
+Синтетическая продажа 3000/1000 даёт долг 2000, до подтверждения ledger неизменен,
+двойной клик создаёт одну операцию. Неизвестная оплата остаётся null; ошибка JSON
+оставляет ввод и ручное продолжение. Скриншоты содержат только тестовые данные.
+
+Команды, полные результаты, файлы и source SHA:
+`docs/diploma-evidence/ai-extraction/`, особенно `reproduction.md`,
+`test-report.md`, `comparison/summary.json`, `implementation-report.md`.
+Из apps/api: `python tools/extraction_eval/evaluate.py --output ../../tmp/stage7-replay`.
+Browser: из apps/web `npx playwright test -c e2e/extraction.playwright.config.ts`;
+требуется новый пустой loopback RESEARCH_TEST_DATABASE_URL, см. reproduction.
+
+Ограничения: ноль платных/live provider запросов; нет проверки ASR, физических
+устройств, production Supabase и независимого holdout. Парсер намеренно ограничен,
+может запросить лишнее уточнение; выбор семантической роли цитаты остаётся
+провайдеру и человеку. Следующий Stage 8: независимая разметка/holdout и отдельно
+согласованный live-provider/ASR бюджет. Shared DB, merge и deploy не выполнялись.
+
+## 2026-10-25 — Stage 8: интеграция и constructed held-out evaluation
+
+Локальная ветка `feature/diploma-stage8-ai-evaluation`, отдельный worktree.
+Stage 6 eb954bf7 → fast-forward Stage 7 11ee40a; исходные коммиты сохранены,
+production-код Stage 7 не менялся. Новое: frozen 120-case corpus, paired evaluator,
+SQL parity, combined Chrome/API/PostgreSQL acceptance и отключённый по умолчанию
+live evaluation runner. Freeze: 071ae3ef7b0a1db0091c31ff6b762d16226f91b8.
+Tool/test commit: 92aba501844d777fd7a2175b8a7e72a82ffb09bf.
+
+Полное совпадение 75/120 → 104/120; RU 35/40, KZ 34/40, mixed 35/40.
+41 улучшение и 12 новых консервативных регрессий; все 16 оставшихся ошибок сохранены.
+Это authored provider fixtures, не измерение live LLM/ASR. Набор новый, но тот же
+Codex-автор знал Stage 7: независимой слепой разметки/реальных разговоров нет.
+Gold и frozen Stage 1/7 не менялись.
+
+Найдено ограничение: OpenAI adapter json.loads/json.dumps может удалить duplicate
+keys до общего validator. Characterization test воспроизводит это; 12/12 offline
+rejection нельзя выдавать за проверку всей OpenAI-цепочки. Исправление и новый
+набор для разработки — отдельный Stage 9, без подгонки текущего holdout.
+
+Проверки: полный pytest 647 passed (отдельная PostgreSQL), Vitest 639/47 files,
+combined Chrome E2E 6 passed, retries 0; Ruff, export_contracts, check:api,
+typecheck, lint, format, build passed. Stage 1: TP18/TN24/FP0/FN0; Stage 7: 71→99.
+Начальные ошибки TEMP и неверного Stage 1 флага сохранены в evidence/logs.
+Paid requests 0; live ASR/WER, physical devices и Supabase acceptance не выполнены.
+
+Команды: apps/api — python -m tools.stage8_eval.evaluate --output ../../tmp/stage8-repro;
+apps/web — npx playwright test -c e2e/stage8.playwright.config.ts с новой пустой
+loopback RESEARCH_TEST_DATABASE_URL. Подробные безопасные команды, файлы,
+скриншоты, raw results и методика: docs/diploma-evidence/ai-evaluation-stage8/README.md.
+Доказательства зафиксированы отдельным docs-коммитом; точный SHA:
+git log -1 --format=%H -- docs/diploma-evidence/ai-evaluation-stage8/README.md.
+Push, изменение PR #100, main merge, deploy и shared DB не выполнялись.
+
+## 2026-10-25 — Stage 9: strict JSON и исправление регрессий извлечения
+
+Отдельная локальная ветка `feature/diploma-stage9-extraction-hardening` от
+`08fd3eef541c6ab47f1d44e79d38778eefd2c784`.
+Baseline/protocol до правок: `fe4e73f5723c46d6b308c6b1115327d881611db9`.
+Код и тесты: `fa73fe4999c0201626643be7eaf9d2667dc328ef`.
+Evidence-коммит: `git log -1 --format=%H -- docs/diploma-evidence/ai-evaluation-stage9/README.md`.
+
+Runtime: только `app/services/{strict_json.py,openai_provider.py,ai.py,extraction_grounding.py}`.
+Дубликаты ключей проверяются по HTTP bytes и inner JSON до OpenAI
+json.loads/json.dumps-нормализации; parsed dict не выдаётся за исходный JSON.
+Неожиданные extraction-поля по-прежнему запрещены схемой. Исправлены bounded
+падежные формы имён, явное получение оплаты, полная и нулевая оплата с защитой
+от отрицаний/вопросов/неопределённости. Ledger, Auth, API и frontend не изменены.
+
+На известном frozen Stage 8 наборе 104/120 → 118/120: исправлены все 12 регрессий
+и ещё 2 случая, новых регрессий нет. S8-080/084 остаются wrong against gold:
+повторяющееся «мың» не разрешено выбором произвольного вхождения. Stage 7 — 99/100,
+Stage 1 — TP18/TN24/FP0/FN0. Это offline engineering evidence, не live AI accuracy.
+
+Финальные проверки: pytest 723 passed с отдельной PostgreSQL; Vitest 639 passed;
+Chrome/API/SQL 8 passed, retries 0; Ruff/format/export_contracts/check:api/
+typecheck/lint/build прошли. Сохранены первоначальные 21 supplementary failure,
+ошибка настройки browser fixture и timeouts при одновременных тяжёлых прогонах.
+Последовательный повтор прошёл без увеличения timeout и без исключения тестов.
+
+Команды: apps/api — `python -m tools.stage9_eval.evaluate --output ../../tmp/stage9-repro`;
+apps/web — `npx playwright test -c e2e/stage9.playwright.config.ts` с НОВОЙ ПУСТОЙ
+loopback `qadam_research_browser_*_test` базой. API 8321 / Vite 4302.
+Подробные команды, actual logs, raw cases, source hashes, диаграммы и screenshots:
+`docs/diploma-evidence/ai-evaluation-stage9/README.md`.
+
+Независимая разметка, adjudication и consent — только подготовленный протокол,
+участников и реальных записей нет. Live runner по умолчанию dry, budget 0,
+вызовов 0; старые презентационные бюджеты не дают разрешения на новый эксперимент.
+Следующий этап: независимый blind corpus, отдельное согласование live AI/ASR
+и анализ repeated-number spans. Push, PR #100, main, shared DB и deploy не менялись.
+
+## 2026-10-25 — Stage 10: локальный интеграционный кандидат
+
+Ветка `integration/diploma-final-candidate`, база Stage 9
+`a921b3f4d6d45a44d4529fb3045888f850cf9018`. Проверено происхождение main и Stage
+6/7/8/9: все уже входят в историю, повторных merge/cherry-pick нет. Исходные
+worktree и чужие незакоммиченные файлы сохранены. Production app, ledger, Auth,
+frontend src, contracts и миграции не изменены.
+
+Freeze нового challenge: `9946ce34c996d1dd7027ec19e1fef2a85a6a01eb`.
+Код acceptance/demo: `49832f828c890fb5346eaa0de06baf849bc3f4b0`.
+Добавлены `apps/api/tools/stage10_eval`, final browser fixture и тесты,
+`apps/web/e2e/final.*`; Stage 9 browser test принимает локальный API origin.
+Доказательства: `docs/diploma-evidence/final-integration/README.md`.
+
+Фактически: backend 764 passed (включая 211 postgres-marked), frontend 639 passed,
+Chrome/API/SQL 19 passed без retries; Ruff, полный Python format, API export,
+check:api, typecheck, lint, Prettier и build прошли. Первые 2 browser-падения
+оказались ошибками новых тестов (ранняя проверка pending и неверный HTTP 200
+вместо 201/lookup path); логи сохранены, полный повтор — на новой БД.
+
+Новый frozen challenge: 42/42 до и после, точный повтор после commit. Это 11
+семантических семей × 3 языка и 9 invalid replies, автор прежний, независимого
+human review/live AI нет. Stage 7 остаётся 99/100; Stage 8/9 — 118/120 с S8-080/084;
+Stage 1 — TP18/TN24/FP0/FN0. Gold и старые evidence не менялись.
+
+Демо: `python apps/api/tools/stage10_eval/demo.py --database-url <NEW EMPTY
+loopback qadam_research_browser_*_test URL> --output tmp/<new-output>`.
+Точные PowerShell-команды и локальный synthetic login — в demo-guide.md.
+API 8322 / React 4303, реальные routes/SQL, offline provider/local JWT issuer.
+Launcher отказывается использовать непустую/неподходящую БД и занятые порты.
+58 настоящих browser screenshots; initial/final SQL, consent/reload, потеря
+ответа и идемпотентное восстановление проверены. No physical-device claim.
+
+Staging NO-GO до согласованного rollout, backup/restore/0009 rehearsal,
+live Supabase/AI и physical acceptance. Paid calls 0. Публикация запрещена ТЗ:
+push, PR #100, main, deploy и общая БД не менялись. Следующий этап — независимая
+разметка и разрешённая staging-приёмка, не очередной merge того же кода.
+
+## 2026-10-26 — Stage11 release-readiness review (local only)
+
+Ветка `review/diploma-stage11-readiness`, база Stage10
+`e825dd9a9568dda33a9226e1941e789fd21d2175`. Tooling commit:
+`2073960792067f392e7938f733a75ae652116c9f`.
+Поправка переносимости ZIP: `31cba2d5e0c0e3b0d9ce4d2159a2357005d954c3`;
+регрессия воспроизведена (1fail/5pass), после фикса LF/ZIP metadata6pass.
+Production, миграции, OpenAPI/generated.ts и frozen datasets не менялись.
+Повторяемые утилиты: `apps/api/tools/stage11_release/`; тесты:
+`apps/api/tests/test_stage11_release.py`. Полная передача:
+`docs/diploma-evidence/stage11-release-readiness/README.md`.
+
+Проверки:210selected tests и отдельно25tool/live-guard tests (6повторяются),
+9config probes,21migration/backup/restore checks на НОВОМ локальном PG17.11:55441.
+0009 сохраняет прежние строки; восстановление всех таблиц и остатка1500 ₸ прошло;
+downgrade только восстановленной копии подтвердил потерю feedback. Старые БД не
+удалялись. Initial failures сохранены. Ruff/format/API check прошли.
+Stage10полные764/639/19 являются inherited evidence, не повторным Stage11результатом.
+
+Рабочее локальное демо:4303/login, API8322, новая
+`qadam_research_browser_stage11_ready_test`, исходник e825dd9a, syntheticJWT/offlineAI.
+Read-only Chrome smoke прошёл:7/30,риск,empty,390px,logout;2скриншота;денежных writes0.
+Точные команды в test-execution.md;5/3минутные сценарии — план показа, не замер.
+
+Прежние31worktree сохранили HEAD/status. origin/main2518b2e неизменён;
+Stage10ahead30,behind0,19commits local-only относительно всехoriginrefs.
+PR100openDraft не менялся. Публикация отдельного Draft технически возможна, но
+запрещена текущим ТЗ до отдельного разрешения и решения о пересечении сPR100.
+
+Staging NO-GO: нет согласованной среды/realAuth; callback production жёстко Pages;
+нет liveAI бюджета/моделей и подтверждённого retention/withdrawal процесса.
+Blind60packet готов, humanreviewers0. Code review выполнен AI, не независимым
+человеком. Следующий шаг капитана:назначить reviewers,точную staging/Auth конфигурацию
+и отдельно разрешить публикацию/live acceptance. Push/PR/merge/deploy/paid/sharedDB0.
+
+## 2026-10-26 — Stage 12: публикация в существующий репозиторий
+
+Новая база: `integration/qadam-diploma-v1`, [Draft PR #101](https://github.com/foxfordkz-cyber/qadamx-taraz/pull/101)
+в `feature/ml-sales-debt-research`. PR #100 не изменён. Первый опубликованный
+source: `e94d9a71ded625881e94f8747430348a81e13e5f`, включая Stage10
+`e825dd9a9568dda33a9226e1941e789fd21d2175` и всю историю Stage1–11.
+Main: `2518b2e80b8c8ef881063a968645382d61aeb37e`, без изменения.
+32 прежних worktree сохранили HEAD/status; полный локальный Git backup проверен.
+Перенос в личный репозиторий отменён. История и авторство команды сохранены.
+
+Stage12 добавляет два publication Playwright config в apps/web/e2e, новые отчёты,
+SQL/metrics/screenshots в `docs/diploma-evidence/stage12-publication/`, ссылки в
+README/DECISIONS и эту передачу. Production/backend, ledger, Auth, контракты,
+миграции и frozen datasets не изменены. Последний SHA документации — в PR #101.
+
+Свежие проверки: 770 backend (в том числе 211 PostgreSQL), 639 frontend,
+19 Chrome/API/SQL E2E и 8 Chrome Seller/Demo E2E — прошли, без failures/skips/retries.
+Ruff, Python format, API check, TypeScript, ESLint, Prettier и build прошли.
+SQL подтвердил 0009/consent; итог отдельных сценариев: 10600/6600/4000 ₸,
+6 операций, 7 клиентов и 1 feedback. Потеря ответа не создаёт дублей.
+Stage1: TP18/TN24/FP0/FN0; Stage7: 99/100; исходный Stage8: 104/120;
+Stage9: 118/120; Stage10 challenge: 42/42. S7-090 и S8-080/084 сохранены.
+Это synthetic regression evidence, не точность live AI.
+
+Демо: http://127.0.0.1:4303/login, API8322, новая локальная
+`qadam_research_browser_stage12_ready_test`, offline AI/synthetic JWTs.
+Начальная чистая точка: 0 операций/сумм/feedback, 5 учебных клиентов.
+Отдельный read-only Chrome smoke прошёл; начальная ошибка UTF-8 локальной копии
+скрипта, uv setup и пути JUnit сохранены в отчёте, исходные логи не удалены.
+
+Локальное академическое демо GO; staging/production NO-GO. npm audit: Vitest/
+tinypool critical, @vitest/mocker moderate (dev dependencies), без force-upgrade.
+Общие 0009/roles, real Auth/callback, privacy owners и независимая live AI/ASR/
+device acceptance остаются отдельными этапами. После push Vercel автоматически
+сообщил success; live acceptance этим не подтверждается. Merge, намеренного deploy,
+платных AI-запросов и изменений общей БД не было.
+
+Продолжение — отдельная ветка от origin/integration/qadam-diploma-v1; сначала
+review #100/#101, затем dependency findings и согласованные staging gates.
+Команды: `docs/diploma-evidence/stage12-publication/development-workflow.md`.
+
+## Stage13 — dependency security and isolated staging (2026-10-26)
+
+Branch feature/diploma-stage13-security-staging, base Stage12
+55b39549bc52e767616763e0e1b5e8ab102c78e8. Verified implementation commit:
+9afb7ed65c4dae7dd2c2702029983932b3041466. Final documentation SHA is the branch HEAD.
+Incremental review depends on Draft PR101 and PR100; neither was modified/merged.
+
+Changes: apps/web/package.json + lock (Vitest4.1.12); e2e/staging*.config.ts;
+apps/api/tools/stage13_staging; tests/stage13_browser_server.py and
+ test_stage13_staging.py. Production API/ledger/Auth, migrations, OpenAPI/generated
+and all frozen datasets are unchanged. New dependency audit0, production audit0.
+Fresh backend782/782 including211 PostgreSQL and12 new isolation checks; frontend
+final serial639/639; Chrome/API/SQL19/19; Seller/Demo8/8; TS/lint/format/build/API
+checks pass. Initial full unit638/639 timeout is retained, targeted6/6 and full
+serial rerun pass with no code/timeout change. It is not hidden as a clean first run.
+
+0009 from0008 and backup/restore rehearsed twice in6 NEW disposable local databases:
+21 checks each, restored hashes/rows/feedback/balances match. Downgrade deletes
+feedback, demonstrated only on a new restore copy; no in-place rollback recommended.
+Local role is elevated; cloud roles and real Auth are not certified.
+
+Start new demo from apps/api:
+`.\.venv\Scripts\python.exe -m tools.stage13_staging.demo --database-url <NEW_LOOPBACK_TEST_DB_URL> --output ../../tmp/stage13-new-demo`
+New defaults http://127.0.0.1:4313/login / API8333; original Stage12 remains4303/8322.
+Create an empty qadam_research_browser_*_test DB first; no .env files in fixture
+checkout. Synthetic login a@research.example.test / synthetic-local-only.
+Detailed commands, fresh results, SQL, safe env inventory, diagrams and blockers:
+docs/diploma-evidence/stage13-security-staging/README.md.
+
+Next: owner reviews PR100→101→Stage13 sequence, approves separate staging DB/roles
+and exact Supabase origin/callback policy. Current arbitrary staging registration
+is blocked by the existing Pages guard. No paid AI/ASR, real accounts/customer data,
+physical-device acceptance, shared DB migration or manual deployment was performed.
+
+## Stage14 — Auth, staging and live AI readiness (2026-10-27)
+
+Branch feature/diploma-stage14-auth-staging-readiness, base
+ a42c72d7b954f5fe7ea8f780e7cb587639000419 (PR102). Final SHA: branch HEAD.
+Added apps/api/tools/stage14_readiness, tests/test_stage14_readiness.py, exact
+own-branch Vercel no-deploy guards and docs/diploma-evidence/stage14-auth-staging.
+No product runtime, ledger, Auth, API contracts, migrations or dependencies changed.
+
+Fresh checks: readiness48/48; initial backend108 pass/1 PG-dependent skip;
+PG-focused61/61 includes the skipped case; frontend Auth76/76; offline packet14/14;
+new PostgreSQL17.11 cluster55442 migration/restore21/21; npm audit0; locked installs,
+Ruff, contract checks, build/TypeScript and new JSON formatting passed. New harness
+initial45/46 failure was Windows asyncio loopback IPC, corrected without changing
+application assertions; later47/47 and final48/48 retained. Stage13's historical
+unit timeout remains disclosed. Full old E2E suites not repeated for tooling/docs.
+
+Existing Vercel Preview /login and /seller/research redirect to Vercel login in a
+fresh Chrome context. Protected deployment env/backend/bytes unverified. Local
+bundle canaries/fixture markers absent. No real Supabase/AI/ASR/physical-device
+acceptance. No hosted staging launch, production deploy, merge or shared migration.
+New local synthetic databases/dumps retained under this worktree tmp/stage14.
+
+Commands from apps/api: uv run pytest tests/test_stage14_readiness.py -q;
+uv run python -m tools.stage14_readiness.validator --config
+../../docs/diploma-evidence/stage14-auth-staging/staging-configuration-template.example.json
+(expected exit2 until owner inventory); offline evaluation command and safe PG
+reproduction in stage14-test-results.md. Next: approve independent inventory,
+callback/startup contract, DB roles/RLS and privacy ownership, then real Auth;
+separately authorize capped AI/ASR. Stage implementation COMPLETE, local PASS,
+hosted and production NO-GO. Do not turn a metadata-validator PASS into deployment approval.
+
+## 2026-11-06 — private self-service owner onboarding
+
+Work branch `feature/qadam-cross-device-backend-work`, base `f2156fa6`.
+Implemented authenticated POST `/api/v1/businesses` plus GET
+`/api/v1/business-creation-result` with mandatory user-scoped Idempotency-Key.
+Business, owner membership and receipt commit atomically; parallel same-key
+attempts create one business, different payload conflicts, recovery checks current
+membership. New stores are private with no invented venue. Existing public stores
+remain visible. New stores are excluded from public catalog/search/inquiry writes.
+The existing Auth/JWT implementation and ledger are unchanged.
+
+Files: models, schemas, routers, public_routes, main no-store classification,
+services/businesses.py, migration0010, examples/OpenAPI, test_owner_onboarding.py,
+and `packages/contracts/OWNER_ONBOARDING_API.md`.
+
+Validation: 22 passed (`tests/test_owner_onboarding.py tests/test_contracts.py -q`),
+including 18 real PostgreSQL cases on a fresh task-owned localhost55444 *_test DB;
+Alembic upgrade/check/downgrade covered. Ruff and git diff --check pass; contracts
+exported. A sandbox-only run stopped after two tests due blocked loopback transport;
+the complete rerun outside that restriction passed, with one existing Starlette
+httpx deprecation warning. No shared database/migration or hosted test was used.
+
+Reproduction from apps/api: use a new empty TEST_DATABASE_URL ending `_test` and a
+different disposable DATABASE_URL as required by conftest; `uv run pytest
+tests/test_owner_onboarding.py tests/test_contracts.py -q`; `uv run python -m
+app.export_contracts --check`; `uv run ruff check app migrations tests`.
+
+Deployment requires reviewed migration0010. Downgrade refuses while private stores
+exist to prevent accidental publication/deletion. Public listing/venue selection,
+membership transfer and deletion are not supplied by onboarding. Owner limit20 is
+an abuse bound, not an administrative management interface. Root integration must
+regenerate the web client types and test the new onboarding UI before publication.
+
+## 2026-11-06 — customer edits preserve financial identity
+
+Added PATCH `/businesses/{id}/customers/{customer_id}` with `CustomerUpdate`
+`{expected: CustomerCreate, changes: CustomerCreate}` and CustomerResponse result.
+Current owner membership and tenant-scoped row lock are required. Already-saved
+desired state safely replays; stale expected state returns409 CUSTOMER_EDIT_CONFLICT.
+The endpoint changes only name/note/contact. Ledger rows, UUID references and
+original creation receipts remain unchanged; current balance comes from the ledger.
+See packages/contracts/CUSTOMER_EDIT_API.md.
+
+Files: schemas, routers, services/customers.py, main no-store classification,
+examples/OpenAPI, test_customer_edit.py. 60 tests passed for customer edit,
+contracts, public routes, ledger and customer recovery; new Unicode, concurrent,
+rollback, tenant and lost-response replay assertions run on the dedicated fresh
+PostgreSQL *_test database. Ruff and diff check pass. Existing Starlette deprecation
+warning remains. No UI or live Supabase claims; parent owns the integrated UI checks.
+
+Reproduce from apps/api with isolated TEST_DATABASE_URL: `uv run pytest
+tests/test_customer_edit.py tests/test_contracts.py tests/test_public.py
+tests/test_ledger.py tests/test_customer_recovery.py -q`.
+
+Private catalog integration follow-up: authenticated GET `/businesses/{id}/catalog`
+returns OwnerCatalogResponse with existing CatalogResponse items and RU/KK fallback.
+This avoids the public-shop404 for newly provisioned private owners without exposing
+them publicly. 5 focused catalog+contract tests passed on fresh disposable PostgreSQL;
+anonymous401, foreign404, empty owner200, localized items and public concealment verified.
+Root frontend must use this endpoint for the seller catalog. No catalog write added.
+
+## 2026-11-06 — restricted server runtime role rehearsal
+
+Added inert `apps/api/tools/runtime_role.py`, `tests/test_runtime_role.py` and
+`docs/CROSS_DEVICE_RUNTIME_ROLE.md`. The generator only prints owner-review SQL
+for an exact `*_test` or `qadam_staging_*` target and a dedicated restricted qadam_*
+role. Fixed named table/column grants and role-specific RLS policies cover existing
+API calls without using superuser/table ownership/BYPASSRLS or granting browser roles.
+No role, policy or grant is automatically installed by app startup or migrations.
+
+Final 9/9 passed (20.41s): 8 pure render guards and1 real PostgreSQL restricted-role
+lifecycle. Actual API calls with session_user=current_user as a nonowner LOGIN role
+passed onboarding/recovery/private catalog, customer create/recovery/edit, manual
+sale/repayment, consented feedback persistence and livestock create/edit/read.
+The distinct probe role, even with explicit receipt SELECT/INSERT grants, sees0
+rows and cannot insert without the API policy. No schema CREATE, ledger DELETE
+or monetary-column UPDATE privilege; synthetic repayment balance150000 confirmed.
+Ruff/diff check pass. Test-only roles and rows removed from fresh isolated test DB.
+
+This demonstrates local DB-role operation, not hosted Supabase/Storage or browser
+acceptance. API role policies trust the existing verified JWT/tenant predicates;
+they are not per-user DB RLS. Separate owner approval, secured role creation,
+inventory and staging-only application of SQL are still required for cloud use.
+Run `uv run pytest tests/test_runtime_role.py -q` with fresh disposable *_test DBs.
+
+## 2026-11-08 — local voice and facts acceptance
+
+Local-only entrypoint now wires the existing Whisper installation to explicit
+RU/KK rule extraction and a read-only server-facts assistant. These are not an LLM
+or live Gemini evidence. Unknown payment remains null; ambiguous matching debtor
+names require clarification. Kazakh receipt questions with an explicit period use
+period receipts, not today's receipts. Existing draft validation, membership and
+user confirmation remain authoritative. No cloud entrypoint/ledger changes.
+
+Modified modules: tools/local_ai.py, tools/local_app.py, test_local_voice.py;
+browser acceptance persistent-local.acceptance.ts; ESLint excludes built dist-local.
+QADAM_LOCAL_START_GUIDE.md describes the current mode and cloud activation blockers.
+Stored key was inspected only for presence. AI_MODEL empty, ASSISTANT_ENABLED=false,
+AI_FALLBACK_OPENAI=false; external AI requests: 0. Conditional authorization is
+at most 3 Gemini requests / $0.10 with synthetic data, pending actual confirmation
+of eligible account and key-owner permission. No OpenAI requests are authorized.
+
+Validation: 110 passed using scripts/verify_local_postgres.py against fresh
+qadam_final_1794120546193498800_test (real PostgreSQL; synthetic JWT/JWKS/provider
+fixtures where declared). 52 web assistant/registration tests passed; typecheck,
+build, ESLint and focused Ruff passed. First PostgreSQL run was interrupted by
+overlapping cluster lifecycle tests; final run was sequential. First Chrome run
+confirmed ledger SQL/dashboard 4200/2200/2000 and facts answer, then failed on an
+ambiguous close-button locator; locator corrected and full browser rerun required.
+Final Chrome rerun: 2 passed (1.6m), real isolated app/PostgreSQL without request
+interception. Financial lifecycle, SQL/dashboard, tenant isolation, full restart,
+research, facts assistant and text draft 5000/2000 passed. Real Whisper recognized
+the public JFK English audio file into a visible browser draft without money writes.
+Evidence: apps/web/test-results/persistent-local.acceptanc-*/ (ignored locally).
+Physical RU/KZ microphone acceptance and external LLM quality remain unverified.
+
+Reproduce PostgreSQL from root: `apps/api/.venv/Scripts/python.exe
+scripts/verify_local_postgres.py tests/test_local_voice.py tests/test_ai.py
+tests/test_assistant.py tests/test_drafts.py tests/test_runtime_role.py tests/test_ledger.py`.
+Run the Windows browser acceptance separately: set QADAM_LOCAL_ACCEPTANCE=1 and run
+`apps/api/.venv/Scripts/python.exe scripts/verify_local_windows.py`. It uses a new
+cluster and restores the user runtime; do not run concurrent PostgreSQL tests.
+
+### 2026-11-08 follow-up: actual local Qwen trial, not enabled
+
+Added reproducible tools/local_compact_eval.py (baseline/bilingual short schema),
+local_compact.py (experimental full DTO through existing extract validation),
+local_assistant_eval.py (seven synthetic fact-selection questions). Only fixed
+loopback Ollama11435 / installed qwen3:0.6b; no cloud keys, DB access or money writes.
+Raw outputs remain in ignored tmp/local-compact*.json and local-assistant-eval.json.
+Short amounts baseline: 3/4 correct; bilingual: 4/4, 0.9–5.4s. Full DTO: 2/4 amount
+matches, incorrect customer inflections/descriptions, mixed payment lost, unknown
+payment case rejected. These are exploratory cases, not held-out model performance.
+Assistant: 4/7 correct; KK receipts/customer/top-debtor selections failed. NO-GO for
+enabling this model. Experimental adapters are not imported by the runtime.
+
+Fixed active local fallback: negated receipts no longer count as payment; negated
+sale does not propose a sale; customer-prefix collisions no longer associate Асқар
+with Асқарбек. 43 focused AI/voice tests and Ruff passed. Guide now lists exact
+Gemini settings, owner authorization, remaining bridge activation and bounded-test
+requirements. No external AI requests. Final Chrome rerun: 2 passed (1.3m),
+including financial SQL/UI checks, text draft, server-facts Assistant and real
+Whisper English-file recognition. No physical RU/KZ microphone acceptance claimed.
+
+Reproduce from apps/api with the owned local Ollama instance running:
+`python -m tools.local_compact_eval`, `python -m tools.local_compact_eval --bilingual`,
+`python -m tools.local_compact`, `python -m tools.local_assistant_eval`.
+
+## 2026-11-15 — real Gemini, bounded synthetic local acceptance
+
+tools/local_cloud.py and explicit gemini_acceptance mode wire the existing local
+Whisper bridge and real Assistant. Only a separate acceptance home under ignored
+tmp is eligible; ordinary user's Auth/ledger/config and production are unchanged.
+Shared durable grant reserves before requests; failures/concurrency/restart cannot
+renew it. Raw audio stays local, transcript alone goes to Gemini, no provider fallback
+or paid parsing retry. START/STOP/CHECK_QADAM_AI_TEST.cmd preserve this separate runtime.
+Assistant Flash adapters use bounded thinking. Verified model: gemini-3.5-flash-lite.
+
+Live batches: first3 failed (2.5Flash404;3.8Flash extraction25s and Assistant60s
+timeouts). Second3: metadata200, KK extractionАсқар/5000/2000 PASS2.3s, browser
+Assistant with actual synthetic PostgreSQL4200/2200 PASS in KK (46.4s browser test).
+Third owner grant10/$0.30: four used (two audio extractions across initial/final
+runs, RU and KK Assistant); six remain. Reservations are not billing evidence.
+
+Final focused backend75PASS. Initial final command used ordinary credentials
+against acceptance cluster and failed before tests; verify_local_postgres.py now
+validates/uses explicit QADAM_ACCEPTANCE_HOME, creates only a new *_test DB.
+Voice browser initially failed AFTER successful SQL verification on test locator
+«Спросить» versus actual «Спросите». Full corrected rerun PASS35.1s, no network
+interception: RU TTS file→actual Whisper→actual Gemini→editable draft→explicit save
+→SQL/UI7000/3000/4000→real RU/KK Assistant→reload. Whisper spelled Марат as Морат;
+no automatic customer association, explicit test customer choice. Physical RU/KK/mixed
+microphone acceptance remains unverified. Evidence is under ignored acceptance home.
+
+Reproduce only with a fresh owner grant (never reset counters): set
+QADAM_ACCEPTANCE_HOME to checkout/tmp/gemini-browser-20261115 and start local_runtime.
+From apps/web set QADAM_VOICE_ACCEPTANCE=1, run `npx playwright test -c
+e2e/local-gemini.playwright.config.ts -g "real Russian audio" --reporter=line`.
+Requires tmp/synthetic-sale-ru.wav (Windows Irina TTS, not microphone). The separate
+text/KK Assistant test is gated by QADAM_CLOUD_ACCEPTANCE=1. Offline backend:
+`python scripts/verify_local_postgres.py tests/test_local_cloud.py
+tests/test_local_voice.py tests/test_ai.py tests/test_assistant.py` with acceptance
+home set. Launcher, credentials location and limits: QADAM_LOCAL_START_GUIDE.md.
+
+## 2026-11-17 — local free ASR and bounded advice
+
+Added tools/local_ai_routes.py, installed only by tools/local_app.py (hidden from
+production OpenAPI): authenticated member-only /businesses/{id}/local-ai/transcribe
+returns actual local Whisper text, external_requests0; /advice sends only question
+and locale to the existing verified Gemini model under the shared durable allowance.
+Advice is labelled ai_advice/uses_shop_facts:false, no ledger tools, no retry/fake
+success on provider error. Membership is rechecked after processing. Production
+app, Auth/JWT, financial services, migrations and generated contracts unchanged.
+BoundedAssistant reserves outside the fallback handler so exhausted allowance
+reaches the UI as LOCAL_AI_LIMIT instead of looking like a facts-only model answer.
+
+Current owner grant exhausted0; no new grant or external call. Free ASR remains
+available. Test-only provider/ASR doubles in test_local_ai_routes.py are not live
+model evidence. Focused suite:79PASS (local_ai_routes, local_cloud, local_voice,
+ai, assistant), including new isolated PostgreSQL tenant/no-write cases. Initial
+attempt before local cluster startup timed out; after owned startup all passed.
+One dependency Starlette/httpx deprecation warning. Ruff/format/contracts pass.
+Guide: QADAM_LOCAL_START_GUIDE.md. Remaining: fresh owner allowance for live advice,
+physical microphone/RU-KK quality acceptance; no assertion of full LLM readiness.

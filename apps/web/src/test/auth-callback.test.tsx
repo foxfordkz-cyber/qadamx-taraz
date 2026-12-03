@@ -78,7 +78,7 @@ describe("PKCE confirmation boundaries (isolated SDK/API)", () => {
   it("exchanges once across StrictMode and identity remount, validates /me, then shows empty membership state", async () => {
     const qa = setup();
     await screen.findByRole("heading", {
-      name: "Создайте свою торговую точку",
+      name: "У вас пока нет торговых точек",
     });
     expect(qa.exchange).toHaveBeenCalledExactlyOnceWith("SYNTHETIC_CODE");
     expect(window.location.search).toBe("");
@@ -99,13 +99,13 @@ describe("PKCE confirmation boundaries (isolated SDK/API)", () => {
     });
     await waitFor(() => expect(qa.fetcher).toHaveBeenCalled());
     expect(
-      screen.queryByText("Создайте свою торговую точку"),
+      screen.queryByText("У вас пока нет торговых точек"),
     ).not.toBeInTheDocument();
     expect(
       screen.getByText("Проверяем подтверждение и доступ к кабинету…"),
     ).toBeInTheDocument();
     await act(async () => held.resolve());
-    await screen.findByText("Создайте свою торговую точку");
+    await screen.findByText("У вас пока нет торговых точек");
   });
   it.each([401, 403, 404, 500, 200])(
     "/me %i failure never becomes empty membership or Demo",
@@ -117,7 +117,7 @@ describe("PKCE confirmation boundaries (isolated SDK/API)", () => {
       });
       await screen.findByRole("alert");
       expect(
-        screen.queryByText("Создайте свою торговую точку"),
+        screen.queryByText("У вас пока нет торговых точек"),
       ).not.toBeInTheDocument();
       expect(qa.auth().demo).toBe(false);
       expect(qa.exchange).toHaveBeenCalledTimes(1);
@@ -126,7 +126,7 @@ describe("PKCE confirmation boundaries (isolated SDK/API)", () => {
         await userEvent.click(
           screen.getByRole("button", { name: "Повторить" }),
         );
-        await screen.findByText("Создайте свою торговую точку");
+        await screen.findByText("У вас пока нет торговых точек");
         expect(qa.exchange).toHaveBeenCalledTimes(1);
       }
     },
@@ -136,7 +136,7 @@ describe("PKCE confirmation boundaries (isolated SDK/API)", () => {
       initial: session(ids.b),
       fetcher: vi.fn(async () => json({ id: ids.b, businesses: [] })),
     });
-    await screen.findByText("Создайте свою торговую точку");
+    await screen.findByText("У вас пока нет торговых точек");
     expect(qa.exchange).not.toHaveBeenCalled();
     expect(qa.auth().session?.user.id).toBe(ids.b);
   });
@@ -173,7 +173,7 @@ describe("PKCE confirmation boundaries (isolated SDK/API)", () => {
       qa.mock.emit(session());
       throw new TypeError("PRIVATE_NETWORK");
     });
-    await screen.findByText("Создайте свою торговую точку");
+    await screen.findByText("У вас пока нет торговых точек");
     expect(qa.exchange).toHaveBeenCalledTimes(1);
     expect(qa.mock.auth.getSession.mock.calls.length).toBeGreaterThan(1);
   });
@@ -213,7 +213,7 @@ describe("PKCE confirmation boundaries (isolated SDK/API)", () => {
     expect(qa.auth().session?.user.id).toBe(ids.b);
     expect(qa.mock.auth.signOut).not.toHaveBeenCalled();
     expect(
-      screen.queryByText("Создайте свою торговую точку"),
+      screen.queryByText("У вас пока нет торговых точек"),
     ).not.toBeInTheDocument();
   });
   it("logout during exchange invalidates its eventual result", async () => {
@@ -233,7 +233,7 @@ describe("PKCE confirmation boundaries (isolated SDK/API)", () => {
     });
     await screen.findByText(/Сеанс изменился/);
     expect(
-      screen.queryByText("Создайте свою торговую точку"),
+      screen.queryByText("У вас пока нет торговых точек"),
     ).not.toBeInTheDocument();
     expect(qa.mock.auth.signOut).toHaveBeenCalledTimes(1);
   });
