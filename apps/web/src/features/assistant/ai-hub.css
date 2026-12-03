@@ -1,6 +1,8 @@
 /* Qadam AI hub, floating button and sidebar entry. Tokens only. */
 .ai-hub {
   display: grid;
+  /* A 0 minimum keeps wide rows (steps, tools) scrolling inside the page, not widening it. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--qadam-space-6);
   min-width: 0;
 }
@@ -197,7 +199,7 @@
 /* Tools grid */
 .ai-tools ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
   gap: var(--qadam-space-3);
   margin: 0;
   padding: 0;
@@ -483,7 +485,7 @@
 
 @media (max-width: 900px) {
   .ai-hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .ai-net {
     max-width: 220px;

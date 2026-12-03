@@ -257,6 +257,16 @@ async def test_rate_and_daily_limits(monkeypatch):
 def test_language_and_number_rules():
     assert chat.detect_language("бүгін қанша саттым", "ru") == "kk"
     assert chat.detect_language("в казахстане что есть", "kk") == "ru"
+    # Kazakh names inside a Russian sentence keep it Russian; Kazakh sentences stay Kazakh.
+    assert chat.detect_language("Напиши вежливое напоминание Айгүл о долге", "kk") == "ru"
+    assert chat.detect_language("Сколько мне должен Әсет?", "kk") == "ru"
+    assert chat.detect_language("Айгүлге қарыз туралы сыпайы ескерту жазып бер", "ru") == "kk"
+    assert chat.detect_language("Маған кім қарыз?", "ru") == "kk"
+    assert chat.detect_language("Qadam жобасын кім жасады?", "ru") == "kk"
+    assert chat.detect_language("GRU мен LSTM-нің айырмашылығы қандай?", "ru") == "kk"
+    assert chat.detect_language("Итог дня-ны WhatsApp-қа қалай жіберемін?", "ru") == "kk"
+    assert chat.detect_language("Продажи сегодня", "kk") == "ru"
+    assert chat.detect_language("hello", "kk") == "kk"
     assert chat.looks_shop("Сколько я продал за неделю?")
     assert not chat.looks_shop("Что такое маржа?")
     allowed = {"4200", "7"}

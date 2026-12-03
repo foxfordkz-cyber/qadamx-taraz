@@ -22,6 +22,7 @@ import { Brand, QadamMark } from "../shared/ui/Brand";
 import { Icon, type IconName } from "../shared/ui/Icon";
 import { AiFab } from "../features/assistant/AiFab";
 import "./seller-navigation.css";
+import "./motion.css";
 
 type SellerLink = { path: string; label: TranslationKey; icon: IconName };
 const primaryLinks: SellerLink[] = [

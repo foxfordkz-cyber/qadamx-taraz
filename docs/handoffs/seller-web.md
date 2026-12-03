@@ -1,3 +1,55 @@
+# Seller web — карта, витрины, фото чека, чат и проверка выпуска, 2026-12-03 (вечер)
+
+Ветка `integrate/local-features` → `release/public` (`foxfordkz-cyber/qadamx-taraz`) и
+`bekzatwr/qadamx` (`release/public`, `main`). Коммиты: `351543a1` 3D-карта Тараза, `5e6e7a24`
+реальные площадки и витрины, `6eb59354` фото чека → текст продажи, `ddbecf81` чат в узком
+экране и сброс при смене точки, затем язык чата, README и документы.
+
+## Сделано
+
+- `features/explore`: `TarazMap`, `TarazMapScene`, `tarazLayout`, страница `/venues`; карточка
+  площадки с реальным адресом (2ГИС), числом магазинов и ссылкой; без WebGL — список.
+- `features/seller/storefront`: панель витрины (рынок, описание, опубликовать/скрыть) и
+  редактор каталога (цена в тенге → тиыны, наличие, удаление). API: `GET/PUT …/storefront`,
+  `PUT/DELETE …/catalog/{item_id}` (`apps/api/app/storefront_*`).
+- `features/voice/PhotoToText`: кнопка «Фото чека или тетради» на `/seller/sale` (только live),
+  сжатие до 1600 px, `POST /lab/photo-text`, текст в поле, запись только после подтверждения.
+- `features/assistant`: чат (`POST /chat`) в дровере главной, плавающей кнопке и `/seller/ai`;
+  глобальный `.sr-only` (скрытый input файла раньше расширял дровер на 190 px), сетка чата
+  `minmax(0,1fr)`, смена точки очищает диалог и отбрасывает поздний ответ; язык ответа
+  определяется по словам вопроса (казахское имя в русской фразе больше не делает ответ KZ).
+- `app/motion.css`: каждый раздел меню кабинета открывается одинаково — блоки страницы
+  поднимаются по очереди, строки списков и таблиц следуют, ссылки и карточки реагируют на
+  указатель; только токены, при `prefers-reduced-motion` движения нет.
+- `assistant/ai-hub.css`: сетка `/seller/ai` больше не шире экрана 360 px (было 454 px).
+- RAG чата: README двуязычный, `knowledge.py` берёт казахский или русский раздел по языку
+  вопроса плюс общие разделы (команда, авторы).
+- e2e: `cabinet-ai-first.spec.ts` переведён на `/chat` (+ сценарий смены точки),
+  `assistant.spec.ts` и `public-design.spec.ts` обновлены под новые элементы, `seller.spec.ts`
+  проверяет переполнение и на `/seller/analytics`, `/seller/ai`.
+
+## Проверки
+
+- API: `ruff check`, `ruff format --check`, `pytest` на локальной PostgreSQL — 1029 passed.
+- Web: `tsc -b`, `eslint . --max-warnings 0`, `check:api`, `vitest` 704 (703 в общем прогоне +
+  `qa-customers-regression` отдельно: в общем прогоне под нагрузкой один тест падает по
+  таймингу, отдельно 33/33). Playwright (Chromium из `/opt/pw-browsers`) со слоем анимаций:
+  основной конфиг 43 + 1, `qa` 20 + 1, `assistant` 6, `cabinet-ai-first` 10 — по одному тесту
+  (`analytics` 390 px и `seller` 1440 px) упали под нагрузкой и прошли отдельно (3/3 и 1/1).
+- Live API (QA-аккаунты A/B): продажа 4200/2200 → долг 2000, переплата 409, доплата 500 →
+  4200/2700/1500, лаборатория и исследование 200, витрина/каталог/фото/чат 200, изоляция B → A
+  404 на всех проверенных GET/POST/PUT/DELETE.
+
+## Ограничения
+
+- Голос на настоящем телефоне не проверялся. Лимиты Gemini и чата — в памяти процесса API.
+- Карта — схема; реальных магазинов на карте нет, пока продавцы их не опубликуют.
+
+## Следующий шаг
+
+Render static rewrite `/*` → `/index.html`, Supabase Site URL и «Confirm email», перенос тегов в
+`bekzatwr/qadamx`, проверка голоса на телефоне.
+
 # Seller web — публичный релиз QadamX: слияние локальных функций, 2026-12-03
 
 Ветка `integrate/local-features` → `release/public`. Слиты `feature/qadam-cross-device-readiness`

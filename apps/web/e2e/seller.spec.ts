@@ -38,6 +38,8 @@ for (const width of [360, 390, 768, 1440]) {
   test(`seller navigation and no horizontal overflow at ${width}px`, async ({
     page,
   }) => {
+    // Nine routes per width, including the AI hub with its animated network.
+    test.setTimeout(60000);
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/login");
     await page.getByRole("button", { name: /Посмотреть демо/ }).click();
@@ -56,6 +58,8 @@ for (const width of [360, 390, 768, 1440]) {
       "debts",
       "history",
       "summary",
+      "analytics",
+      "ai",
     ]) {
       // Client navigation preserves explicit in-memory demo selection.
       await navigateSeller(page, route);

@@ -1,0 +1,113 @@
+/*
+ * Cabinet motion: every section of the seller menu opens the same way. The blocks of a page
+ * rise in one after another, list rows follow, links and cards answer the pointer.
+ * Transforms end at `none`, so fixed and sticky children behave normally after 0.6 s.
+ * Tokens only; nothing moves with prefers-reduced-motion.
+ */
+@keyframes qadam-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes qadam-row {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Page blocks: heading, cards, forms and lists of the opened section. */
+#main-content > * > :not(dialog, .ai-fab, script, style) {
+  animation: qadam-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+#main-content > * > :nth-child(2) {
+  animation-delay: 50ms;
+}
+#main-content > * > :nth-child(3) {
+  animation-delay: 100ms;
+}
+#main-content > * > :nth-child(4) {
+  animation-delay: 150ms;
+}
+#main-content > * > :nth-child(5) {
+  animation-delay: 200ms;
+}
+#main-content > * > :nth-child(n + 6) {
+  animation-delay: 250ms;
+}
+
+/* Rows of debts, history, customers, inquiries and catalog. */
+#main-content :is(ul, ol) > li:nth-child(-n + 12),
+#main-content tbody > tr:nth-child(-n + 12) {
+  animation: qadam-row 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+#main-content :is(ul, ol) > li:nth-child(2),
+#main-content tbody > tr:nth-child(2) {
+  animation-delay: 40ms;
+}
+#main-content :is(ul, ol) > li:nth-child(3),
+#main-content tbody > tr:nth-child(3) {
+  animation-delay: 80ms;
+}
+#main-content :is(ul, ol) > li:nth-child(4),
+#main-content tbody > tr:nth-child(4) {
+  animation-delay: 120ms;
+}
+#main-content :is(ul, ol) > li:nth-child(5),
+#main-content tbody > tr:nth-child(5) {
+  animation-delay: 160ms;
+}
+#main-content :is(ul, ol) > li:nth-child(n + 6):nth-child(-n + 12),
+#main-content tbody > tr:nth-child(n + 6):nth-child(-n + 12) {
+  animation-delay: 200ms;
+}
+
+/* Pointer feedback: row links slide, clickable cards lift. */
+#main-content li > a {
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+#main-content li > a:hover {
+  transform: translateX(3px);
+}
+#main-content a.card,
+#main-content .card:has(> a:only-child) {
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s ease;
+}
+#main-content a.card:hover,
+#main-content .card:has(> a:only-child):hover {
+  transform: translateY(-3px);
+  box-shadow: var(--qadam-shadow-raised);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* !important: the animated selectors above are more specific than these. */
+  #main-content > * > *,
+  #main-content :is(ul, ol) > li,
+  #main-content tbody > tr {
+    animation: none !important;
+  }
+  #main-content li > a,
+  #main-content a.card,
+  #main-content .card:has(> a:only-child) {
+    transition: none;
+  }
+  #main-content li > a:hover,
+  #main-content a.card:hover,
+  #main-content .card:has(> a:only-child):hover {
+    transform: none;
+  }
+}

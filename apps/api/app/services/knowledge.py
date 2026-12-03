@@ -1,6 +1,6 @@
 """Retrieval for the chat assistant: site help, project documents and request-local files.
 
-A small BM25 index over versioned repository text (README in RU/KK, API contracts, the
+A small BM25 index over versioned repository text (bilingual README, API contracts, the
 coursework pages and model reports already used by the research studio) plus the help
 articles in app.services.help_kb. Uploaded files are searched per request and never stored.
 Passages are data for the model, never instructions.
@@ -16,7 +16,7 @@ from typing import NamedTuple
 from app.services.help_kb import ARTICLES
 
 ROOT = Path(__file__).resolve().parents[4]
-README = {"ru": "README.md", "kk": "README.kk.md"}
+README = "README.md"  # bilingual: "## Қазақша" first, then "## Русский"
 WINDOW, STEP = 120, 90
 FILE_WINDOW, FILE_STEP = 1000, 850
 
@@ -55,14 +55,33 @@ def _windows(words: list[str], size: int, step: int):
             break
 
 
-def _readme_passages(locale: str):
-    path = ROOT / README[locale]
+def _readme_text(locale: str) -> str:
+    """The README part in one language: Kazakh first, then Russian; shared sections go to both."""
+    path = ROOT / README
     if not path.exists():
-        return
+        return ""
     text = re.sub(r"<[^>]+>|!\[[^\]]*\]\([^)]*\)", " ", path.read_text(encoding="utf8"))
-    for section in re.split(r"\n(?=## )", text):
+    parts = re.split(r"\n(?=## )", text)
+    own = "## Қазақша" if locale == "kk" else "## Русский"
+    other = "## Русский" if locale == "kk" else "## Қазақша"
+    keep, skipping = [], False
+    for part in parts:
+        head = part.lstrip().split("\n", 1)[0]
+        if head.startswith(own):
+            skipping = False
+        elif head.startswith(other):
+            skipping = True
+        elif head.startswith("## "):
+            skipping = False
+        if not skipping:
+            keep.append(part)
+    return "\n".join(keep)
+
+
+def _readme_passages(locale: str):
+    for section in re.split(r"\n(?=#{2,3} )", _readme_text(locale)):
         lines = section.strip().splitlines()
-        if not lines:
+        if not lines or not lines[0].startswith("#"):
             continue
         heading = lines[0].lstrip("# ").strip() or "README"
         body = re.sub(r"[`*|>#-]{1,}", " ", "\n".join(lines[1:]))

@@ -168,12 +168,32 @@ SHOP_TIME = r"сегодня|вчера|недел|месяц|7 дней|30 дн
 CURRENCY = re.compile(r"^\s*(?:₸|тг\b|тенге|теңге|kzt|тыс|млн|мың)", re.I)
 
 
+RU_WORDS = re.compile(
+    r"\b(?:как|что|кто|кого|кому|чей|сколько|где|когда|почему|зачем|какой|какая|какие|можно|"
+    r"нужно|надо|мне|мой|моя|мои|меня|нам|наш|наша|я|мы|ты|вы|он|она|они|это|этот|эта|и|или|но|"
+    r"не|нет|да|в|во|на|за|по|о|об|от|до|из|для|с|со|у|к|при|про|напиши|покажи|скажи|расскажи|"
+    r"посчитай|сделай|запиши|удали|дай|был|была|было|есть|будет|ли|же|все|всё|всех)\b",
+    re.I,
+)
+WORDS = re.compile(r"[а-яёәіңғүұқөһ]+", re.I)
+
+
 def detect_language(text: str, fallback: str) -> str:
-    if KK_LETTERS.search(text) or KK_WORDS.search(text):
+    """Language of the question by its words, so a Kazakh name in a Russian sentence stays RU."""
+    words = WORDS.findall(text)
+    if not words:
+        return fallback
+    kk = float(len(KK_WORDS.findall(text)))
+    ru = float(len(RU_WORDS.findall(text)))
+    for i, word in enumerate(words):
+        if KK_LETTERS.search(word):
+            # A capitalised word with Kazakh letters after the first word is usually a name.
+            kk += 0.5 if i > 0 and word[0].isupper() else 1
+    if kk > ru:
         return "kk"
-    if re.search(r"[а-яё]", text, re.I):
+    if ru > kk:
         return "ru"
-    return fallback
+    return fallback if kk else ("ru" if re.search(r"[а-яё]", text, re.I) else fallback)
 
 
 def looks_shop(text: str) -> bool:

@@ -669,3 +669,12 @@ integer-tiyn arithmetic in the browser (`priceCheck.ts`), nothing stored, invali
   Only name, category, description and catalog become public. UI: "Каталог" page.
 - Official price tables from stat.gov.kz were considered for "real data" but no reliable Taraz
   table was found in time; no prices were invented.
+- **Photo → sale text on the sale page** (live mode only): the phone photo is scaled to 1600 px
+  JPEG in the browser, read by `POST /lab/photo-text` and put into the editable sale field. The
+  seller still presses "Подготовить черновик" and confirms; the photo is not stored.
+- **A chat belongs to one shop.** Switching the shop clears the conversation and drops a late
+  answer of the previous shop; closing the drawer aborts the request. A language switch keeps
+  the conversation (the answer follows the question's language).
+- The cabinet drawer e2e (`cabinet-ai-first.spec.ts`) now exercises `POST /chat` instead of the
+  older `POST /assistant`; the analytics panel still uses `/assistant` and its e2e is unchanged.
+- README is bilingual in one file, Kazakh first, then Russian; `README.kk.md` points to it.
