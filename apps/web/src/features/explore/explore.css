@@ -148,21 +148,36 @@
   z-index: 1;
   max-width: 720px;
 }
+/* Decorative 3D hero: the clear canvas sits over a radial glow. */
 .ex .hero-art {
   position: absolute;
-  right: 3%;
-  top: 50%;
-  width: min(38%, 390px);
-  transform: translateY(-50%);
-  opacity: 0.9;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: min(55%, 640px);
   pointer-events: none;
+  z-index: 0;
 }
-.ex .hero-art svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 20px 24px var(--qadam-ink-shadow));
+.ex .hero-scene {
+  position: absolute;
+  inset: 0;
 }
+.ex .hero-scene canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+.ex .hero-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      60% 60% at 70% 45%,
+      var(--qadam-accent-glow),
+      transparent 60%
+    ),
+    radial-gradient(70% 70% at 30% 70%, var(--qadam-lime-glow), transparent 65%);
+}
+/* No inline SVG hero anymore. Fallback is empty: the glow still reads as depth. */
 .ex .eyebrow {
   display: flex;
   align-items: center;
@@ -1732,4 +1747,76 @@
   .ex .showcase-card .btn {
     justify-self: stretch;
   }
+}
+
+/* Public feature grid (hosted ML, RAG, risk) and value tiles added after the hero. */
+.ex .deep-strip {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  margin: clamp(32px, 5vw, 56px) 0;
+}
+.ex .deep-tile {
+  position: relative;
+  padding: clamp(20px, 2.4vw, 28px);
+  border-radius: var(--qadam-radius-card);
+  background: var(--qadam-surface-raised);
+  border: 1px solid var(--qadam-line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+.ex .deep-tile .mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--qadam-paper);
+  background: var(--qadam-green);
+}
+.ex .deep-tile .mark.accent {
+  background: var(--qadam-accent);
+  color: var(--qadam-ink);
+}
+.ex .deep-tile h3 {
+  font: 700 1.1rem var(--qadam-font-display, var(--qadam-font));
+  margin: 2px 0 0;
+}
+.ex .deep-tile p {
+  color: var(--qadam-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.ex .deep-tile .tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.ex .deep-tile .tag {
+  font: 600 0.72rem var(--qadam-font);
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--qadam-success-soft);
+  color: var(--qadam-green-deep);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.ex .deep-tile.dark {
+  background: linear-gradient(
+    145deg,
+    var(--qadam-green) 0%,
+    var(--qadam-green-deep) 100%
+  );
+  color: var(--qadam-white);
+  border-color: transparent;
+}
+.ex .deep-tile.dark p {
+  color: var(--qadam-on-dark-muted);
+}
+.ex .deep-tile.dark .tag {
+  background: var(--qadam-on-dark-tag);
+  color: var(--qadam-white);
 }

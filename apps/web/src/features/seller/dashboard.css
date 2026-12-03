@@ -67,9 +67,27 @@
   font-size: 1.8rem;
 }
 .cabinet-speak {
+  position: relative;
+  overflow: hidden;
   color: var(--qadam-white);
-  background: var(--qadam-green);
-  border-color: var(--qadam-green);
+  background: linear-gradient(
+    140deg,
+    var(--qadam-green) 0%,
+    var(--qadam-green-deep) 100%
+  );
+  border-color: transparent;
+  box-shadow: var(--qadam-shadow-brand);
+}
+.cabinet-speak::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    60% 60% at 90% 20%,
+    var(--qadam-accent-soft-glow),
+    transparent 60%
+  );
+  pointer-events: none;
 }
 .cabinet-speak .cabinet-start-icon {
   color: var(--qadam-ink);

@@ -6,6 +6,7 @@ import { LangSwitch, State } from "./ui";
 import { HowItWorks } from "./HowItWorks";
 import { MalBazarSection } from "./MalBazar";
 import { VenueShowcase } from "./VenueShowcase";
+import { HeroScene } from "./HeroScene";
 import "./explore.css";
 
 export default function ExplorePage() {
@@ -43,60 +44,94 @@ export default function ExplorePage() {
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
-          <svg viewBox="0 0 420 320" fill="none">
-            <circle
-              cx="265"
-              cy="157"
-              r="131"
-              fill="var(--qadam-accent)"
-              fillOpacity=".07"
-            />
-            <circle
-              cx="265"
-              cy="157"
-              r="103"
-              stroke="var(--qadam-accent)"
-              strokeOpacity=".2"
-            />
-            <path
-              d="M77 248h271l-24 18H97l-20-18Z"
-              fill="var(--qadam-accent)"
-              fillOpacity=".78"
-            />
-            <path
-              d="M103 163h219v84H103v-84Z"
-              fill="var(--qadam-paper)"
-              fillOpacity=".94"
-            />
-            <path d="m88 163 33-58h183l34 58H88Z" fill="var(--qadam-accent)" />
-            <path
-              d="m121 105-20 58h42l12-58h-34Zm68 0-5 58h43l1-58h-39Zm71 0 8 58h43l-18-58h-33Z"
-              fill="var(--qadam-green)"
-              fillOpacity=".82"
-            />
-            <path d="M103 163h219v12H103v-12Z" fill="var(--qadam-orange)" />
-            <path
-              d="M128 194h40v53h-40v-53Zm64 0h42v53h-42v-53Zm67 0h40v53h-40v-53Z"
-              fill="var(--qadam-green)"
-            />
-            <path
-              d="M182 194h53v53h-53v-53Z"
-              fill="var(--qadam-accent)"
-              fillOpacity=".78"
-            />
-            <circle cx="337" cy="75" r="8" fill="var(--qadam-orange)" />
-            <path
-              d="M338 53v-9m0 62v-9m31-22h-9m-44 0h-9m53-22-6 6m-32 32-6 6m44 0-6-6m-32-32-6-6"
-              stroke="var(--qadam-accent)"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeOpacity=".9"
-            />
-          </svg>
+          <div className="hero-glow" />
+          <HeroScene />
         </div>
       </section>
 
       <HowItWorks />
+
+      <section aria-labelledby="ml-h">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow eyebrow--dark">{t("ml_section")}</span>
+            <h2 id="ml-h">{t("ml_title")}</h2>
+          </div>
+        </div>
+        <div className="deep-strip">
+          <article className="deep-tile dark">
+            <span className="mark accent" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M3 17l5-6 4 4 7-9" />
+                <path d="M14 6h7v7" />
+              </svg>
+            </span>
+            <h3>{t("ml_dl_title")}</h3>
+            <p>{t("ml_dl_text")}</p>
+            <div className="tags">
+              <span className="tag">Conv1D · GRU · LSTM</span>
+              <span className="tag">{t("ml_tag_hosted")}</span>
+            </div>
+          </article>
+          <article className="deep-tile">
+            <span className="mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M4 5h11a3 3 0 0 1 3 3v11" />
+                <path d="M4 5v14h11" />
+                <path d="M8 9h7M8 13h7M8 17h4" />
+              </svg>
+            </span>
+            <h3>{t("ml_rag_title")}</h3>
+            <p>{t("ml_rag_text")}</p>
+            <div className="tags">
+              <span className="tag">RAG</span>
+              <span className="tag">Gemini</span>
+            </div>
+          </article>
+          <article className="deep-tile">
+            <span className="mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M12 2l10 18H2L12 2z" />
+                <path d="M12 10v5" />
+                <circle cx="12" cy="18" r="1" />
+              </svg>
+            </span>
+            <h3>{t("ml_risk_title")}</h3>
+            <p>{t("ml_risk_text")}</p>
+            <div className="tags">
+              <span className="tag">{t("ml_tag_live")}</span>
+              <span className="tag">{t("ml_tag_free")}</span>
+            </div>
+          </article>
+        </div>
+      </section>
 
       <section id="venues" aria-labelledby="venues-h">
         <div className="section-heading">

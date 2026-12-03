@@ -780,6 +780,18 @@ dialog > .language-switch {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  background:
+    radial-gradient(
+      900px 500px at -10% -20%,
+      var(--qadam-accent-glow),
+      transparent 60%
+    ),
+    radial-gradient(
+      1100px 600px at 110% 120%,
+      color-mix(in srgb, var(--qadam-green) 20%, transparent),
+      transparent 55%
+    ),
+    var(--qadam-paper);
 }
 .login-header {
   display: flex;
@@ -806,10 +818,13 @@ dialog > .language-switch {
   color: var(--muted);
 }
 .login-card {
-  padding: 36px;
+  padding: 40px;
   max-width: 470px;
   width: 100%;
-  box-shadow: var(--qadam-shadow-raised);
+  background: var(--qadam-white);
+  border-radius: 24px;
+  border: 1px solid var(--qadam-line);
+  box-shadow: var(--qadam-shadow-card-soft);
 }
 .login-card > h2 {
   font-size: 26px;
@@ -838,50 +853,84 @@ dialog > .language-switch {
   padding: 20px 6vw;
 }
 .brand-art {
-  height: 210px;
   position: relative;
-  margin-top: 30px;
-  display: flex;
-  align-items: center;
+  margin-top: 36px;
+  width: min(360px, 100%);
+  aspect-ratio: 5 / 4;
+  border-radius: 28px;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    var(--qadam-green) 0%,
+    var(--qadam-green-deep) 100%
+  );
+  box-shadow: var(--qadam-shadow-brand);
+  color: var(--qadam-white);
+}
+.brand-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      60% 60% at 25% 25%,
+      color-mix(in srgb, var(--qadam-accent) 35%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      70% 70% at 80% 80%,
+      color-mix(in srgb, var(--qadam-lime) 18%, transparent),
+      transparent 65%
+    );
+  pointer-events: none;
 }
 .brand-art > span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 180px;
-  height: 180px;
-  border-radius: 40px;
-  background: var(--qadam-success-soft);
-  color: var(--qadam-success);
-  font-size: 110px;
-  letter-spacing: -10px;
-  font-weight: 700;
+  position: absolute;
+  inset: 20% auto auto 15%;
+  width: 110px;
+  height: 110px;
+  border-radius: 24px;
+  background: var(--qadam-accent);
+  color: var(--qadam-ink);
+  display: grid;
+  place-items: center;
+  font: 800 68px/1 var(--qadam-font-display, var(--qadam-font));
+  letter-spacing: -0.06em;
   transform: rotate(-6deg);
+  box-shadow: 0 14px 30px -10px
+    color-mix(in srgb, var(--qadam-ink) 40%, transparent);
+  z-index: 1;
 }
 .brand-art > div {
-  width: 50px;
-  height: 50px;
-  border-radius: var(--qadam-radius-control);
-  background: var(--qadam-orange);
   position: absolute;
-  left: 165px;
-  top: 5px;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--qadam-accent);
+  right: 20%;
+  top: 14%;
   transform: rotate(15deg);
+  box-shadow: 0 10px 22px -8px
+    color-mix(in srgb, var(--qadam-ink) 30%, transparent);
+  z-index: 1;
 }
 .brand-art > div:nth-of-type(2) {
-  width: 70px;
-  height: 70px;
+  width: 78px;
+  height: 78px;
   background: var(--qadam-lime);
-  left: 220px;
-  top: 80px;
+  right: 12%;
+  top: 45%;
   transform: rotate(-8deg);
+  border-radius: 20px;
 }
 .brand-art > div:nth-of-type(3) {
-  width: 30px;
-  height: 30px;
-  background: var(--qadam-green-deep);
-  left: 190px;
-  top: 170px;
+  width: 36px;
+  height: 36px;
+  background: color-mix(in srgb, var(--qadam-white) 20%, transparent);
+  right: 28%;
+  bottom: 18%;
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
 }
 .public-page {
   padding: 30px 6vw;

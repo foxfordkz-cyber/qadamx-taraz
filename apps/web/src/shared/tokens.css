@@ -177,6 +177,18 @@
   --qadam-glass: color-mix(in srgb, var(--qadam-white) 88%, transparent);
   --qadam-glass-soft: color-mix(in srgb, var(--qadam-white) 70%, transparent);
   --qadam-ink-shadow: color-mix(in srgb, var(--qadam-ink) 12%, transparent);
+  --qadam-accent-glow: color-mix(in srgb, var(--qadam-accent) 22%, transparent);
+  --qadam-accent-soft-glow: color-mix(
+    in srgb,
+    var(--qadam-accent) 25%,
+    transparent
+  );
+  --qadam-lime-glow: color-mix(in srgb, var(--qadam-lime) 14%, transparent);
+  --qadam-on-dark-tag: color-mix(in srgb, var(--qadam-white) 14%, transparent);
+  --qadam-shadow-brand: 0 20px 40px -24px
+    color-mix(in srgb, var(--qadam-green-deep) 45%, transparent);
+  --qadam-shadow-card-soft: 0 30px 60px -32px
+    color-mix(in srgb, var(--qadam-green-deep) 25%, transparent);
   --qadam-on-dark-text: color-mix(in srgb, #fff 76%, transparent);
   --qadam-on-dark-border: color-mix(in srgb, #fff 30%, transparent);
   /* 2D venue map (explore) */
