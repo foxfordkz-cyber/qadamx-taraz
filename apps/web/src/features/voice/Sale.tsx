@@ -28,6 +28,7 @@ import { TechDetails } from "../ledger/TechDetails";
 import { useI18n } from "../../shared/i18n";
 import { Stats } from "../summary/Summary";
 import { AudioInput } from "./AudioInput";
+import { PhotoToText } from "./PhotoToText";
 import { AudioPreview } from "./AudioPreview";
 import { AI_REQUEST_TIMEOUT_MS, MAX_AI_TEXT } from "./audioContract";
 import { clarifiedText, validText } from "./draftInput";
@@ -409,6 +410,17 @@ function SaleForm() {
                     }}
                   />
                 </label>
+                {gateway.mode === "live" && (
+                  <PhotoToText
+                    disabled={disabled || capturing}
+                    autoFocus={params.get("entry") === "photo"}
+                    onText={(value) => {
+                      sourceChanged();
+                      setFile(null);
+                      setText(value.slice(0, MAX_AI_TEXT * 2));
+                    }}
+                  />
+                )}
                 <div className="sale-audio">
                   <AudioInput
                     disabled={disabled}

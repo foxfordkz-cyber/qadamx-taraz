@@ -1,0 +1,78 @@
+/* Photo of a receipt or notebook → text. Tokens only. */
+.photo-text {
+  display: grid;
+  gap: var(--qadam-space-2);
+}
+.photo-text-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 1px dashed var(--qadam-accent);
+  border-radius: var(--qadam-radius-pill);
+  background: color-mix(in srgb, var(--qadam-accent) 6%, var(--qadam-white));
+  color: var(--qadam-accent-deep);
+  font: 650 var(--qadam-text-md) / 1 var(--qadam-font);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+.photo-text-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    var(--qadam-accent-glow) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  animation: photo-sweep 3.2s ease-in-out infinite;
+}
+.photo-text-button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--qadam-accent) 12%, var(--qadam-white));
+  transform: translateY(-1px);
+}
+.photo-text-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.photo-text-button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.photo-text .ledger-hint,
+.photo-text p {
+  margin: 0;
+}
+.photo-text-ok {
+  color: var(--qadam-success);
+  font-size: var(--qadam-text-sm);
+}
+@keyframes photo-sweep {
+  0%,
+  60% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-text-button::after {
+    animation: none;
+  }
+  .photo-text-button {
+    transition: none;
+  }
+}
