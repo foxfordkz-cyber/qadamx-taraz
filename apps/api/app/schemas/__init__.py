@@ -2,7 +2,7 @@ from datetime import date
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints, model_validator
 from pydantic_core import PydanticCustomError
 
 MAX_OPERATION_MINOR = 10_000_000_000
@@ -214,6 +214,11 @@ class BusinessMembership(Contract):
     slug: str
     name: str
     role: Literal["owner"] = "owner"
+
+
+class BusinessCreate(Contract):
+    name: Annotated[str, StringConstraints(min_length=2, max_length=80)]
+    category: Literal["clothes", "food", "home", "other"]
 
 
 class MeResponse(Contract):

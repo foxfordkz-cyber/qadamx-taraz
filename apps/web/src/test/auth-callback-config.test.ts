@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  DEFAULT_PUBLIC_SITE_ORIGIN,
   PRODUCTION_EMAIL_CALLBACK_URL,
   registrationOriginAllowed,
+  resolvePublicSiteOrigin,
 } from "../app/auth-callback-config";
 
 const origin = "https://qadamx-taraz.pages.dev";
@@ -57,5 +59,26 @@ describe("exact Cloudflare callback scope", () => {
     expect(registrationOriginAllowed(callback, "http://localhost:5173")).toBe(
       false,
     );
+  });
+});
+
+describe("configurable public site origin", () => {
+  it("uses a valid bare https origin and falls back otherwise", () => {
+    expect(resolvePublicSiteOrigin("https://qadam-web-ct8e.onrender.com")).toBe(
+      "https://qadam-web-ct8e.onrender.com",
+    );
+    expect(
+      resolvePublicSiteOrigin("https://qadam-web-ct8e.onrender.com/"),
+    ).toBe("https://qadam-web-ct8e.onrender.com");
+    for (const bad of [
+      "",
+      undefined,
+      "http://qadam.example",
+      "https://qadam.example/app",
+      "https://qadam.example?x=1",
+      "https://user:pw@qadam.example",
+      "not a url",
+    ])
+      expect(resolvePublicSiteOrigin(bad)).toBe(DEFAULT_PUBLIC_SITE_ORIGIN);
   });
 });

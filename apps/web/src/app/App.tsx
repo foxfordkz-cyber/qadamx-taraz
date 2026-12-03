@@ -3,9 +3,15 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useAuth } from "./auth";
 import { RegistrationPage } from "./registration";
 import { AuthCallbackPage } from "./auth-callback";
-import { BusinessProvider, RuntimeProvider, useMemberships } from "./runtime";
+import {
+  BusinessProvider,
+  RuntimeProvider,
+  useMemberships,
+  useRuntime,
+} from "./runtime";
 import { businessSelectionKey } from "./business-selection";
 import { SellerLayout } from "./layout";
+import { CreateBusinessForm } from "./onboarding";
 import { ResearchPage } from "../features/seller/research/ResearchPage";
 import {
   DashboardPage,
@@ -29,6 +35,7 @@ function ProtectedSeller() {
   const auth = useAuth();
   const { t } = useI18n();
   const me = useMemberships();
+  const { gateway } = useRuntime();
   if (auth.loading) return <Spinner />;
   if (!auth.demo && !auth.session) return <Navigate to="/login" replace />;
   if (auth.expired)
@@ -39,6 +46,22 @@ function ProtectedSeller() {
       <div className="standalone-state">
         <LanguageHeader />
         <ErrorState error={me.error} retry={() => void me.refetch()} />
+      </div>
+    );
+  if (!me.data.businesses.length && gateway.createBusiness)
+    return (
+      <div className="standalone-state">
+        <LanguageHeader />
+        {auth.session?.user.email && (
+          <p style={{ overflowWrap: "anywhere" }}>
+            {t("email")}: <strong>{auth.session.user.email}</strong>
+          </p>
+        )}
+        <CreateBusinessForm
+          onCreated={() => void me.refetch()}
+          onRefresh={() => void me.refetch({ cancelRefetch: false })}
+          refreshing={me.isFetching}
+        />
       </div>
     );
   if (!me.data.businesses.length)

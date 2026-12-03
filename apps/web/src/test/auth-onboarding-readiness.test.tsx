@@ -39,7 +39,7 @@ describe("existing Auth onboarding boundaries — synthetic SDK/HTTP", () => {
         fetcher,
       });
       await screen.findByRole("heading", {
-        name: "У вас пока нет торговых точек",
+        name: "Создайте свою торговую точку",
       });
       expect(qa.auth().session?.user.id).toBe(ids.a);
       expect(
@@ -60,7 +60,7 @@ describe("existing Auth onboarding boundaries — synthetic SDK/HTTP", () => {
       ).toBe(`Bearer ${session().access_token}`);
       await userEvent.click(screen.getByRole("button", { name: "KZ" }));
       await screen.findByRole("heading", {
-        name: "Сізде әзірге сауда нүктелері жоқ",
+        name: "Өз сауда нүктеңізді құрыңыз",
       });
       expect(
         screen.getByText("new-account@example.test", { exact: true }),
@@ -81,19 +81,17 @@ describe("existing Auth onboarding boundaries — synthetic SDK/HTTP", () => {
     );
     renderQa({ route: "/seller/customers", fetcher });
     await screen.findByRole("heading", {
-      name: "У вас пока нет торговых точек",
+      name: "Создайте свою торговую точку",
     });
     expect(
-      screen.getByText(
-        /Создание точки и приглашения в кабинете пока недоступны/,
-      ),
+      screen.getByText(/Название и категория видны покупателям в каталоге/),
     ).toBeInTheDocument();
     await userEvent.click(
       screen.getByRole("button", { name: "Обновить доступ" }),
     );
     await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(2));
     expect(
-      screen.getByRole("heading", { name: "У вас пока нет торговых точек" }),
+      screen.getByRole("heading", { name: "Создайте свою торговую точку" }),
     ).toBeInTheDocument();
     expect(
       fetcher.mock.calls.every(([url]) => String(url).endsWith("/me")),
@@ -117,7 +115,7 @@ describe("existing Auth onboarding boundaries — synthetic SDK/HTTP", () => {
     );
     const qa = renderQa({ route: "/seller", fetcher });
     await screen.findByRole("heading", {
-      name: "У вас пока нет торговых точек",
+      name: "Создайте свою торговую точку",
     });
     await userEvent.click(screen.getByRole("button", { name: "Выйти" }));
     await screen.findByRole("button", { name: "Войти" });
@@ -135,7 +133,7 @@ describe("existing Auth onboarding boundaries — synthetic SDK/HTTP", () => {
     );
     const qa = renderQa({ fetcher });
     await screen.findByRole("heading", {
-      name: "У вас пока нет торговых точек",
+      name: "Создайте свою торговую точку",
     });
     const oldScope = qa.auth().scope;
     act(() => qa.mock.emit(session(ids.b)));

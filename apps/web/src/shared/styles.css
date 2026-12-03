@@ -1145,3 +1145,24 @@ dialog > .language-switch {
     scroll-behavior: auto !important;
   }
 }
+
+/* Self-service onboarding card */
+.onboarding-card {
+  display: grid;
+  gap: var(--qadam-space-4);
+  max-width: 32rem;
+  margin: var(--qadam-space-6) auto;
+  padding: var(--qadam-space-5);
+  background: var(--qadam-white);
+  border: 1px solid var(--qadam-line);
+  border-radius: var(--qadam-radius-card);
+  box-shadow: var(--qadam-shadow);
+}
+.onboarding-card h1 {
+  margin: 0;
+  font-size: var(--qadam-text-xl);
+}
+.onboarding-card p {
+  margin: 0;
+  color: var(--qadam-muted);
+}

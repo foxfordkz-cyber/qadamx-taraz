@@ -302,7 +302,7 @@ describe("approved registration MVP through the existing AuthProvider (synthetic
     await fill();
     await submit();
     await screen.findByRole("heading", {
-      name: "У вас пока нет торговых точек",
+      name: "Создайте свою торговую точку",
     });
     expect(qa.auth().session?.user.id).toBe(ids.a);
     expect(qa.auth().demo).toBe(false);
@@ -317,7 +317,7 @@ describe("approved registration MVP through the existing AuthProvider (synthetic
     await submit();
     act(() => qa.mock.emit(session()));
     await screen.findByRole("heading", {
-      name: "У вас пока нет торговых точек",
+      name: "Создайте свою торговую точку",
     });
     const scope = qa.auth().scope;
     await act(async () => held.resolve(confirmationResponse));

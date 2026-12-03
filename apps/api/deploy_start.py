@@ -12,7 +12,11 @@ def main():
         settings = Settings()
     except Exception:
         raise SystemExit("Invalid hosting settings; inspect names/formats privately") from None
-    required = ["database_url", "storage_service_key", "storage_bucket", "allowed_origins"]
+    # The storage key is only needed for Mal Bazar photo uploads; the public release runs
+    # without photo storage, so it is required only when LIVESTOCK_DEMO_MODE is off.
+    required = ["database_url", "allowed_origins"]
+    if not settings.livestock_demo_mode:
+        required.extend(["storage_service_key", "storage_bucket"])
     if settings.ai_provider == "gemini":
         required.extend(["ai_api_key", "ai_model"])
     if settings.ai_provider == "openai" or settings.ai_fallback_openai:

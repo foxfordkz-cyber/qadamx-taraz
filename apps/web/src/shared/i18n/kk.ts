@@ -295,6 +295,19 @@ export const kk: Record<keyof typeof ru, string> = {
   demoWrites:
     "Сақтау сервер қосылғаннан кейін қолжетімді болады. Демода форма өрістерін тексеруге болады.",
   business: "Сауда нүктесі",
+  createBusinessTitle: "Өз сауда нүктеңізді құрыңыз",
+  createBusinessHint:
+    "Атауы мен санаты каталогта сатып алушыларға көрінеді. Қалған деректерді (клиенттер, қарыздар, сатылымдар) тек сіз көресіз.",
+  createBusinessName: "Нүкте атауы",
+  createBusinessCategory: "Санаты",
+  createBusinessAction: "Нүкте құру",
+  createBusinessWorking: "Құрылуда…",
+  createBusinessError:
+    "Нүктені құру мүмкін болмады. Атауын тексеріп, қайта көріңіз.",
+  categoryClothes: "Киім",
+  categoryFood: "Азық-түлік",
+  categoryHome: "Үй және шаруашылық тауарлары",
+  categoryOther: "Басқа",
   noBusiness: "Сізде әзірге сауда нүктелері жоқ",
   noBusinessHint:
     "Сауда нүктесіне кіру құқығы әлі берілмеген. Кабинетте сауда нүктесін құру және шақыру жіберу әзірге қолжетімсіз. Qadam әкімшісіне хабарласып, содан кейін тізімді жаңартыңыз.",

@@ -32,7 +32,16 @@ def page(db, stmt, model, limit, cursor, schema=None, lang=None):
 
 @router.get("/venues", response_model=schemas.Page[schemas.VenueResponse])
 def venues(db: DB, limit: Limit = 50, cursor: UUID | None = None, lang: Language | None = None):
-    return page(db, select(Venue), Venue, limit, cursor, schemas.VenueResponse, lang)
+    # Self-registered shops live in a venue without geometry; it is not a showcase venue.
+    return page(
+        db,
+        select(Venue).where(Venue.geometry_status != "none"),
+        Venue,
+        limit,
+        cursor,
+        schemas.VenueResponse,
+        lang,
+    )
 
 
 @router.get("/businesses", response_model=schemas.Page[schemas.PublicBusiness])

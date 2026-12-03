@@ -14,7 +14,7 @@ from app.db import session_for_request
 from app.errors import APIError
 from app.localization import Language, localized
 from app.models import Business, Membership
-from app.services import analytics, customers, ledger
+from app.services import analytics, customers, ledger, onboarding
 
 router = APIRouter(prefix="/api/v1")
 DB = Annotated[Session, Depends(session_for_request)]
@@ -40,6 +40,30 @@ def me(db: DB, user: User, lang: Language | None = None):
     return schemas.MeResponse(
         id=user, businesses=[localized(row, schemas.BusinessMembership, lang) for row in businesses]
     )
+
+
+@router.post(
+    "/me/business",
+    response_model=schemas.BusinessMembership,
+    responses={201: {"description": "Created"}, 200: {"description": "Already existed"}},
+    status_code=201,
+    tags=["auth"],
+    description="Self-service onboarding: creates the caller's own (non-demo) business and "
+    "owner membership. Identity comes only from the verified token. Idempotent: if the "
+    "caller already owns a non-demo business, it is returned with 200 and nothing is created.",
+)
+def create_own_business(
+    payload: schemas.BusinessCreate,
+    db: DB,
+    user: User,
+    response: Response,
+    lang: Language | None = None,
+):
+    business, created = onboarding.create_own_business(db, user, payload.name, payload.category)
+    db.commit()
+    if not created:
+        response.status_code = 200
+    return localized(business, schemas.BusinessMembership, lang)
 
 
 @router.get(

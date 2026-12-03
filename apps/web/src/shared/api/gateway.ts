@@ -15,12 +15,18 @@ import type {
   SellerIdentity,
 } from "./models";
 
+export interface BusinessInput {
+  name: string;
+  category: "clothes" | "food" | "home" | "other";
+}
 export interface SellerGateway {
   readonly mode: "live" | "demo";
   readonly canWrite: boolean;
   readonly canCreateCustomer?: boolean;
   readonly canUpdateInquiry?: boolean;
   me(signal?: AbortSignal): Promise<SellerIdentity>;
+  /** Self-service onboarding: the server creates the caller's own business. */
+  createBusiness?(input: BusinessInput): Promise<void>;
   inquiries(
     business: Business,
     cursor: string | null,
@@ -85,6 +91,16 @@ export function createLiveGateway(
       if (expectedUserId && identity.id !== expectedUserId)
         throw new ApiError(403, "ACCESS_DENIED");
       return identity;
+    },
+    async createBusiness(input) {
+      // Identity comes from the token on the server, never from this body.
+      await api.request("/me/business", {
+        method: "POST",
+        body: JSON.stringify({
+          name: input.name.trim(),
+          category: input.category,
+        }),
+      });
     },
     async inquiries(b, cursor, signal) {
       const read = requireBinding("inquiries");

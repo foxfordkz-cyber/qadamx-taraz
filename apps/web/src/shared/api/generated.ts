@@ -51,6 +51,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/me/business": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Create Own Business
+     * @description Self-service onboarding: creates the caller's own (non-demo) business and owner membership. Identity comes only from the verified token. Idempotent: if the caller already owns a non-demo business, it is returned with 200 and nothing is created.
+     */
+    post: operations["create_own_business_api_v1_me_business_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/businesses/{id}/customers": {
     parameters: {
       query?: never;
@@ -759,6 +779,16 @@ export interface components {
     Body_upload_api_v1_livestock_photos_post: {
       /** File */
       file: string;
+    };
+    /** BusinessCreate */
+    BusinessCreate: {
+      /** Name */
+      name: string;
+      /**
+       * Category
+       * @enum {string}
+       */
+      category: "clothes" | "food" | "home" | "other";
     };
     /** BusinessMembership */
     BusinessMembership: {
@@ -2088,6 +2118,84 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["MeResponse"];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Unprocessable Entity */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Service Unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+    };
+  };
+  create_own_business_api_v1_me_business_post: {
+    parameters: {
+      query?: {
+        lang?: ("ru" | "kk") | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["BusinessCreate"];
+      };
+    };
+    responses: {
+      /** @description Already existed */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Created */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["BusinessMembership"];
         };
       };
       /** @description Unauthorized */

@@ -24,6 +24,18 @@ for (const name of names.slice(0, 2)) {
     );
   }
 }
+// Optional: public site origin used for the email-confirmation callback.
+if (process.env.VITE_PUBLIC_SITE_URL?.trim()) {
+  const site = new URL(process.env.VITE_PUBLIC_SITE_URL.trim());
+  if (
+    site.protocol !== "https:" ||
+    site.pathname !== "/" ||
+    site.search ||
+    site.hash ||
+    site.username
+  )
+    throw new Error("VITE_PUBLIC_SITE_URL must be a bare https origin");
+}
 const key = process.env.VITE_SUPABASE_PUBLISHABLE_KEY.trim();
 if (!key.startsWith("sb_publishable_")) {
   throw new Error("Use the project publishable key, never a server key");
