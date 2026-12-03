@@ -11,7 +11,7 @@ from test_ai import TEXT, VALID, StubProvider
 
 from app.config import Settings
 from app.errors import APIError
-from app.services.ai import GeminiProvider, extract
+from app.services.ai import TRANSIENT_ATTEMPTS, GeminiProvider, extract
 from app.services.ai_diagnostics import diagnostic_request, request_id
 
 LOGGER = "uvicorn.error.qadam.ai"
@@ -50,7 +50,41 @@ def test_provider_status_is_preserved_without_key_body_or_exception_text(
     failure = next(e for e in captured if e["stage"] == "provider_http")
     assert failure["provider_status"] == status and failure["error_type"] == "HTTPStatusError"
     assert all(e["request_id"] == str(identity) and e["duration_ms"] >= 0 for e in captured)
-    assert request_id.get() == "-" and len(calls) == 1
+    # Permanent errors are not retried; transient overload gets bounded retries only.
+    assert request_id.get() == "-"
+    assert len(calls) == (1 if status == 400 else TRANSIENT_ATTEMPTS)
+
+
+def test_transient_provider_overload_recovers_with_bounded_retry(monkeypatch):
+    real_client = httpx.AsyncClient
+    sleeps = []
+    answers = [503, 504, 200]
+
+    def handle(request):
+        status = answers.pop(0)
+        if status != 200:
+            return httpx.Response(status, json={"error": {"message": PRIVATE}})
+        return httpx.Response(
+            200,
+            json={
+                "candidates": [
+                    {"finishReason": "STOP", "content": {"parts": [{"text": json.dumps(VALID)}]}}
+                ]
+            },
+        )
+
+    async def no_sleep(delay):
+        sleeps.append(delay)
+
+    monkeypatch.setattr("app.services.ai.asyncio.sleep", no_sleep)
+    monkeypatch.setattr(
+        "app.services.ai.httpx.AsyncClient",
+        lambda **kwargs: real_client(**kwargs, transport=httpx.MockTransport(handle)),
+    )
+    provider = GeminiProvider(Settings(_env_file=None, ai_api_key=PRIVATE, ai_model="gemini-test"))
+    result = asyncio.run(extract(provider, text=TEXT))
+    assert result.transcript == TEXT and answers == [] and len(sleeps) == 2
+    assert sleeps[1] == sleeps[0] * 2
 
 
 @pytest.mark.parametrize("failure", ["timeout", "validation", "configuration"])

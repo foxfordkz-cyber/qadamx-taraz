@@ -104,6 +104,11 @@ class DraftProvider(Protocol):
     ) -> str: ...
 
 
+TRANSIENT_STATUSES = {429, 500, 503, 504}
+TRANSIENT_ATTEMPTS = 3
+TRANSIENT_BACKOFF = 0.7  # seconds, doubled per retry
+
+
 class GeminiProvider:
     def __init__(self, settings: Settings):
         self.key = settings.ai_api_key
@@ -135,20 +140,34 @@ class GeminiProvider:
         if self.model in {"gemini-3.6-flash", "gemini-3.8-flash"}:
             # Short extraction must fit the same 25s deadline as interactive input.
             generation_config["thinkingConfig"] = {"thinkingLevel": "low"}
-        # Fixed provider host, key in header, no signed URL, automatic retry, tools or file storage.
+        # Fixed provider host, key in header, no signed URL, tools or file storage.
+        # Transient provider overload (429/500/503/504) gets at most two quick retries with
+        # exponential backoff; the whole call still fits the caller's single 25s deadline.
         with ai_stage("provider_http") as diagnostic:
             diagnostic.provider, diagnostic.model = "gemini", self.model
-            async with httpx.AsyncClient(timeout=25, follow_redirects=False) as client:
-                response = await client.post(
-                    f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent",
-                    headers={"x-goog-api-key": self.key.get_secret_value()},
-                    json={
-                        "systemInstruction": {"parts": [{"text": instruction}]},
-                        "contents": [{"role": "user", "parts": parts}],
-                        "generationConfig": generation_config,
-                    },
-                )
-            diagnostic.provider_status = response.status_code
+            payload = {
+                "systemInstruction": {"parts": [{"text": instruction}]},
+                "contents": [{"role": "user", "parts": parts}],
+                "generationConfig": generation_config,
+            }
+            for attempt in range(TRANSIENT_ATTEMPTS):
+                try:
+                    async with httpx.AsyncClient(timeout=10, follow_redirects=False) as client:
+                        response = await client.post(
+                            f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent",
+                            headers={"x-goog-api-key": self.key.get_secret_value()},
+                            json=payload,
+                        )
+                except httpx.TimeoutException:
+                    if attempt + 1 == TRANSIENT_ATTEMPTS:
+                        raise
+                    await asyncio.sleep(TRANSIENT_BACKOFF * 2**attempt)
+                    continue
+                diagnostic.provider_status = response.status_code
+                if response.status_code in TRANSIENT_STATUSES and attempt + 1 < TRANSIENT_ATTEMPTS:
+                    await asyncio.sleep(TRANSIENT_BACKOFF * 2**attempt)
+                    continue
+                break
             response.raise_for_status()
         with ai_stage("provider_json") as diagnostic:
             diagnostic.provider_status = response.status_code
