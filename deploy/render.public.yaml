@@ -47,7 +47,6 @@ services:
   - type: web
     name: qadam-web
     runtime: static
-    plan: free
     branch: release/public
     buildCommand: cd apps/web && npm ci && npm run build:hosted
     staticPublishPath: apps/web/dist
