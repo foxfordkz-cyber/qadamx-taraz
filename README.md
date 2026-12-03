@@ -51,7 +51,7 @@
 
 <table>
   <tr>
-    <td width="62%"><img src="docs/assets/readme/qadamx/map-night-card-1440.webp" alt="Түнгі 3D карта, MART карточкасы"><br><sub>3D карта түнде: базарды таңдағанда камера ұшып барады, карточкада мекенжай мен дүкендер</sub></td>
+    <td width="62%"><img src="docs/assets/readme/qadamx/map-night-card-1440.webp" alt="Түнгі 3D карта, Қайқармет карточкасы"><br><sub>3D карта түнде: базарды таңдағанда камера ұшып барады, карточкада мекенжай мен дүкендер</sub></td>
     <td width="38%" align="center"><img src="docs/assets/readme/qadamx/venues-kk-360.webp" alt="Алаңдар беті телефонда" width="78%"><br><sub>Телефонда (360 px, KZ)</sub></td>
   </tr>
   <tr>

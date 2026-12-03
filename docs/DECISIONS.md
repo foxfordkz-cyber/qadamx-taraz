@@ -678,3 +678,12 @@ integer-tiyn arithmetic in the browser (`priceCheck.ts`), nothing stored, invali
 - The cabinet drawer e2e (`cabinet-ai-first.spec.ts`) now exercises `POST /chat` instead of the
   older `POST /assistant`; the analytics panel still uses `/assistant` and its e2e is unchanged.
 - README is bilingual in one file, Kazakh first, then Russian; `README.kk.md` points to it.
+- **Chat language follows the words of the question**, not single letters: a Kazakh name in a
+  Russian sentence keeps the answer Russian. The chat's RAG reads the README section of the
+  question's language plus the shared sections (team, authors).
+- **With files attached, "this list / this file / here / in total" mean the files.** The model
+  receives the attached file names; shop mode only when the message names the seller's own
+  sales, debts, payments or customers.
+- **Cabinet motion is one CSS layer** (`apps/web/src/app/motion.css`): page blocks rise in
+  order, list and table rows follow, links and cards react to the pointer; transforms end at
+  `none`; nothing moves with `prefers-reduced-motion`.
