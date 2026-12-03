@@ -78,7 +78,7 @@ export function TarazMap({
   venues: Venue[];
   showList?: boolean;
 }) {
-  const { t, name, categoryName, lang } = useT();
+  const { t, name, address, categoryName, lang } = useT();
   const [gl] = useState(hasWebGL);
   const [lost, setLost] = useState(false);
   const [reduced] = useState(prefersReduced);
@@ -215,7 +215,7 @@ export function TarazMap({
               </span>
               <h3>{name(venue)}</h3>
               <p className="tmap-card-meta">
-                {t(venue.is_demo ? "venue_demo" : "venue_live")}
+                {venue.is_demo ? t("venue_demo") : address(venue)}
               </p>
               <p className="tmap-card-count">
                 <strong>{shopCount(venue)}</strong>
@@ -227,6 +227,14 @@ export function TarazMap({
                     <li key={c}>{categoryName(c)}</li>
                   ))}
                 </ul>
+              )}
+              {shopCount(venue) === 0 && (
+                <p className="tmap-card-empty">
+                  {t("map_empty")}{" "}
+                  <Link to="/seller/catalog">
+                    {t("map_join")} <span aria-hidden="true">→</span>
+                  </Link>
+                </p>
               )}
               <Link
                 className="btn btn--primary tmap-card-go"

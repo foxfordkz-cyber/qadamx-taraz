@@ -1,0 +1,187 @@
+/* Storefront panel and catalog editor in the seller cabinet. Tokens only. */
+.storefront {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: var(--qadam-space-4);
+  margin-bottom: var(--qadam-space-5);
+  border: 1px solid var(--qadam-line);
+  animation: storefront-in 0.5s ease both;
+}
+.storefront::before {
+  content: "";
+  position: absolute;
+  inset: -40% -10% auto auto;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(var(--qadam-accent-glow), transparent 70%);
+  pointer-events: none;
+}
+.storefront--live {
+  border-color: var(--qadam-success-line);
+}
+.storefront-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: var(--qadam-space-3);
+}
+.storefront-head h2 {
+  margin: 0 0 4px;
+  font-size: var(--qadam-text-lg);
+}
+.storefront-head p {
+  margin: 0;
+  max-width: 62ch;
+}
+.storefront-orb {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    var(--qadam-x-blue-from),
+    var(--qadam-x-blue-to)
+  );
+  box-shadow: 0 8px 20px var(--qadam-accent-soft-glow);
+  animation: storefront-orb 4s ease-in-out infinite;
+}
+.storefront--live .storefront-orb {
+  background: linear-gradient(
+    135deg,
+    var(--qadam-x-live),
+    var(--qadam-success)
+  );
+}
+.storefront-form {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(240px, 2fr);
+  gap: var(--qadam-space-3) var(--qadam-space-4);
+  align-items: start;
+}
+.storefront-form textarea {
+  width: 100%;
+  min-height: var(--qadam-control-height);
+  padding: 10px 12px;
+  border: 1px solid var(--qadam-line-strong);
+  border-radius: var(--qadam-radius-control);
+  font: inherit;
+  resize: vertical;
+}
+.storefront-actions,
+.storefront-privacy,
+.storefront-note {
+  grid-column: 1 / -1;
+}
+.storefront-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qadam-space-3);
+}
+.storefront-link {
+  font-weight: 650;
+  color: var(--qadam-accent);
+}
+.storefront-privacy,
+.storefront-note {
+  margin: 0;
+  font-size: var(--qadam-text-sm);
+}
+.storefront-note {
+  min-height: 1.2em;
+  color: var(--qadam-success);
+}
+.storefront-note.is-error {
+  color: var(--qadam-danger);
+}
+.catalog-editor {
+  margin-bottom: var(--qadam-space-5);
+  animation: storefront-in 0.5s 0.08s ease both;
+}
+.catalog-editor h2 {
+  margin: 0 0 var(--qadam-space-3);
+  font-size: var(--qadam-text-md);
+}
+.catalog-editor form {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto auto;
+  align-items: end;
+  gap: var(--qadam-space-3);
+}
+.catalog-editor-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--qadam-control-height);
+  font-weight: 600;
+}
+.catalog-editor-check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--qadam-accent);
+}
+.catalog-editor-actions {
+  display: flex;
+  gap: var(--qadam-space-2);
+}
+.catalog-editor-error {
+  grid-column: 1 / -1;
+  min-height: 1.2em;
+  margin: 0;
+  color: var(--qadam-danger);
+  font-size: var(--qadam-text-sm);
+}
+.product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qadam-space-1);
+  margin-top: var(--qadam-space-2);
+}
+.product-actions .button {
+  min-height: 36px;
+  padding-inline: 10px;
+  font-size: var(--qadam-text-sm);
+}
+@keyframes storefront-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes storefront-orb {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(8deg) scale(1.05);
+  }
+}
+@media (max-width: 720px) {
+  .storefront-head {
+    grid-template-columns: auto 1fr;
+  }
+  .storefront-head .badge {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .storefront-form,
+  .catalog-editor form {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .storefront,
+  .storefront-orb,
+  .catalog-editor {
+    animation: none;
+  }
+}

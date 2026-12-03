@@ -284,6 +284,22 @@
   font-size: 0.78rem;
   font-weight: 600;
 }
+.tmap-card-empty {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--qadam-muted);
+}
+.tmap-card-empty a {
+  color: var(--qadam-accent);
+  font-weight: 650;
+}
+.tmap--night .tmap-card-empty {
+  color: var(--qadam-on-dark-muted);
+}
+.tmap--night .tmap-card-empty a {
+  color: var(--qadam-lime);
+}
 .tmap-card-go {
   justify-content: center;
   margin-top: 6px;
@@ -557,6 +573,9 @@
   .tmap-card-meta,
   .tmap-card-cats {
     display: none;
+  }
+  .tmap-card-empty {
+    grid-column: 1 / -1;
   }
   .tmap-card-count {
     grid-column: 1;

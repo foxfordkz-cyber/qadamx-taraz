@@ -354,6 +354,54 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/businesses/{id}/storefront": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Storefront
+     * @description Whether this business is listed on the public site, and where.
+     */
+    get: operations["get_storefront_api_v1_businesses__id__storefront_get"];
+    /**
+     * Put Storefront
+     * @description Choose the venue and publish or hide the shop. Publishing gives the shop a readable public slug once; hiding keeps the slug, venue and catalog. Idempotent.
+     */
+    put: operations["put_storefront_api_v1_businesses__id__storefront_put"];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/businesses/{id}/catalog/{item_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /**
+     * Put Catalog Item
+     * @description Create or replace one catalog item; repeating the same request is harmless.
+     */
+    put: operations["put_catalog_item_api_v1_businesses__id__catalog__item_id__put"];
+    post?: never;
+    /**
+     * Delete Catalog Item
+     * @description Remove one catalog item. Deleting an item that is already gone is a no-op.
+     */
+    delete: operations["delete_catalog_item_api_v1_businesses__id__catalog__item_id__delete"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/businesses/{id}/lab/status": {
     parameters: {
       query?: never;
@@ -1125,6 +1173,46 @@ export interface components {
        * @constant
        */
       role: "owner";
+    };
+    /** CatalogItemResponse */
+    CatalogItemResponse: {
+      name_i18n?: components["schemas"]["Translations"] | null;
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /**
+       * Business Id
+       * Format: uuid
+       */
+      business_id: string;
+      /** Name */
+      name: string;
+      /** Price Minor */
+      price_minor: number | null;
+      /** Available */
+      available: boolean;
+      /** Is Demo */
+      is_demo: boolean;
+    };
+    /**
+     * CatalogItemWrite
+     * @description Create or replace one item of this business's catalog; the client chooses the id.
+     */
+    CatalogItemWrite: {
+      /** Name */
+      name: string;
+      /**
+       * Price Minor
+       * @description Price in tiyn, KZT. null means 'ask the seller'
+       */
+      price_minor?: number | null;
+      /**
+       * Available
+       * @default true
+       */
+      available: boolean;
     };
     /** CatalogResponse */
     CatalogResponse: {
@@ -2428,6 +2516,48 @@ export interface components {
       is_demo: boolean;
       /** Catalog */
       catalog: components["schemas"]["CatalogResponse"][];
+    };
+    /** StorefrontResponse */
+    StorefrontResponse: {
+      /**
+       * Business Id
+       * Format: uuid
+       */
+      business_id: string;
+      /** Published */
+      published: boolean;
+      /** Venue Id */
+      venue_id: string | null;
+      /**
+       * Slug
+       * @description Public slug once the shop was published; private-… before
+       */
+      slug: string;
+      /**
+       * Public Path
+       * @description /shops/{slug} while published, otherwise null
+       */
+      public_path?: string | null;
+      /** Description */
+      description: string;
+    };
+    /**
+     * StorefrontUpdate
+     * @description The owner chooses a venue and whether the shop is listed on the public site.
+     */
+    StorefrontUpdate: {
+      /**
+       * Venue Id
+       * Format: uuid
+       */
+      venue_id: string;
+      /** Published */
+      published: boolean;
+      /**
+       * Description
+       * @default
+       */
+      description: string;
     };
     /** SummaryResponse */
     SummaryResponse: {
@@ -4154,6 +4284,282 @@ export interface operations {
       };
       /** @description Too Many Requests */
       429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Service Unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+    };
+  };
+  get_storefront_api_v1_businesses__id__storefront_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["StorefrontResponse"];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Unprocessable Entity */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Service Unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+    };
+  };
+  put_storefront_api_v1_businesses__id__storefront_put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["StorefrontUpdate"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["StorefrontResponse"];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Unprocessable Entity */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Service Unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+    };
+  };
+  put_catalog_item_api_v1_businesses__id__catalog__item_id__put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        item_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CatalogItemWrite"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["CatalogItemResponse"];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Unprocessable Entity */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Service Unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+    };
+  };
+  delete_catalog_item_api_v1_businesses__id__catalog__item_id__delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        item_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Unprocessable Entity */
+      422: {
         headers: {
           [name: string]: unknown;
         };

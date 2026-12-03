@@ -28,6 +28,7 @@ from app.services.assistant import Assistant
 from app.services.chat import Chat
 from app.services.lab_llm import LabLLM
 from app.services.photos import PhotoBodyLimit, SupabasePhotoStore
+from app.storefront_routes import router as storefront_router
 
 
 def private_response(request):
@@ -96,7 +97,7 @@ def create_app(settings: Settings | None = None):
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.allowed_origins,
-        allow_methods=["GET", "POST", "PUT", "PATCH", "OPTIONS"],
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],
         expose_headers=["X-Request-ID"],
     )
@@ -167,6 +168,7 @@ def create_app(settings: Settings | None = None):
     app.include_router(draft_router)
     app.include_router(assistant_router)
     app.include_router(chat_router)
+    app.include_router(storefront_router)
     app.include_router(lab_router)
     app.include_router(public_router)
     app.include_router(livestock_router)

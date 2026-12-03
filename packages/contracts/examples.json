@@ -1525,5 +1525,32 @@
     "as_of": "2026-10-16T09:00:00Z",
     "timezone": "Asia/Almaty",
     "currency": "KZT"
+  },
+  "StorefrontUpdate": {
+    "venue_id": "e4b1e55f-44a2-5296-a4e0-864a85173eff",
+    "published": true,
+    "description": "Платья и костюмы, 2 этаж"
+  },
+  "StorefrontResponse": {
+    "business_id": "3f9a1c00-0000-4000-8000-000000000000",
+    "published": true,
+    "venue_id": "e4b1e55f-44a2-5296-a4e0-864a85173eff",
+    "slug": "aigerim-kiim-3f9a1c",
+    "public_path": "/shops/aigerim-kiim-3f9a1c",
+    "description": "Платья и костюмы, 2 этаж"
+  },
+  "CatalogItemWrite": {
+    "name": "Платье",
+    "price_minor": 1500000,
+    "available": true
+  },
+  "CatalogItemResponse": {
+    "name_i18n": null,
+    "id": "6a1d2b3c-0000-4000-8000-000000000000",
+    "business_id": "3f9a1c00-0000-4000-8000-000000000000",
+    "name": "Платье",
+    "price_minor": 1500000,
+    "available": true,
+    "is_demo": false
   }
 }

@@ -35,6 +35,8 @@ const ru = {
   map_loading: "Загружаю 3D-схему…",
   map_off: "3D недоступно на этом устройстве — показан список площадок.",
   map_all: "Все площадки",
+  map_empty: "Здесь ещё никто не опубликовал точку в Qadam.",
+  map_join: "Торгуете здесь? Добавьте свою точку",
   map_list: "Список площадок",
   venues_title: "Площадки Тараза",
   venues_lead:
@@ -203,6 +205,8 @@ const kk: Record<keyof typeof ru, string> = {
   map_loading: "3D-схема жүктелуде…",
   map_off: "Бұл құрылғыда 3D қолжетімсіз — алаңдар тізімі көрсетілді.",
   map_all: "Барлық алаңдар",
+  map_empty: "Мұнда әлі ешкім Qadam-да нүкте жарияламаған.",
+  map_join: "Осында сатасыз ба? Нүктеңізді қосыңыз",
   map_list: "Алаңдар тізімі",
   venues_title: "Тараз алаңдары",
   venues_lead:
@@ -352,6 +356,12 @@ export function useT() {
         home: locale === "kk" ? "Үйге арналған" : "Для дома",
       })[value] ?? value,
     t: (k: Key) => (locale === "kk" ? kk : ru)[k],
+    address: (x: {
+      address_label: string;
+      address_label_i18n?: { ru?: string | null; kk?: string | null } | null;
+    }) =>
+      (locale === "kk" ? x.address_label_i18n?.kk : x.address_label_i18n?.ru) ||
+      x.address_label,
     name: (x: {
       name: string;
       name_kk?: string;

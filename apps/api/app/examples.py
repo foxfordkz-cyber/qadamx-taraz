@@ -2,7 +2,7 @@
 
 from datetime import date, timedelta
 
-from app import livestock_schemas, schemas
+from app import livestock_schemas, schemas, storefront_schemas
 from app.analytics_schemas import AnalyticsResponse
 from app.assistant_schemas import AssistantRequest, AssistantResponse
 from app.chat_schemas import ChatRequest, ChatResponse
@@ -306,6 +306,8 @@ def model_for_example(name):
         return schemas.ShopResponse
     if name.startswith("Analytics"):
         return AnalyticsResponse
+    if hasattr(storefront_schemas, name) and name[0].isupper():
+        return getattr(storefront_schemas, name)
     if name == "ChatRequest":
         return ChatRequest
     if name.startswith("Chat") and name.endswith("Response"):
@@ -557,4 +559,27 @@ EXAMPLES["ChatUnavailableResponse"] = {
     "sources": [],
     "notice": "ai_unavailable",
     "model": None,
+}
+EXAMPLES["StorefrontUpdate"] = {
+    "venue_id": "e4b1e55f-44a2-5296-a4e0-864a85173eff",
+    "published": True,
+    "description": "Платья и костюмы, 2 этаж",
+}
+EXAMPLES["StorefrontResponse"] = {
+    "business_id": "3f9a1c00-0000-4000-8000-000000000000",
+    "published": True,
+    "venue_id": "e4b1e55f-44a2-5296-a4e0-864a85173eff",
+    "slug": "aigerim-kiim-3f9a1c",
+    "public_path": "/shops/aigerim-kiim-3f9a1c",
+    "description": "Платья и костюмы, 2 этаж",
+}
+EXAMPLES["CatalogItemWrite"] = {"name": "Платье", "price_minor": 1500000, "available": True}
+EXAMPLES["CatalogItemResponse"] = {
+    "name_i18n": None,
+    "id": "6a1d2b3c-0000-4000-8000-000000000000",
+    "business_id": "3f9a1c00-0000-4000-8000-000000000000",
+    "name": "Платье",
+    "price_minor": 1500000,
+    "available": True,
+    "is_demo": False,
 }

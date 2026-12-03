@@ -642,3 +642,30 @@ last). Ledger rules, routes, API calls and copy semantics are unchanged.
 price, expected weekly units, a discount and a target margin it shows price after discount, profit
 per unit and per week, margin, the lowest safe shelf price and the largest loss-free discount. Pure
 integer-tiyn arithmetic in the browser (`priceCheck.ts`), nothing stored, invalid input refused.
+
+## 2026-12-03 — Qadam AI chat, 3D Taraz map, real venues and seller storefronts
+
+- **Universal chat** `POST /businesses/{id}/chat`: one Gemini call picks the mode (shop, help,
+  docs, files, general, refusal, unknown). Shop numbers come only from server facts; a number not
+  in the facts makes the server return its own summary (`notice=numbers_replaced`). Sources are
+  labelled by the server (BM25 over 23 help articles, README RU/KK and the research library).
+  History and text files stay in the browser; nothing is stored; no ledger writes. Limits:
+  `CHAT_PER_MINUTE`, `CHAT_DAILY_LIMIT`. `POST /lab/photo-text` reads a receipt/notebook photo
+  (JPEG/PNG/WebP ≤ 4 MB) into editable text; it never creates a sale.
+- **3D Taraz map** (home and `/venues`): a schematic city (street grid, houses, trees, park) with
+  the three venue GLB models at relative scale; click or keyboard picks fly the camera and show a
+  card with the shop count from the public API and a link to the venue. Day/night follows Taraz
+  time. Lazy chunk, no frames off screen, reduced motion, list without WebGL. Stated next to the
+  map: not a real map, not a partnership.
+- **Real venues instead of training placeholders.** In `qadam-public` the three venues were
+  inserted with the seed ids and real public addresses from 2GIS: MART — проспект Толе би, 27;
+  Ауыл Береке — улица Мамбет батыра, 2е; Кайкармет — район Кайкармет, exact market address not
+  confirmed (`is_demo=false`, geometry still conceptual). No demo shops were published: counts on
+  the map are real sellers only. The SQL is in `docs/PUBLIC_RELEASE.md`.
+- **Seller storefront** `GET/PUT /businesses/{id}/storefront`: the owner picks a venue and
+  publishes or hides the shop (`is_public`), with a description ≤ 500 chars; the first publish
+  gives a readable latin slug. `PUT/DELETE /businesses/{id}/catalog/{item_id}`: client-chosen ids
+  make create/replace idempotent; another tenant's item id answers 404; demo businesses are 409.
+  Only name, category, description and catalog become public. UI: "Каталог" page.
+- Official price tables from stat.gov.kz were considered for "real data" but no reliable Taraz
+  table was found in time; no prices were invented.

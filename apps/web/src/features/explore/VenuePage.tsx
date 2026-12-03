@@ -24,7 +24,7 @@ export default function VenueRoute() {
 
 function VenuePage() {
   const { slug = "" } = useParams();
-  const { t, name, categoryName } = useT();
+  const { t, name, address, categoryName } = useT();
   const nav = useNavigate();
   const [sp, setSp] = useSearchParams(); // фильтры живут в URL
   const q = sp.get("q") ?? "";
@@ -96,7 +96,7 @@ function VenuePage() {
       <h1>{venue ? name(venue) : slug}</h1>
       {venue && (
         <p className="venue-meta">
-          {t(venue.is_demo ? "venue_demo" : "venue_live")}
+          {venue.is_demo ? t("venue_demo") : address(venue)}
           {venue.asset
             ? ` · ${t("points")}: ${venue.asset.hotspots.length}`
             : ""}

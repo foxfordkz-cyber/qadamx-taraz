@@ -13,11 +13,37 @@ import {
   Spinner,
 } from "../../shared/ui";
 import { Icon } from "../../shared/ui/Icon";
+import { useState } from "react";
 import { useCatalog } from "./queries";
+import { useRuntime } from "../../app/runtime";
+import { StorefrontPanel } from "./storefront/Storefront";
+import {
+  CatalogEditor,
+  useCatalogWrite,
+  type EditableItem,
+} from "./storefront/CatalogEditor";
+import { storefrontText } from "./storefront/text";
 export function CatalogPage() {
   const { t, locale } = useI18n();
   const { business } = useBusiness();
   const query = useCatalog();
+  const { gateway } = useRuntime();
+  const editable = gateway.mode !== "demo";
+  const write = useCatalogWrite();
+  const [editing, setEditing] = useState<EditableItem | null>(null);
+  const [busyItem, setBusyItem] = useState<string | null>(null);
+  const tx = (k: Parameters<typeof storefrontText>[1]) =>
+    storefrontText(locale, k);
+  const act = async (id: string, run: () => Promise<void>) => {
+    setBusyItem(id);
+    try {
+      await run();
+    } catch {
+      window.alert(tx("failed"));
+    } finally {
+      setBusyItem(null);
+    }
+  };
   const [search, setSearch] = useDraft(`${business.id}:catalog-search`, "");
   const [availability, setAvailability] = useDraft<
     "all" | "available" | "unavailable"
@@ -40,6 +66,14 @@ export function CatalogPage() {
   return (
     <>
       <PageHeader title={t("catalog")} subtitle={t("catalogSubtitle")} />
+      <StorefrontPanel />
+      {editable && (
+        <CatalogEditor
+          key={editing?.id ?? "new"}
+          editing={editing}
+          onDone={() => setEditing(null)}
+        />
+      )}
       <div className="toolbar catalog-filters">
         <div className="search-control">
           <Input
@@ -72,7 +106,7 @@ export function CatalogPage() {
           <span>
             {t("shown")}: {visible.length}
           </span>
-          <span>{t("catalogReadOnly")}</span>
+          {!editable && <span>{t("catalogReadOnly")}</span>}
         </div>
       )}
       {query.data?.next_cursor && (
@@ -116,6 +150,44 @@ export function CatalogPage() {
                   ? t("noPrice")
                   : formatKZT(item.price_minor, locale)}
               </p>
+              {editable && !item.is_demo && (
+                <div className="product-actions">
+                  <Button
+                    variant="ghost"
+                    disabled={busyItem === item.id}
+                    onClick={() => {
+                      setEditing(item);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                  >
+                    {tx("edit")}
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    disabled={busyItem === item.id}
+                    onClick={() =>
+                      void act(item.id, () =>
+                        write.put({ ...item, available: !item.available }),
+                      )
+                    }
+                  >
+                    {tx(item.available ? "markOut" : "markIn")}
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    aria-label={`${tx("removeConfirm")}: ${item.name}`}
+                    disabled={busyItem === item.id}
+                    onClick={() => {
+                      if (
+                        window.confirm(`${tx("removeConfirm")}: ${item.name}?`)
+                      )
+                        void act(item.id, () => write.remove(item.id));
+                    }}
+                  >
+                    {tx("remove")}
+                  </Button>
+                </div>
+              )}
             </Card>
           ))}
         </div>
