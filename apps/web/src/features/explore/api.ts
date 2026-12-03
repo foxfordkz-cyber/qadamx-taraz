@@ -73,15 +73,15 @@ export async function getVenues() {
     all<Business>("/businesses"),
     getAssets().catch(() => []),
   ]);
-  return venues.map((v) => ({
-    ...v,
-    categories: [
-      ...new Set(
-        businesses.filter((b) => b.venue_id === v.id).map((b) => b.category),
-      ),
-    ],
-    asset: assets.find((a) => a.slug === v.slug),
-  }));
+  return venues.map((v) => {
+    const own = businesses.filter((b) => b.venue_id === v.id);
+    return {
+      ...v,
+      categories: [...new Set(own.map((b) => b.category))],
+      shop_count: own.length,
+      asset: assets.find((a) => a.slug === v.slug),
+    };
+  });
 }
 export async function getBusinesses(
   p: { venue?: string; q?: string; category?: string } = {},

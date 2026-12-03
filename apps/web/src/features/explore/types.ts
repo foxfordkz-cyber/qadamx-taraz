@@ -2,6 +2,8 @@ import type { components } from "../../shared/api/generated";
 export type Venue = components["schemas"]["VenueResponse"] & {
   categories: string[];
   asset?: VenueAsset;
+  /** Published shops of the venue in the public API. */
+  shop_count?: number;
 };
 export type Business = components["schemas"]["PublicBusiness"] & {
   catalog?: components["schemas"]["CatalogResponse"][];

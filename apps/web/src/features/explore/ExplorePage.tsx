@@ -6,7 +6,7 @@ import { useT } from "./i18n";
 import { LangSwitch, State } from "./ui";
 import { HowItWorks } from "./HowItWorks";
 import { MalBazarSection } from "./MalBazar";
-import { VenueShowcase } from "./VenueShowcase";
+import { TarazMap } from "./TarazMap";
 import { HeroScene } from "./HeroScene";
 import "./explore.css";
 import "./explore-x.css";
@@ -198,14 +198,12 @@ export default function ExplorePage() {
 
       <section id="venues" aria-labelledby="venues-h" className="x-venues">
         <div className="x-head">
-          <span className="x-label">{t("x_venues_label")}</span>
-          <span className="section-note">{t("conceptual")}</span>
+          <span className="x-label">{t("map_label")}</span>
         </div>
         <h2 id="venues-h" className="x-title">
           <span className="sr-only">{t("venues")}. </span>
           <span aria-hidden="true">
-            {t("x_venues_title_a")}{" "}
-            <span className="x-dim">{t("x_venues_title_b")}</span>
+            {t("map_title_a")} <span className="x-dim">{t("map_title_b")}</span>
           </span>
         </h2>
         <State loading={loading} error={error} onRetry={reload}>
@@ -220,7 +218,14 @@ export default function ExplorePage() {
               </div>
             </div>
           ) : (
-            <VenueShowcase venues={venues} />
+            <>
+              <TarazMap venues={venues} />
+              <p className="tmap-more">
+                <Link className="btn" to="/venues">
+                  {t("map_all")} <span aria-hidden="true">→</span>
+                </Link>
+              </p>
+            </>
           )}
         </State>
       </section>

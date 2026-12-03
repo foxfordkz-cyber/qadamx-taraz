@@ -86,8 +86,8 @@ function VenuePage() {
   return (
     <main className="ex">
       <header className="ex-top">
-        <Link className="back-link" to="/">
-          <span aria-hidden="true">←</span> {t("back")}
+        <Link className="back-link" to="/venues">
+          <span aria-hidden="true">←</span> {t("map_all")}
         </Link>
         <LangSwitch />
       </header>

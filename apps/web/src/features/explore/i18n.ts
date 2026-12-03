@@ -18,6 +18,27 @@ const ru = {
   x_venues_label: "ПЛОЩАДКИ ТАРАЗА",
   x_venues_title_a: "Выберите.",
   x_venues_title_b: "Свою площадку.",
+  map_label: "КАРТА ТАРАЗА · 3D",
+  map_title_a: "Три площадки.",
+  map_title_b: "Одна схема города.",
+  map_aria: "Интерактивная 3D-схема Тараза",
+  map_disclaimer:
+    "Это схема, а не карта: улицы, деревья и расстояния условные. Здания площадок — учебные 3D-модели. Qadam не партнёр этих площадок.",
+  map_hint: "Нажмите на здание или выберите площадку",
+  map_shops: "Точек в Qadam",
+  map_view_shops: "Смотреть точки",
+  map_close: "Вернуться к обзору",
+  map_day: "День",
+  map_night: "Ночь",
+  map_light: "Освещение",
+  map_now: "Сейчас в Таразе",
+  map_loading: "Загружаю 3D-схему…",
+  map_off: "3D недоступно на этом устройстве — показан список площадок.",
+  map_all: "Все площадки",
+  map_list: "Список площадок",
+  venues_title: "Площадки Тараза",
+  venues_lead:
+    "Выберите здание на схеме или площадку в списке — откроются её точки и каталог.",
   x_stack: "Стек и модели",
   x_footer_note: "Учёт продаж и долгов для продавцов Тараза.",
   x_footer_top: "Наверх",
@@ -165,6 +186,27 @@ const kk: Record<keyof typeof ru, string> = {
   x_venues_label: "ТАРАЗ АЛАҢДАРЫ",
   x_venues_title_a: "Таңдаңыз.",
   x_venues_title_b: "Өз алаңыңызды.",
+  map_label: "ТАРАЗ КАРТАСЫ · 3D",
+  map_title_a: "Үш алаң.",
+  map_title_b: "Қаланың бір схемасы.",
+  map_aria: "Тараздың интерактивті 3D-схемасы",
+  map_disclaimer:
+    "Бұл карта емес, схема: көшелер, ағаштар мен арақашықтық шартты. Алаң ғимараттары — оқу 3D-модельдері. Qadam бұл алаңдардың серіктесі емес.",
+  map_hint: "Ғимаратты басыңыз немесе алаңды таңдаңыз",
+  map_shops: "Qadam-дағы нүктелер",
+  map_view_shops: "Нүктелерді көру",
+  map_close: "Жалпы көрініске оралу",
+  map_day: "Күндіз",
+  map_night: "Түн",
+  map_light: "Жарық",
+  map_now: "Қазір Таразда",
+  map_loading: "3D-схема жүктелуде…",
+  map_off: "Бұл құрылғыда 3D қолжетімсіз — алаңдар тізімі көрсетілді.",
+  map_all: "Барлық алаңдар",
+  map_list: "Алаңдар тізімі",
+  venues_title: "Тараз алаңдары",
+  venues_lead:
+    "Схемадағы ғимаратты не тізімдегі алаңды таңдаңыз — оның нүктелері мен каталогы ашылады.",
   x_stack: "Стек және модельдер",
   x_footer_note: "Тараз сатушыларына арналған сату мен қарыз есебі.",
   x_footer_top: "Жоғары",
@@ -310,7 +352,12 @@ export function useT() {
         home: locale === "kk" ? "Үйге арналған" : "Для дома",
       })[value] ?? value,
     t: (k: Key) => (locale === "kk" ? kk : ru)[k],
-    name: (x: { name: string; name_kk?: string }) =>
-      locale === "kk" && x.name_kk ? x.name_kk : x.name,
+    name: (x: {
+      name: string;
+      name_kk?: string;
+      name_i18n?: { ru?: string | null; kk?: string | null } | null;
+    }) =>
+      (locale === "kk" ? x.name_i18n?.kk || x.name_kk : x.name_i18n?.ru) ||
+      x.name,
   };
 }

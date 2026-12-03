@@ -6,13 +6,14 @@ export type SellerModule = "sale" | "debts" | "history" | "summary";
  */
 export interface FrontendModules {
   seller: Partial<Record<SellerModule, ReactNode>>;
-  public: Partial<Record<"home" | "venue" | "shop", ReactNode>>;
+  public: Partial<Record<"home" | "venues" | "venue" | "shop", ReactNode>>;
 }
 import { Sale } from "../features/voice/Sale";
 import { Debts, History } from "../features/ledger/Ledger";
 import { Summary } from "../features/summary/Summary";
 import Explore from "../features/explore/ExplorePage";
 import Venue from "../features/explore/VenuePage";
+import Venues from "../features/explore/VenuesPage";
 import Shop from "../features/explore/ShopPage";
 export const modules: FrontendModules = {
   seller: {
@@ -23,6 +24,7 @@ export const modules: FrontendModules = {
   },
   public: {
     home: createElement(Explore),
+    venues: createElement(Venues),
     venue: createElement(Venue),
     shop: createElement(Shop),
   },

@@ -163,6 +163,10 @@ export function App({
           element={integrations.public.home ?? <PublicPending />}
         />
         <Route
+          path="/venues"
+          element={integrations.public.venues ?? <PublicPending />}
+        />
+        <Route
           path="/venues/:slug"
           element={integrations.public.venue ?? <PublicPending />}
         />

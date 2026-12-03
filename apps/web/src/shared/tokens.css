@@ -284,6 +284,27 @@
   --qadam-x-live-ring: color-mix(in srgb, #2fd15a 35%, transparent);
   --qadam-x-dim: #9a9aa1;
   --qadam-x-dim-dark: #77777f;
+  /* 3D Taraz map (explore). three.js copies these through sceneTokens.ts. */
+  --qadam-map3d-sky-day: #e8ebf4;
+  --qadam-map3d-sky-night: #060918;
+  --qadam-map3d-ground-day: #f6f6f3;
+  --qadam-map3d-ground-night: #0d1023;
+  --qadam-map3d-block-day: #ececeb;
+  --qadam-map3d-block-night: #141831;
+  --qadam-map3d-street-day: #cfd2dc;
+  --qadam-map3d-street-night: #1c2142;
+  --qadam-map3d-building-day: #ffffff;
+  --qadam-map3d-building-night: #232846;
+  --qadam-map3d-window: #a9b6ff;
+  --qadam-map3d-tree-day: #1d2757;
+  --qadam-map3d-tree-night: #0f1533;
+  --qadam-map3d-trunk: #47474f;
+  --qadam-map3d-water: #2a44ff;
+  --qadam-map3d-lamp: #d4dbff;
+  --qadam-map3d-sun: #fff7ea;
+  --qadam-map3d-moon: #8d9dff;
+  --qadam-map3d-car: #0c0c0e;
+  --qadam-map3d-headlight: #fff3c4;
   /* 2D venue map (explore) */
   --qadam-map-frame: #d6d0b8;
   --qadam-map-bg-from: #f8f1da;
