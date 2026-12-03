@@ -5,21 +5,20 @@
 <p align="center"><a href="README.md">Русский</a> · <b>Қазақша</b></p>
 
 <p align="center">
-  <a href="https://qadamx-taraz.pages.dev"><img src="https://img.shields.io/badge/%D0%A1%D0%B0%D0%B9%D1%82-qadamx--taraz.pages.dev-164C3E?style=for-the-badge" alt="Сайт"></a>
-  <a href="https://qadamx-taraz.onrender.com/api/v1/health"><img src="https://img.shields.io/badge/API-0.7.2-D7F36A?style=for-the-badge" alt="API"></a>
-  <a href="https://qadamx-taraz.onrender.com/docs"><img src="https://img.shields.io/badge/Swagger-docs-2F6F5A?style=for-the-badge&logo=swagger&logoColor=white" alt="Swagger"></a>
+  <a href="https://qadam-web-ct8e.onrender.com"><img src="https://img.shields.io/badge/%D0%A1%D0%B0%D0%B9%D1%82-qadam--web--ct8e.onrender.com-2A44FF?style=for-the-badge" alt="Сайт"></a>
+  <a href="https://qadam-api-8uv3.onrender.com/api/v1/health"><img src="https://img.shields.io/badge/API-live-0C0C0E?style=for-the-badge" alt="API"></a>
+  <a href="https://qadam-api-8uv3.onrender.com/docs"><img src="https://img.shields.io/badge/Swagger-docs-2F6F5A?style=for-the-badge&logo=swagger&logoColor=white" alt="Swagger"></a>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
   <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL">
   <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase">
-  <img src="https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white" alt="OpenAI">
+  <img src="https://img.shields.io/badge/Gemini-1A73E8?style=flat-square&logo=googlegemini&logoColor=white" alt="Gemini">
   <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=white" alt="React">
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white" alt="Three.js">
   <img src="https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter">
-  <img src="https://img.shields.io/badge/Cloudflare%20Pages-F38020?style=flat-square&logo=cloudflarepages&logoColor=white" alt="Cloudflare Pages">
   <img src="https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=white" alt="Render">
 </p>
 
@@ -36,11 +35,21 @@
 
 ## Сілтемелер
 
-- **Сайт:** [qadamx-taraz.pages.dev](https://qadamx-taraz.pages.dev) — витрина және сатушы кабинеті (`/login`)
-- **API:** [https://qadamx-taraz.onrender.com/api/v1](https://qadamx-taraz.onrender.com/api/v1/health), құжаттама [Swagger](https://qadamx-taraz.onrender.com/docs). Тегін сервер бір минутқа дейін оянуы мүмкін
+- **Сайт (QadamX, ашық стенд):** [qadam-web-ct8e.onrender.com](https://qadam-web-ct8e.onrender.com) — витрина, тіркелу (`/register`) және сатушы кабинеті (`/login`)
+- **API:** [qadam-api-8uv3.onrender.com/api/v1](https://qadam-api-8uv3.onrender.com/api/v1/health), құжаттама [Swagger](https://qadam-api-8uv3.onrender.com/docs). Render тегін сервері бір минутқа дейін оянуы мүмкін
+- **Команданың бастапқы стенді:** [qadamx-taraz.pages.dev](https://qadamx-taraz.pages.dev) (бөлек, бұл репозиторий оны өзгертпейді)
 - **Android:** Сынақ [APK 0.5.2](https://github.com/foxfordkz-cyber/qadamx-taraz/releases/download/mobile-v0.5.2-review68.1/qadam-0.5.2-79a29b9-internal.apk) (pre-release, жүктелген файлдың SHA-256 тексерілді), барлық нұсқалар — [GitHub Releases](https://github.com/foxfordkz-cyber/qadamx-taraz/releases). Телефонға орнату және қабылдау расталмаған
 - **Видео:** [AI-көмекшісі бар 2 минуттық демо](https://github.com/foxfordkz-cyber/qadamx-taraz/releases/download/qadam-hackathon-demo-20261017/Qadam-Business-Demo-RU-with-assistant.mp4) — дыбыссыз, орысша субтитрлермен, оқу экрандарының монтажы; көмекші демо режимінде көрсетілген
 - **Слайдтар:** [қорғау презентациясы, қазақша, PDF](docs/pitch/Qadam-Business-slides-KZ.pdf)
+
+## QadamX-тегі жаңалықтар (2026 жылғы желтоқсан)
+
+<p align="center"><img src="docs/screenshots/team-mvp-design/public-home-api-stub-desktop.png" alt="QadamX басты беті" width="49%"> <img src="docs/screenshots/team-mvp-design/dashboard-desktop.png" alt="QadamX кабинеті" width="49%"></p>
+
+- **Жаңа дизайн:** нүктелі тордағы қараңғы және ашық бөлімдер, электр-көк акцент, Inter Tight және JetBrains Mono қаріптері (қазақ әріптерімен), курсорға қарай ашылатын нүктелі WebGL Qadam белгісі.
+- **Кабинеттегі deep learning:** 7 күндік сатылым болжамы (Conv1D, GRU, LSTM), автоэнкодермен ерекше кезеңдерді табу, модельдерді салыстыру — `/seller/deep-learning`.
+- **RAG-көмекші:** жоба құжаттары мен сіздің TXT/MD файлдарыңыз бойынша дереккөзге сілтемемен жауап (серверде Gemini) — `/seller/deep-learning#research-rag`.
+- **Шығынның алдын алу:** 7 күндік касса стресс-тесті, қарыздар басымдығы және жаңа «баға мен жеңілдік» есебі — ең төменгі қауіпсіз баға мен шығынсыз ең үлкен жеңілдік — `/seller/deep-learning#price`.
 
 ## Кімге және немен көмектеседі
 
