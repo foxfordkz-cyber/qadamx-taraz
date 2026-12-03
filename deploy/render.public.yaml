@@ -2,6 +2,7 @@
 # It does not replace ../render.yaml (the original demo/production blueprint) and
 # must not be applied to the services that blueprint created.
 # Secrets (sync: false) are entered by the owner in the Render dashboard.
+# Applied with existingResources=adopt to the existing qadam-api/qadam-web only.
 services:
   - type: web
     name: qadam-api
@@ -50,6 +51,10 @@ services:
     branch: release/public
     buildCommand: cd apps/web && npm ci && npm run build:hosted
     staticPublishPath: apps/web/dist
+    routes: # deep links such as /login and /seller/... get index.html with HTTP 200
+      - type: rewrite
+        source: /*
+        destination: /index.html
     envVars:
       - key: VITE_API_BASE_URL # https://<qadam-api>.onrender.com/api/v1
         sync: false
