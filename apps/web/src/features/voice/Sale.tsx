@@ -357,7 +357,7 @@ function SaleForm() {
           </ol>
           <div
             className={`ledger-columns${params.get("sale") ? " ledger-review-first" : ""}`}
-            data-stage={stage}
+            data-stage={gateway.mode === "demo" ? "demo" : stage}
           >
             <Card>
               <h2>{l("aiTitle")}</h2>

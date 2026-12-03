@@ -204,7 +204,7 @@ for (const width of [360, 390, 768, 1440]) {
       ).toBe(true);
       await expect(
         page.locator(".analytics-main-kpis .analytics-kpi").first(),
-      ).toHaveCSS("background-color", "rgb(255, 254, 250)");
+      ).toHaveCSS("background-color", "rgb(255, 253, 248)");
       await noPageOverflow(page, width);
       await page.getByRole("button", { name: "30 дней", exact: true }).click();
       await expect(daily.getByRole("button")).toHaveCount(30);

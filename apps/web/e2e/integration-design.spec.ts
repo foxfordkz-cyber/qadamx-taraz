@@ -148,8 +148,8 @@ test("integrated mobile menu closes on Escape and route change; shared fonts and
         height: element.getBoundingClientRect().height,
       })),
     );
-  // Five primary destinations + More + RU/KZ; Debts moved out of More.
-  expect(targets).toHaveLength(8);
+  // Four primary destinations + More + RU/KZ; Inquiries moved into More.
+  expect(targets).toHaveLength(7);
   for (const target of targets) {
     expect(target.width).toBeGreaterThanOrEqual(44);
     expect(target.height).toBeGreaterThanOrEqual(44);
