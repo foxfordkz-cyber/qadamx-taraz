@@ -21,7 +21,8 @@ export function useCountUp(target: number, duration = 700) {
     const start = performance.now();
     let frame = 0;
     const tick = (now: number) => {
-      const progress = Math.min(1, (now - start) / duration);
+      // rAF timestamps can precede performance.now(): clamp so values never go negative.
+      const progress = Math.max(0, Math.min(1, (now - start) / duration));
       const eased = 1 - Math.pow(1 - progress, 3);
       const next = Math.round(from + (target - from) * eased);
       shown.current = next;
