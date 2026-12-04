@@ -3,7 +3,7 @@ import { useI18n } from "../../../shared/i18n";
 import { formatKZT } from "../../../shared/format";
 import { Button, Card, Spinner } from "../../../shared/ui";
 import { hasWebGL } from "../../explore/webgl";
-import { landscapeCells, type Cell } from "./landscape";
+import { landscapeCells, type Cell } from "./landscapeModel";
 import type { AnalyticsSnapshot } from "./model";
 import "./landscape.css";
 

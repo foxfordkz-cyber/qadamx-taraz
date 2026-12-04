@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import type { Mesh } from "three";
 import { readSceneColors } from "../../explore/sceneTokens";
 import { prefersReducedMotion } from "./motion";
-import type { Cell } from "./landscape";
+import type { Cell } from "./landscapeModel";
 
 const STEP = 1.15;
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { landscapeCells } from "../features/seller/analytics/landscape";
+import { landscapeCells } from "../features/seller/analytics/landscapeModel";
 import type { AnalyticsSnapshot } from "../features/seller/analytics/model";
 
 const day = (date: string, sales: number) => ({
