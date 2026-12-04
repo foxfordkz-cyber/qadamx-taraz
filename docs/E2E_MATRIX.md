@@ -62,3 +62,11 @@ manual-entry-timing, registration-preview, voice-integration, whatsapp-reminder)
 отдаёт 43,99998); в прокси статики перехват ошибки «response disposed» при закрытии теста.
 `cross-device` не перезапускался: нужна локальная PostgreSQL (Docker на этой машине не запустился);
 `coursework`, `local-gemini`, `local-tools`, `microphone`, `persistent-local` — как раньше, не запускались.
+
+## Проверка перед защитой (2026-12-04, вечер)
+
+`cross-device` теперь запускается в GitHub Actions (job `e2e-cross-device`, PostgreSQL 17) и зелёный: 12/12 после
+двух правок устаревших ожиданий (каталог владельца редактируемый, поэтому ярлыка «Просмотр каталога» нет;
+на пустой странице клиентов две кнопки «Новый клиент» — выбирается кнопка из шапки). Первый зелёный запуск
+CI: все три job (api — 1046 тестов без пропусков, включая PostgreSQL и изоляцию данных точек; web — 713 тестов;
+e2e-cross-device). Ссылка: https://github.com/bekzatwr/qadamx/actions/runs/47356059844
