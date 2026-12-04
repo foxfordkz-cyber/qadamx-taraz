@@ -1,0 +1,45 @@
+/* Analytics motion: bars draw in, report fades in, KPI values count up (see motion.ts). */
+@keyframes analytics-bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes analytics-report-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.analytics-report-enter {
+  display: grid;
+  gap: inherit;
+  min-width: 0;
+  animation: analytics-report-in 0.35s ease both;
+}
+.analytics-bar {
+  transform-origin: bottom;
+  animation: analytics-bar-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transition:
+    height 0.35s ease,
+    background-color 0.2s ease;
+}
+.analytics-negative-bar {
+  transform-origin: top;
+}
+.analytics-bar-button:active .analytics-bar {
+  filter: brightness(1.1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .analytics-bar,
+  .analytics-report-enter {
+    animation: none;
+    transition: none;
+  }
+}

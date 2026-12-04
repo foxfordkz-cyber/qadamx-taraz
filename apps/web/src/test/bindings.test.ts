@@ -25,12 +25,12 @@ describe("approved 193f6e5 response bindings (contract fixtures, not a database)
     expect(onUnauthorized).toHaveBeenCalledTimes(1);
     expect(fetcher).not.toHaveBeenCalled();
   });
-  it("reads memberships without inventing is_demo", () => {
+  it("reads is_demo as false unless the API says true", () => {
     expect(readMe(examples.MeResponse).businesses[0]).toMatchObject({
       id: business.id,
       name: examples.MeResponse.businesses[0].name,
     });
-    expect(readMe(examples.MeResponse).businesses[0].is_demo).toBeUndefined();
+    expect(readMe(examples.MeResponse).businesses[0].is_demo).toBe(false);
   });
   it.each([
     null,

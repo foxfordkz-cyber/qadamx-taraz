@@ -20,24 +20,34 @@ import { AssistantProvider, AssistantPanel } from "../../assistant";
 import { useAssistant } from "../../assistant/state";
 import type { AnalyticsDays, AnalyticsSnapshot, DemoScenario } from "./model";
 import { useAnalytics } from "./queries";
+import { SalesLandscape } from "./Landscape";
+import { useCountUp } from "./motion";
 import "./analytics.css";
+import "./analytics-motion.css";
 
 function Metric({
   title,
   value,
+  minor,
   detail,
   hint,
 }: {
   title: string;
   value: string;
+  /** Integer tiyn: when given, the value counts up to it instead of `value`. */
+  minor?: number;
   detail?: ReactNode;
   hint?: string;
 }) {
   const id = useId();
+  const { locale } = useI18n();
+  const animated = useCountUp(minor ?? 0);
   return (
     <Card className="analytics-kpi" aria-labelledby={id} title={hint}>
       <h3 id={id}>{title}</h3>
-      <strong className="analytics-kpi-value">{value}</strong>
+      <strong className="analytics-kpi-value">
+        {minor === undefined ? value : formatKZT(animated, locale)}
+      </strong>
       {detail && <div className="analytics-kpi-detail">{detail}</div>}
     </Card>
   );
@@ -68,6 +78,7 @@ function AnalyticsReport({
         <Metric
           title={t("analyticsSalesShort")}
           value={formatKZT(snapshot.cards.sales_minor, locale)}
+          minor={snapshot.cards.sales_minor}
           detail={
             change != null && (
               <span
@@ -90,11 +101,13 @@ function AnalyticsReport({
         <Metric
           title={t("analyticsReceipts")}
           value={formatKZT(snapshot.cards.receipts_minor, locale)}
+          minor={snapshot.cards.receipts_minor}
           hint={t("analyticsReceiptsHint")}
         />
         <Metric
           title={t("analyticsCurrentDebt")}
           value={formatKZT(snapshot.cards.outstanding_minor, locale)}
+          minor={snapshot.cards.outstanding_minor}
           hint={t("analyticsDebtHint")}
         />
       </div>
@@ -212,6 +225,7 @@ function AnalyticsReport({
           </Card>
         )}
       <DailyChart snapshot={snapshot} />
+      {snapshot.cards.sales_count > 0 && <SalesLandscape snapshot={snapshot} />}
       <details className="analytics-details">
         <summary>{t("analyticsDetails")}</summary>
         <div className="analytics-details-content">
@@ -335,7 +349,12 @@ export function AnalyticsPage() {
             demoSnapshot={query.mode === "demo" ? snapshot : undefined}
             key={`${business.id}:${days}:${scenario}`}
           >
-            <AnalyticsReport snapshot={snapshot} demo={query.mode === "demo"} />
+            <div className="analytics-report-enter">
+              <AnalyticsReport
+                snapshot={snapshot}
+                demo={query.mode === "demo"}
+              />
+            </div>
           </AssistantProvider>
         )
       )}

@@ -1,0 +1,67 @@
+.landscape-card {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.landscape-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.landscape-head h2 {
+  margin: 0;
+}
+.landscape-canvas {
+  position: relative;
+  height: clamp(260px, 52vw, 420px);
+  border-radius: var(--qadam-radius-card);
+  background: var(--qadam-surface-subtle);
+  overflow: hidden;
+  touch-action: none;
+}
+.landscape-hint {
+  margin: 0;
+  font-size: var(--qadam-text-sm);
+}
+.landscape-selected {
+  margin: 0;
+}
+.landscape-table-wrap {
+  overflow-x: auto;
+}
+.landscape-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--qadam-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.landscape-table th,
+.landscape-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--qadam-line);
+  text-align: right;
+  white-space: nowrap;
+}
+.landscape-table th:first-child {
+  text-align: left;
+}
+.landscape-cell {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.landscape-cell:hover {
+  background: var(--qadam-soft);
+}
+.landscape-card,
+.landscape-card > * {
+  min-width: 0;
+  max-width: 100%;
+}
