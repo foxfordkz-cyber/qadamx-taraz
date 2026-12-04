@@ -7233,6 +7233,11 @@
             "const": "owner",
             "title": "Role",
             "default": "owner"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo",
+            "default": false
           }
         },
         "additionalProperties": false,

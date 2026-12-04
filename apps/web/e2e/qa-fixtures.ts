@@ -19,6 +19,7 @@ const member = (id: string, name: string) => ({
   name,
   slug: `qa-${id}`,
   role: "owner" as const,
+  is_demo: false,
 });
 const me = {
   a: {

@@ -236,6 +236,7 @@ class BusinessMembership(Contract):
     slug: str
     name: str
     role: Literal["owner"] = "owner"
+    is_demo: bool = False
 
 
 class MeResponse(Contract):

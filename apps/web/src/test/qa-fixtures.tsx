@@ -29,6 +29,7 @@ export const membership = (id: string, name: string) => ({
   name,
   slug: `qa-${id}`,
   role: "owner" as const,
+  is_demo: false,
 });
 export const meA = {
   id: ids.a,

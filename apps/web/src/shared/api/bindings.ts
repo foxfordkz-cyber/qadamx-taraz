@@ -63,6 +63,7 @@ export function readMe(raw: unknown): SellerIdentity {
         slug: text(business.slug, 1),
         name: text(business.name, 1),
         role: "owner",
+        is_demo: business.is_demo === true,
       };
     }),
   };

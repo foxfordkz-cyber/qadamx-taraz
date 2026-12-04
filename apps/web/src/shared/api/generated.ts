@@ -1233,6 +1233,11 @@ export interface components {
        * @constant
        */
       role: "owner";
+      /**
+       * Is Demo
+       * @default false
+       */
+      is_demo: boolean;
     };
     /** CatalogItemResponse */
     CatalogItemResponse: {

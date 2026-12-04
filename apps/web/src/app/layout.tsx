@@ -197,6 +197,15 @@ export function SellerLayout() {
               </div>
             </div>
           )}
+          {!auth.demo && business.is_demo && (
+            <div className="demo-banner synthetic-banner" role="status">
+              <Badge>{t("syntheticBadge")}</Badge>
+              <div>
+                <strong>{t("syntheticTitle")}</strong>
+                <p>{t("syntheticHint")}</p>
+              </div>
+            </div>
+          )}
           {logoutError && <Alert tone="error">{t("signoutError")}</Alert>}
           <main id="main-content" tabIndex={-1} key={business.id}>
             <Outlet />
