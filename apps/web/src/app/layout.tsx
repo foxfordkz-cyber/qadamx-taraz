@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import {
   Link,
   NavLink,
@@ -17,6 +17,7 @@ import {
   Dialog,
   EmptyState,
   Select,
+  Spinner,
 } from "../shared/ui";
 import { Brand, QadamMark } from "../shared/ui/Brand";
 import { Icon, type IconName } from "../shared/ui/Icon";
@@ -208,7 +209,9 @@ export function SellerLayout() {
           )}
           {logoutError && <Alert tone="error">{t("signoutError")}</Alert>}
           <main id="main-content" tabIndex={-1} key={business.id}>
-            <Outlet />
+            <Suspense fallback={<Spinner />}>
+              <Outlet />
+            </Suspense>
             {auth.demo &&
               ["debts", "history", "summary"].some(
                 (path) => pathname === `/seller/${path}`,

@@ -1,4 +1,4 @@
-import { createElement, type ReactNode } from "react";
+import { createElement, lazy, type ReactNode } from "react";
 export type SellerModule = "sale" | "debts" | "history" | "summary";
 /** Integration point owned by seller-web. Import supplied page exports here.
  * Module pages render inside BusinessProvider and useBusiness()/useRuntime().
@@ -8,9 +8,18 @@ export interface FrontendModules {
   seller: Partial<Record<SellerModule, ReactNode>>;
   public: Partial<Record<"home" | "venues" | "venue" | "shop", ReactNode>>;
 }
-import { Sale } from "../features/voice/Sale";
-import { Debts, History } from "../features/ledger/Ledger";
-import { Summary } from "../features/summary/Summary";
+const Sale = lazy(() =>
+  import("../features/voice/Sale").then((m) => ({ default: m.Sale })),
+);
+const Debts = lazy(() =>
+  import("../features/ledger/Ledger").then((m) => ({ default: m.Debts })),
+);
+const History = lazy(() =>
+  import("../features/ledger/Ledger").then((m) => ({ default: m.History })),
+);
+const Summary = lazy(() =>
+  import("../features/summary/Summary").then((m) => ({ default: m.Summary })),
+);
 import Explore from "../features/explore/ExplorePage";
 import Venue from "../features/explore/VenuePage";
 import Venues from "../features/explore/VenuesPage";

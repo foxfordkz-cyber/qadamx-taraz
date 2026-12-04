@@ -160,7 +160,6 @@ export function LoginPage() {
     </div>
   );
 }
-export { DashboardPage } from "../features/seller/Dashboard";
 export function PendingModule({ label }: { label: TranslationKey }) {
   const { t } = useI18n();
   return (

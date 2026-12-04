@@ -1,4 +1,3 @@
-import { NeuralLab } from "../features/seller/research/NeuralLab";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useAuth } from "./auth";
@@ -9,25 +8,49 @@ import { BusinessProvider, RuntimeProvider, useMemberships } from "./runtime";
 import { businessSelectionKey } from "./business-selection";
 import { SellerLayout } from "./layout";
 import { useServerWaking } from "../shared/api/wakeup";
-import { ResearchPage } from "../features/seller/research/ResearchPage";
-import {
-  DashboardPage,
-  LoginPage,
-  PendingModule,
-  PublicPending,
-} from "./pages";
+import { LoginPage, PendingModule, PublicPending } from "./pages";
 import { modules, type FrontendModules } from "./modules";
-import {
-  AnalyticsPage,
-  CatalogPage,
-  CustomersPage,
-  InquiriesPage,
-} from "../features/seller";
 import { ApiError } from "../shared/api/client";
 import type { SellerGateway } from "../shared/api/gateway";
 import { LanguageSwitch, useI18n } from "../shared/i18n";
 import { Alert, Button, EmptyState, ErrorState, Spinner } from "../shared/ui";
 
+// Seller screens load on demand so the public home ships less JavaScript and CSS.
+const DashboardPage = lazy(() =>
+  import("../features/seller/Dashboard").then((m) => ({
+    default: m.DashboardPage,
+  })),
+);
+const InquiriesPage = lazy(() =>
+  import("../features/seller/Inquiries").then((m) => ({
+    default: m.InquiriesPage,
+  })),
+);
+const CustomersPage = lazy(() =>
+  import("../features/seller/Customers").then((m) => ({
+    default: m.CustomersPage,
+  })),
+);
+const CatalogPage = lazy(() =>
+  import("../features/seller/Catalog").then((m) => ({
+    default: m.CatalogPage,
+  })),
+);
+const AnalyticsPage = lazy(() =>
+  import("../features/seller/analytics/AnalyticsPage").then((m) => ({
+    default: m.AnalyticsPage,
+  })),
+);
+const NeuralLab = lazy(() =>
+  import("../features/seller/research/NeuralLab").then((m) => ({
+    default: m.NeuralLab,
+  })),
+);
+const ResearchPage = lazy(() =>
+  import("../features/seller/research/ResearchPage").then((m) => ({
+    default: m.ResearchPage,
+  })),
+);
 const AiHub = lazy(() =>
   import("../features/assistant/AiHub").then((m) => ({ default: m.AiHub })),
 );

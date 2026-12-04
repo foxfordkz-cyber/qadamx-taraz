@@ -1,7 +1,9 @@
 import "@testing-library/jest-dom/vitest";
 import { afterEach, beforeEach, vi } from "vitest";
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { installTestWebLocks } from "./web-locks";
+// Seller screens are lazy chunks in production; allow time for the first transform in jsdom.
+configure({ asyncUtilTimeout: 5000 });
 let restoreLocks: (() => void) | undefined;
 beforeEach(() => {
   restoreLocks = installTestWebLocks();
