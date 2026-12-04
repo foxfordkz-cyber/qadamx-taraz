@@ -428,3 +428,24 @@ dialog.cabinet-assistant-panel {
     padding: 18px;
   }
 }
+
+.cabinet-guide ol {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding-left: 22px;
+}
+.cabinet-guide li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.cabinet-guide li span {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.ledger-export {
+  margin: 8px 0;
+}

@@ -23,7 +23,55 @@ import { useSummary } from "../summary/Summary";
 import { formatKZT } from "../../shared/format";
 import { useLedgerList, useWrite, type Operation, type Sale } from "./data";
 import { operationTime, saleDate, useLedgerText } from "./i18n";
+import { downloadCsv, minorToDecimal, toCsv } from "./csv";
+import type {
+  UseInfiniteQueryResult,
+  InfiniteData,
+} from "@tanstack/react-query";
 import "./ledger.css";
+
+type LedgerPage<T> = { items: T[]; next_cursor: string | null };
+/** Loads every page of the seller's own list, then saves it as CSV. Never writes anything. */
+function ExportCsv<T>({
+  query,
+  filename,
+  build,
+}: {
+  query: UseInfiniteQueryResult<InfiniteData<LedgerPage<T>>>;
+  filename: string;
+  build: (rows: T[]) => string;
+}) {
+  const { l } = useLedgerText();
+  const [state, setState] = useState<"idle" | "busy" | "failed">("idle");
+  return (
+    <div className="ledger-export">
+      <Button
+        variant="secondary"
+        disabled={state === "busy" || !query.isSuccess}
+        onClick={async () => {
+          setState("busy");
+          try {
+            let pages = query.data?.pages ?? [];
+            let more = query.hasNextPage;
+            while (more) {
+              const next = await query.fetchNextPage();
+              if (next.isError) throw next.error;
+              pages = next.data?.pages ?? pages;
+              more = next.hasNextPage;
+            }
+            downloadCsv(filename, build(pages.flatMap((p) => p.items)));
+            setState("idle");
+          } catch {
+            setState("failed");
+          }
+        }}
+      >
+        {state === "busy" ? l("exporting") : l("exportCsv")}
+      </Button>
+      {state === "failed" && <p role="alert">{l("exportFailed")}</p>}
+    </div>
+  );
+}
 export function Debts() {
   const [sp] = useSearchParams(),
     { l, locale } = useLedgerText(),
@@ -87,6 +135,36 @@ export function Debts() {
       {!demo && q.isLoading && <Spinner />}
       {(demo || q.isSuccess) && rows.length === 0 && (
         <EmptyState title={l("noDebts")} description={l("noDebtsHint")} />
+      )}
+      {!demo && (
+        <ExportCsv
+          query={q}
+          filename="qadam-debts.csv"
+          build={(all: Sale[]) =>
+            toCsv(
+              [
+                "date",
+                "customer_id",
+                "customer",
+                "description",
+                "total",
+                "received",
+                "balance",
+                "currency",
+              ],
+              all.map((r) => [
+                r.created_at,
+                r.customer_id,
+                known.get(r.customer_id?.toLowerCase() ?? "")?.display_name,
+                r.description,
+                minorToDecimal(r.total_minor),
+                minorToDecimal(r.received_minor),
+                minorToDecimal(r.balance_minor),
+                "KZT",
+              ]),
+            )
+          }
+        />
       )}
       <ul className="debt-list">
         {rows.map((s) => (
@@ -184,6 +262,34 @@ export function History() {
       {q.isSuccess && !q.isFetching && rows.length === 0 && (
         <EmptyState title={l("empty")} description={l("historyEmptyHint")} />
       )}
+      <ExportCsv
+        query={q}
+        filename="qadam-sales-history.csv"
+        build={(all: Operation[]) =>
+          toCsv(
+            [
+              "date",
+              "type",
+              "customer_id",
+              "customer",
+              "description",
+              "sales_delta",
+              "receipts_delta",
+              "currency",
+            ],
+            all.map((r) => [
+              r.created_at,
+              r.kind,
+              r.customer_id,
+              known.get(r.customer_id?.toLowerCase() ?? "")?.display_name,
+              r.description,
+              minorToDecimal(r.sales_delta_minor),
+              minorToDecimal(r.receipts_delta_minor),
+              "KZT",
+            ]),
+          )
+        }
+      />
       <div className="history-list">
         {rows.map((o) => (
           <Card key={o.id} className="history-row">

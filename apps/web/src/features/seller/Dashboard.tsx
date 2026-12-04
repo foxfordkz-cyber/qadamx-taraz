@@ -112,6 +112,26 @@ function Dashboard() {
         )}
       </section>
 
+      <section className="cabinet-guide" aria-labelledby="guide-title">
+        <h2 id="guide-title">{t("guideTitle")}</h2>
+        <ol>
+          {(
+            [
+              ["guideStep1", "guideGo1", "/seller/customers"],
+              ["guideStep2", "guideGo2", "/seller/sale?entry=voice"],
+              ["guideStep3", "guideGo3", "/seller/debts"],
+            ] as const
+          ).map(([step, go, to]) => (
+            <li key={step}>
+              <span>{t(step)}</span>
+              <Link className="button button-secondary" to={to}>
+                {t(go)}
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <TodayList />
 
       <section
