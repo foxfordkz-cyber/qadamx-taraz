@@ -1295,3 +1295,26 @@ expectations that also fail at `439e857f`, 5 not run). "Customer beyond 50" test
 own config (it sets `VITE_CUSTOMER_IDS_ENABLED=true`; the hosted build pins it true and the API
 supports `ids`); my earlier failures came from using the wrong config. Docs aligned with code
 (README, PUBLIC_RELEASE, ml/README, PROJECT_STATUS), demo script `docs/defense-demo-kk.md`.
+
+
+## 2026-12-04 · analytics 3D, speed, CSV, guide, CI
+
+Done: analytics count-up and a lazy 3D week × weekday sales view with exact-value table
+(`features/seller/analytics/Landscape*.tsx`, `landscapeModel.ts`); renamed `landscape.ts` →
+`landscapeModel.ts` (case-insensitive clash with `Landscape.tsx` broke `tsc` on Windows/macOS);
+count-up progress clamped (first frame could show a negative amount). Seller screens are lazy chunks
+(`app/App.tsx`, `app/modules.ts`), Manrope is woff2: first-load transfer of the public home 642 → 454 KiB
+in a local production build. CSV export of history and debts (`features/ledger/csv.ts`, buttons in
+`Ledger.tsx`; client-side, integer tiyn → decimal, formula-safe, BOM). Three-step guide card on the
+cabinet home. CI: `.github/workflows/ci.yml` (API ruff + pytest with PostgreSQL service; web check:api,
+tsc, eslint, prettier, vitest, build). `npm audit fix`: 0 production advisories.
+
+Checks: tsc, eslint, prettier clean; vitest 713 (under heavy machine load 3–6 timing flakes that pass in
+isolation); Playwright root 44/44, analytics 44/44, seven repaired configs green; API pytest 746 passed,
+300 PostgreSQL tests skipped locally (no PostgreSQL available here; CI runs them, first CI run not yet seen).
+Lighthouse mobile: live site before = 57 (FCP/LCP 5.5 s, TBT 250 ms); after, this machine could not
+compute a score (page "too slow", TTI undefined, also for the old build served locally), so no "after"
+score is claimed.
+
+Limits: 3D checked in local demo mode at 360/1440 RU/KZ (screenshots `docs/screenshots/analytics-3d-*`),
+not on the live signed-in cabinet or a phone. CSV names resolve only for customers already loaded.
