@@ -7,7 +7,7 @@ import { LangSwitch, State } from "./ui";
 import { HowItWorks } from "./HowItWorks";
 import { MalBazarSection } from "./MalBazar";
 import { TarazMap } from "./TarazMap";
-import { HeroScene } from "./HeroScene";
+import { HeroDemo } from "./HeroDemo";
 import "./explore.css";
 import "./explore-x.css";
 
@@ -119,17 +119,20 @@ export default function ExplorePage() {
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
-          <HeroScene />
+          <HeroDemo />
         </div>
       </section>
 
-      <div className="x-wordmark" aria-hidden="true">
-        {"QADAMX".split("").map((ch, i) => (
-          <span key={i} style={{ animationDelay: `${0.15 + i * 0.06}s` }}>
-            {ch}
-          </span>
-        ))}
-      </div>
+      <ul className="x-facts">
+        {(["x_fact_a", "x_fact_b", "x_fact_c", "x_fact_d"] as const).map(
+          (key, i) => (
+            <li key={key} style={{ animationDelay: `${0.1 + i * 0.08}s` }}>
+              <span>{String(i + 1).padStart(2, "0")}</span>
+              {t(key)}
+            </li>
+          ),
+        )}
+      </ul>
 
       <section className="x-stack" aria-label={t("x_stack")}>
         <div className="x-marquee">
@@ -235,9 +238,6 @@ export default function ExplorePage() {
         <div className="x-footer-row">
           <p>{t("x_footer_note")}</p>
           <a href="#top">{t("x_footer_top")} ↑</a>
-        </div>
-        <div className="x-footer-word" aria-hidden="true">
-          QADAMX
         </div>
         <div className="x-footer-row x-footer-small">
           <span>© 2026 Qadam · Taraz</span>

@@ -17,6 +17,7 @@ import { RiskReport } from "./ResearchPage";
 import { demoRisk, readRisk, researchQuery } from "./data";
 import { ShopPattern } from "./ShopStudio";
 import { WeekForecast } from "./WeekForecast";
+import { RangeForecast } from "./RangeForecast";
 import { riskScenario, type ScenarioInputs } from "./riskScenario";
 import { priceCheck, type PriceInputs } from "./priceCheck";
 
@@ -127,6 +128,7 @@ export function RiskStudio({ initialTab = "cash" }: { initialTab?: RiskTab }) {
             </p>
           </Card>
           <WeekForecast allowPublic={false} />
+          <RangeForecast />
         </>
       )}
     </section>

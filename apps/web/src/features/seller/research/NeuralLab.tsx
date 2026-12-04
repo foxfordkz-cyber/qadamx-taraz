@@ -1,5 +1,6 @@
 import { CashPlan, ShopPattern } from "./ShopStudio";
 import { WeekForecast } from "./WeekForecast";
+import { RangeForecast } from "./RangeForecast";
 import { lazy, Suspense, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "react-router-dom";
@@ -232,7 +233,10 @@ function Experiments() {
       {tab === "plan" ? (
         <CashPlan />
       ) : tab === "week" ? (
-        <WeekForecast />
+        <>
+          <WeekForecast />
+          <RangeForecast />
+        </>
       ) : tab === "pattern" ? (
         <ShopPattern />
       ) : (

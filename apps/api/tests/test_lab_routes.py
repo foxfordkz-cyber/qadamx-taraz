@@ -135,7 +135,12 @@ async def test_transcription_sends_inline_audio_once(monkeypatch):
 def test_lab_routes_require_membership_and_report_the_real_runtime(ledger_api, monkeypatch):
     api = ledger_api
     base = f"/api/v1/businesses/{api['business']}/lab"
-    for path in ("/status", "/deep-learning/anomalies", "/deep-learning/week?source=shop"):
+    for path in (
+        "/status",
+        "/deep-learning/anomalies",
+        "/deep-learning/week?source=shop",
+        "/deep-learning/range",
+    ):
         assert api["client"].get(base + path).status_code == 401
         assert api["client"].get(base + path, headers=api["b"]).status_code == 404
     status = api["client"].get(base + "/status", headers=api["a"])
@@ -148,6 +153,7 @@ def test_lab_routes_require_membership_and_report_the_real_runtime(ledger_api, m
         "/deep-learning/anomalies",
         "/deep-learning/compare/7",
         "/deep-learning/memory/GRU",
+        "/deep-learning/range",
         "/coursework/7",
     ):
         assert api["client"].get(base + path, headers=api["a"]).status_code == 200, path

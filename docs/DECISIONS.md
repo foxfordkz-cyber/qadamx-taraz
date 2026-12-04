@@ -687,3 +687,11 @@ integer-tiyn arithmetic in the browser (`priceCheck.ts`), nothing stored, invali
 - **Cabinet motion is one CSS layer** (`apps/web/src/app/motion.css`): page blocks rise in
   order, list and table rows follow, links and cards react to the pointer; transforms end at
   `none`; nothing moves with `prefers-reduced-motion`.
+- **Home hero is a looping example card, not a 3D dot mark** (`explore/HeroDemo.tsx`): phrase →
+  draft → debt with example numbers, labelled "example"; reduced motion shows the final state.
+  The giant QADAMX wordmarks (hero and footer) were replaced by four short promises. The
+  dot-matrix `HeroScene` stays only on login/registration.
+- **`GET /lab/deep-learning/range`: 7-day forecast with a measured range for small shops** (28+
+  days). A tiny MLP (previous 7 days + weekday) trained on the shop's own days; the range is the
+  80th percentile of its absolute error on the last 14 held-out days, shown next to the error of
+  "repeat last week" and a plain warning when the model is not better. Pure Python, no storage.

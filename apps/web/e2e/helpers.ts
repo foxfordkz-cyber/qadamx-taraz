@@ -11,7 +11,9 @@ export async function navigateSeller(page: Page, route: string) {
     await page.locator(".seller-secondary-nav > summary").isVisible()
   ) {
     // Secondary destinations are intentionally folded on the desktop shell.
-    await page.locator(".seller-secondary-nav > summary").click();
+    const folded = page.locator(".seller-secondary-nav");
+    if (!(await folded.evaluate((el) => (el as HTMLDetailsElement).open)))
+      await page.locator(".seller-secondary-nav > summary").click();
     await page.locator(`.seller-secondary-nav a[href="${href}"]`).click();
   } else {
     await page.locator('.bottom-nav button[aria-haspopup="dialog"]').click();

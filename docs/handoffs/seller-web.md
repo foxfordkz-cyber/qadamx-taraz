@@ -1,3 +1,16 @@
+# Seller web — главная без 3D-точек и прогноз с диапазоном, 2026-12-04
+
+- Главная (`features/explore`): вместо матрицы из точек — `HeroDemo` (фраза → черновик → долг,
+  пример помечен), вместо огромных QADAMX — четыре коротких обещания; на телефоне карточка
+  помещается в 360 px.
+- `GET /lab/deep-learning/range` (`apps/api/tools/range_mlp.py`, MLP на днях точки, от 28 дней,
+  диапазон — 80-й процентиль ошибки на последних 14 днях) и панель `RangeForecast` в «Студии
+  продаж»/«Эксперименты»; контракт и `generated.ts` обновлены.
+- Проверки: API 1032 passed, ruff; web tsc, eslint, prettier, check:api, vitest 706 passed;
+  e2e: основной 44, qa 21, assistant 6, cabinet-ai-first 10. Хелпер `navigateSeller` больше не
+  закрывает уже открытое меню «Ещё»; замер касаний в analytics ждёт конца анимаций.
+- Ограничения: диапазон на малой истории широкий; живая проверка нового эндпоинта — после деплоя.
+
 # Seller web — карта, витрины, фото чека, чат и проверка выпуска, 2026-12-03 (вечер)
 
 Ветка `integrate/local-features` → `release/public` (`foxfordkz-cyber/qadamx-taraz`) и

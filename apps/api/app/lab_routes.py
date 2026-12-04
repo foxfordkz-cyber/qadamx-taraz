@@ -135,6 +135,17 @@ def forecast_week(
     return result
 
 
+@router.get("/deep-learning/range")
+def forecast_range(id: UUID, db: DB, user: User, response: Response):
+    """7-day forecast with a range from held-out errors; needs only 28 days of history."""
+    from tools.range_mlp import forecast_range as run
+
+    response.headers["Cache-Control"] = "private, no-store"
+    result = run(shop_history(db, id, user), "KZT")
+    authorize_then_release(db, id, user)
+    return result
+
+
 @router.post("/deep-learning/plan")
 async def plan(id: UUID, request: Request, payload: AdviceQuestion, db: DB, user: User):
     from tools.shop_studio import interpret_plan

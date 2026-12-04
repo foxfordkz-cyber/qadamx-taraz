@@ -1,0 +1,53 @@
+.range-bars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  height: 180px;
+  margin: 18px 0;
+  padding: 0 0 22px;
+  list-style: none;
+  border-bottom: 1px solid var(--qadam-line);
+}
+.range-bars li {
+  position: relative;
+  animation: range-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.range-band {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  border-radius: 8px;
+  background: var(--qadam-chart-today);
+  border: 1px solid var(--qadam-accent);
+}
+.range-dot {
+  position: absolute;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin: 0 0 -6px -6px;
+  border-radius: 50%;
+  background: var(--qadam-accent);
+}
+.range-bars small {
+  position: absolute;
+  inset: auto 0 -22px;
+  text-align: center;
+  color: var(--qadam-muted);
+  font: 500 0.7rem / 1 var(--qadam-font-mono);
+}
+@keyframes range-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .range-bars li {
+    animation: none;
+  }
+}

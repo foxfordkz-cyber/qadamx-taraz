@@ -189,6 +189,15 @@ for (const width of [360, 390, 768, 1440]) {
       await expect(daily.getByRole("button")).toHaveCount(7);
       await expect(hourly.getByRole("button")).toHaveCount(24);
       await expect(page.locator(".analytics-kpi")).toHaveCount(6);
+      // Page blocks rise in (motion.css); measure after they settle, not mid-animation.
+      await page.evaluate(() =>
+        Promise.all(
+          document
+            .getAnimations()
+            .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+            .map((a) => a.finished),
+        ),
+      );
       const targets = await page
         .locator(
           ".analytics-bar-button, .analytics-report-links a, .analytics-period-switch button",
