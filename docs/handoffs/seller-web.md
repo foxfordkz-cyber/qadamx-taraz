@@ -1270,3 +1270,21 @@ Checks: `tsc -b`, `eslint .`, `prettier --check`, vitest 57 files / 694 tests, P
 
 Limits: WebGL effects are decorative and skipped without WebGL; the price check uses only the
 seller's numbers (no rent or other costs — those stay in the cash tab).
+
+## Mal bazar/catalog restyle + "What to do today" + range report
+
+Done: public inner pages (`VenuePage`, `ShopPage`, `MalBazarPage`) use the home style
+(`PublicNav`, `explore-inner.css`); cabinet headings `app/page-style.css`; cabinet home list
+`features/seller/TodayList.tsx` (+ `today-list.css`, test `src/test/today-list.test.tsx`); API
+`app/today_routes.py`, `services/today.py`, `today_schemas.py`, `tests/test_today.py`; OpenAPI and
+`generated.ts` regenerated. Docs: `docs/ml/range-forecast-report.md`, `docs/defense-qa-kk.md`,
+`docs/future-work-payment-behaviour.md`.
+
+Checks: API pytest 1037 passed, ruff clean; web tsc, eslint, prettier, `check:api`, vitest 708
+passed; Playwright main config 35/44 (the 9 others need the QA config — with it analytics and
+ledger-reading pass except 3 "customer beyond 50" tests, which also fail on the previous commit:
+the by-ids lookup is rollout-gated). Live: `/today` and `/lab/deep-learning/range` verified with
+synthetic QA data (removed afterwards).
+
+Limits: demo mode shows no Today list (needs server data). Range coverage measured only on
+synthetic shops. Next: only bug fixes.

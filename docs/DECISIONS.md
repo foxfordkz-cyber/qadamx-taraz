@@ -695,3 +695,12 @@ integer-tiyn arithmetic in the browser (`priceCheck.ts`), nothing stored, invali
   days). A tiny MLP (previous 7 days + weekday) trained on the shop's own days; the range is the
   80th percentile of its absolute error on the last 14 held-out days, shown next to the error of
   "repeat last week" and a plain warning when the model is not better. Pure Python, no storage.
+- **"What to do today" is rules first** (`apps/api/app/services/today.py`, `GET /businesses/{id}/today`):
+  at most 3 items from server facts (debt 14+ days old, largest other debt with a ready reminder
+  text, day summary), each with a reason and one button. `POST .../today/polish` lets Gemini reword
+  only the reasons, accepted only if every number and customer name is unchanged; otherwise the
+  rule text stays (`ai=false`). Nothing is sent or written. Payment-behaviour forecast is future
+  work only (`docs/future-work-payment-behaviour.md`).
+- **Range forecast evaluated on synthetic shops** (`apps/api/tools/evaluate_range.py`,
+  `docs/ml/range-forecast-report.md`): measured coverage 79–85 % vs 80 % target; no real-shop
+  coverage yet.
