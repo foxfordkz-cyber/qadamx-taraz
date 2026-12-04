@@ -69,3 +69,41 @@ jobs:
       - run: npm run format:check
       - run: npm test
       - run: npm run build
+
+  e2e-cross-device:
+    # Browser test against the real API code and an empty PostgreSQL (synthetic data only).
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: qadam_ci
+          POSTGRES_PASSWORD: ci-only-throwaway
+          POSTGRES_DB: qadam_research_browser_cross_device_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U qadam_ci" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      RESEARCH_TEST_DATABASE_URL: postgresql+psycopg://qadam_ci:ci-only-throwaway@127.0.0.1:5432/qadam_research_browser_cross_device_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.12.10"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: uv sync --locked
+        working-directory: apps/api
+      - run: npm ci
+        working-directory: apps/web
+      - run: npx playwright install --with-deps chromium
+        working-directory: apps/web
+      - run: npx playwright test -c e2e/cross-device.playwright.config.ts --trace off
+        working-directory: apps/web
