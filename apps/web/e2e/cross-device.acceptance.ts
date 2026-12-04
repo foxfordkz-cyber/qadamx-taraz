@@ -171,7 +171,9 @@ test("new account → owner business → confirmed ledger → independent contex
   ).toHaveCount(0);
 
   await navigateSeller(page, "customers");
-  await page.getByRole("button", { name: /Новый клиент/ }).click();
+  await page
+    .getByRole("button", { name: "+ Новый клиент", exact: true })
+    .click();
   const form = page.getByRole("dialog", { name: "Новый клиент" });
   await form
     .getByLabel("Имя", { exact: true })
