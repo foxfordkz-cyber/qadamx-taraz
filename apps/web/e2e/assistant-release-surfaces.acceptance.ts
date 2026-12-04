@@ -40,7 +40,7 @@ for (const locale of ["ru", "kk"] as const) {
         await entry.press("Enter");
         const panel = page.getByRole("dialog");
         await expect(panel).toBeVisible();
-        await expect(panel.locator(".assistant")).toBeVisible();
+        await expect(panel.locator(".qchat")).toBeVisible();
         await page.keyboard.press("Escape");
         await expect(panel).not.toBeVisible();
         await expect(entry).toBeFocused();

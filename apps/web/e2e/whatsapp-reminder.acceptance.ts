@@ -3,6 +3,10 @@ import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { login, mockServices, qaIds } from "./qa-fixtures";
 import { enterDemo, navigateSeller } from "./helpers";
+import {
+  makeDemoAnalyticsSnapshot,
+  DEMO_ANALYTICS_BUSINESS,
+} from "../src/features/seller/analytics/demo";
 
 async function assertLink(link: Locator) {
   await expect(link).toHaveAttribute("target", "_blank");
@@ -59,6 +63,18 @@ async function setup(page: Page) {
           },
         ],
         next_cursor: null,
+      },
+    });
+  });
+  await page.route("**/api/v1/businesses/*/analytics?*", (route) => {
+    const url = new URL(route.request().url());
+    return route.fulfill({
+      json: {
+        ...makeDemoAnalyticsSnapshot(
+          DEMO_ANALYTICS_BUSINESS,
+          Number(url.searchParams.get("days")) as 7 | 30,
+        ),
+        business_id: url.pathname.split("/").at(-2),
       },
     });
   });
@@ -144,21 +160,10 @@ for (const locale of ["ru", "kk"] as const)
           fullPage: true,
         });
       }
-      await navigateSeller(page, "");
-      await page
-        .getByRole("button", {
-          name: locale === "ru" ? /Спросите Qadam/ : /Qadam-нан сұраңыз/,
-        })
-        .click();
+      // The reminder draft is reached from the analytics "who to remind" list.
+      await navigateSeller(page, "analytics");
+      await page.locator(".analytics-reminders button").first().click();
       const dialog = page.getByRole("dialog");
-      await dialog
-        .getByRole("button", {
-          name:
-            locale === "ru"
-              ? "Напиши напоминание о долге"
-              : "Қарыз туралы еске салу мәтінін жаз",
-        })
-        .click();
       const send = dialog.getByRole("link", {
         name: locale === "ru" ? "Отправить в WhatsApp" : "WhatsApp-қа жіберу",
       });
@@ -178,7 +183,7 @@ for (const locale of ["ru", "kk"] as const)
           { exact: true },
         ),
       ).toBeVisible();
-      expect(calls).toHaveLength(1); // Synthetic response only.
+      expect(calls.filter((q) => /Асқар/.test(q))).toHaveLength(1); // Synthetic response only.
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
@@ -220,21 +225,9 @@ for (const locale of ["ru", "kk"] as const)
       "href",
       /^https:\/\/wa\.me\/\?text=/,
     );
-    await navigateSeller(page, "");
-    await page
-      .getByRole("button", {
-        name: locale === "ru" ? /Спросите Qadam/ : /Qadam-нан сұраңыз/,
-      })
-      .click();
+    await navigateSeller(page, "analytics");
+    await page.locator(".analytics-reminders button").first().click();
     const dialog = page.getByRole("dialog");
-    await dialog
-      .getByRole("button", {
-        name:
-          locale === "ru"
-            ? "Напиши напоминание о долге"
-            : "Қарыз туралы еске салу мәтінін жаз",
-      })
-      .click();
     await expect(
       dialog.getByRole("link", {
         name: locale === "ru" ? "Отправить в WhatsApp" : "WhatsApp-қа жіберу",

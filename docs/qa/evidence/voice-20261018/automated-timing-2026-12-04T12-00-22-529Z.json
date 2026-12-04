@@ -1,0 +1,60 @@
+{
+  "classification": "Automated Playwright Timing — synthetic Auth/API; NOT human speed or live voice",
+  "startedAt": "2026-12-04T12:00:22.529Z",
+  "sourceSha": "13000ae306dbf518b6a0e5e1336e652b17db1a32",
+  "browser": "158.0.8127.108",
+  "node": "v24.21.0",
+  "os": "win32",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "retries": 0,
+  "timer": "process.hrtime.bigint; immediately before Manual click to asserted saved UI after verified synthetic POST",
+  "realFinancialPosts": 0,
+  "paidAiRequests": 0,
+  "externalRequestsBlocked": [],
+  "results": [
+    {
+      "n": 1,
+      "language": "KZ",
+      "status": "PASS",
+      "seconds": 1.8379077,
+      "syntheticPosts": 1,
+      "startedAt": "2026-12-04T12:00:25.369Z"
+    },
+    {
+      "n": 2,
+      "language": "RU",
+      "status": "PASS",
+      "seconds": 0.9064811,
+      "syntheticPosts": 1,
+      "startedAt": "2026-12-04T12:00:28.210Z"
+    },
+    {
+      "n": 3,
+      "language": "RU",
+      "status": "PASS",
+      "seconds": 1.1234466,
+      "syntheticPosts": 1,
+      "startedAt": "2026-12-04T12:00:30.122Z"
+    },
+    {
+      "n": 4,
+      "language": "KZ",
+      "status": "PASS",
+      "seconds": 0.7053468,
+      "syntheticPosts": 1,
+      "startedAt": "2026-12-04T12:00:32.185Z"
+    },
+    {
+      "n": 5,
+      "language": "RU/KZ",
+      "status": "PASS",
+      "seconds": 0.7320103,
+      "syntheticPosts": 1,
+      "startedAt": "2026-12-04T12:00:34.088Z",
+      "paymentClarifiedMinor": 70000
+    }
+  ]
+}

@@ -18,10 +18,20 @@ async function prepare(page: Page) {
       return route.fallback();
     // Explicitly proxy only static GETs to our isolated server, never the live URL.
     expect(route.request().method()).toBe("GET");
-    const response = await page.request.get(
-      `${local}${url.pathname}${url.search}`,
-    );
-    return route.fulfill({ response });
+    try {
+      const response = await page.request.get(
+        `${local}${url.pathname}${url.search}`,
+      );
+      return await route.fulfill({
+        status: response.status(),
+        headers: response.headers(),
+        body: await response.body(),
+      });
+    } catch (error) {
+      // A static fetch still in flight when the test ends is disposed with the page.
+      if (page.isClosed() || /disposed|closed/i.test(String(error))) return;
+      throw error;
+    }
   });
   await page.route(
     "**/__qa_supabase/auth/v1/{signup,resend}*",
@@ -124,7 +134,9 @@ for (const width of [360, 1440]) {
       page.getByText("a@example.test", { exact: true }),
     ).toBeVisible();
     await expect(
-      page.getByText(/Доступ к торговой точке ещё не назначен/),
+      page.getByText(
+        /Если вам уже предоставили доступ к существующей точке, обновите список/,
+      ),
     ).toBeVisible();
     const beforeRefresh = qa.meCalls();
     await page

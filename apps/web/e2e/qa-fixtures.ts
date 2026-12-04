@@ -143,7 +143,7 @@ export async function mockServices(page: Page, syntheticWebOrigin?: string) {
     // The cabinet now reads its overview on entry. These are synthetic GETs;
     // keep the same JWT and membership boundary as every private fixture.
     const overview = path.match(
-      /^\/api\/v1\/businesses\/([^/]+)\/(summary|operations|today)$/,
+      /^\/api\/v1\/businesses\/([^/]+)\/(summary|operations|today|lab\/status)$/,
     );
     if (overview && method === "GET") {
       if (
@@ -152,6 +152,13 @@ export async function mockServices(page: Page, syntheticWebOrigin?: string) {
         return error(404);
       if (overview[2] === "operations")
         return send({ items: [], next_cursor: null });
+      if (overview[2] === "lab/status")
+        return send({
+          runtime: "hosted",
+          gemini: false,
+          model: null,
+          remaining: 0,
+        });
       if (overview[2] === "today")
         return send({ items: [], ai: false, model: null });
       return send({

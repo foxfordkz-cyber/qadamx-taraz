@@ -216,7 +216,7 @@ async function report(page: Page, receipts: string, debt: string) {
     await details.locator(":scope > summary").click();
   await expect(
     page.locator(".analytics-details .analytics-kpi-value"),
-  ).toHaveText(["1", "3 000 ₸", "1"]);
+  ).toHaveText(["3 000 ₸", "1", "1"]);
   await expect(page.locator(".analytics-hourly-bars button")).toHaveCount(24);
 }
 
@@ -343,8 +343,8 @@ test("verified voice build preserves customer, money retry and Analytics refresh
     "0 ₸",
     "0 ₸",
     "0 ₸",
-    "0",
     "Нет продаж",
+    "0",
     "0",
   ]);
   await page
