@@ -1,11 +1,12 @@
 import { lazy, Suspense } from "react";
-import { Link } from "react-router-dom";
 import { getMalBazarAsset } from "./api";
 import { useFetch } from "./hooks";
 import { useT } from "./i18n";
 import { MAL_BAZAR_POSTER, MOBILE_APP_RELEASE } from "./malBazarLinks";
-import { LangSwitch } from "./ui";
+import { PublicNav } from "./ui";
 import "./explore.css";
+import "./explore-x.css";
+import "./explore-inner.css";
 
 const Scene = lazy(() => import("./VenueScene"));
 
@@ -28,16 +29,13 @@ export default function MalBazarPage() {
   );
 
   return (
-    <main className="ex mal-page">
-      <header className="ex-top">
-        <Link className="back-link" to="/">
-          <span aria-hidden="true">←</span> {t("back")}
-        </Link>
-        <LangSwitch />
-      </header>
+    <main className="ex ex-x ex-inner mal-page" id="top">
+      <PublicNav to="/" label={t("back")} />
 
-      <span className="eyebrow eyebrow--dark">{t("mal_eyebrow")}</span>
-      <h1>{t("mal_title")}</h1>
+      <div className="x-head">
+        <span className="x-label">{t("mal_eyebrow")}</span>
+      </div>
+      <h1 className="x-title">{t("mal_title")}</h1>
       <p className="venue-meta">{t("mal_page_meta")}</p>
 
       {asset.data ? (

@@ -11,8 +11,10 @@ import { useT } from "./i18n";
 
 import { MAL_BAZAR_SLUG } from "./malBazarLinks";
 import MalBazarPage from "./MalBazarPage";
-import { LangSwitch, State } from "./ui";
+import { PublicNav, State } from "./ui";
 import "./explore.css";
+import "./explore-x.css";
+import "./explore-inner.css";
 
 const Scene = lazy(() => import("./VenueScene"));
 
@@ -84,16 +86,13 @@ function VenuePage() {
   );
 
   return (
-    <main className="ex">
-      <header className="ex-top">
-        <Link className="back-link" to="/venues">
-          <span aria-hidden="true">←</span> {t("map_all")}
-        </Link>
-        <LangSwitch />
-      </header>
+    <main className="ex ex-x ex-inner" id="top">
+      <PublicNav to="/venues" label={t("map_all")} />
 
-      <span className="eyebrow eyebrow--dark">{t("venue_eyebrow")}</span>
-      <h1>{venue ? name(venue) : slug}</h1>
+      <div className="x-head">
+        <span className="x-label">{t("venue_eyebrow")}</span>
+      </div>
+      <h1 className="x-title">{venue ? name(venue) : slug}</h1>
       {venue && (
         <p className="venue-meta">
           {venue.is_demo ? t("venue_demo") : address(venue)}

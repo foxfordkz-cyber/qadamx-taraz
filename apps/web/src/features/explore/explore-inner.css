@@ -1,0 +1,166 @@
+/* Inner public pages (venue, shop, Mal bazar) and the Mal bazar card on the home page:
+   the same capsule navigation, mono labels, display titles and gradient cards as the home. */
+.ex.ex-inner .x-title {
+  max-width: 18ch;
+  margin-bottom: 18px;
+  font-size: clamp(2.1rem, 5vw, 4.2rem);
+}
+.ex.ex-inner .venue-meta,
+.ex.ex-inner .muted {
+  max-width: 62ch;
+  color: var(--qadam-muted);
+}
+.ex.ex-inner > section,
+.ex.ex-inner > .filters,
+.ex.ex-inner > .scene,
+.ex.ex-inner > .state {
+  margin-top: clamp(20px, 3vw, 36px);
+}
+.ex.ex-inner h2 {
+  font: 600 clamp(1.5rem, 3vw, 2.3rem) / 1 var(--qadam-font-display);
+  letter-spacing: -0.05em;
+}
+
+/* Shop cards on a venue page: gradient tiles, one per point. */
+.ex.ex-inner .cards {
+  gap: 14px;
+}
+.ex.ex-inner .card {
+  position: relative;
+  min-height: 180px;
+  padding: 24px;
+  border: 1px solid var(--qadam-x-card-line);
+  border-radius: 24px;
+  background: linear-gradient(
+    160deg,
+    var(--qadam-x-black-from),
+    var(--qadam-x-black-to)
+  );
+  color: var(--qadam-white);
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s ease;
+}
+.ex.ex-inner .card:nth-child(3n + 2),
+.ex.ex-inner li:nth-child(3n + 2) > .card {
+  background: linear-gradient(
+    150deg,
+    var(--qadam-x-blue-from),
+    var(--qadam-x-blue-to)
+  );
+}
+.ex.ex-inner .card:hover,
+.ex.ex-inner .card.is-active {
+  transform: translateY(-3px);
+  box-shadow: var(--qadam-shadow-raised);
+}
+.ex.ex-inner .card h3,
+.ex.ex-inner .card p,
+.ex.ex-inner .card .card-open {
+  color: var(--qadam-white);
+}
+.ex.ex-inner .card h3 {
+  font: 600 1.35rem / 1.1 var(--qadam-font-display);
+  letter-spacing: -0.04em;
+}
+
+/* Shop page: cover, catalog rows and the inquiry form as rounded white cards. */
+.ex.ex-inner .shop-head {
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--qadam-line-strong);
+  border-radius: 28px;
+  background: var(--qadam-white);
+}
+.ex.ex-inner .shop-cover {
+  border-radius: 24px;
+  background: linear-gradient(
+    150deg,
+    var(--qadam-x-blue-from),
+    var(--qadam-x-blue-to)
+  );
+  color: var(--qadam-white);
+}
+.ex.ex-inner .catalog .catalog-item {
+  border-radius: 18px;
+  background: var(--qadam-white);
+}
+.ex.ex-inner .catalog-heading .x-label {
+  margin-bottom: 10px;
+}
+
+/* Mal bazar page: three gradient fact cards. */
+.ex.ex-inner .mal-facts ul {
+  gap: 14px;
+}
+.ex.ex-inner .mal-facts li {
+  padding: 28px;
+  border: 1px solid var(--qadam-x-card-line);
+  border-radius: 24px;
+  background: linear-gradient(
+    160deg,
+    var(--qadam-x-black-from),
+    var(--qadam-x-black-to)
+  );
+  color: var(--qadam-white);
+}
+.ex.ex-inner .mal-facts li:nth-child(2) {
+  background: linear-gradient(
+    150deg,
+    var(--qadam-x-blue-from),
+    var(--qadam-x-blue-to)
+  );
+}
+.ex.ex-inner .mal-facts li p,
+.ex.ex-inner .mal-facts li .muted,
+.ex.ex-inner .mal-facts li h3 {
+  color: var(--qadam-white);
+}
+
+/* Home: the Mal bazar pointer is a dark gradient card like the AI cards above it. */
+.ex.ex-x > .mal.mal--compact {
+  border: 1px solid var(--qadam-x-card-line);
+  background: linear-gradient(
+    160deg,
+    var(--qadam-x-black-from),
+    var(--qadam-x-black-to)
+  );
+  color: var(--qadam-white);
+}
+.ex.ex-x > .mal.mal--compact h2,
+.ex.ex-x > .mal.mal--compact p,
+.ex.ex-x > .mal.mal--compact .muted,
+.ex.ex-x > .mal.mal--compact .eyebrow {
+  color: var(--qadam-white);
+}
+.ex.ex-x > .mal.mal--compact h2 {
+  font: 600 clamp(1.8rem, 3.4vw, 2.8rem) / 1 var(--qadam-font-display);
+  letter-spacing: -0.05em;
+}
+.ex.ex-x > .mal.mal--compact .btn {
+  border-color: var(--qadam-white);
+  background: var(--qadam-white);
+  color: var(--qadam-ink) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ex.ex-inner .card {
+    transition: none;
+  }
+}
+
+/* Full-width blocks keep the page gutter; the heading clears the capsule navigation. */
+.ex.ex-inner > .x-head {
+  margin-top: clamp(28px, 5vw, 56px);
+}
+.ex.ex-x.ex-inner > .scene {
+  margin-inline: var(--x-gutter);
+  padding-inline: 0;
+  width: auto;
+}
+.ex.ex-x.ex-inner > .shop-head {
+  margin-inline: var(--x-gutter);
+  padding: clamp(20px, 3vw, 32px);
+}
+.ex.ex-x.ex-inner .state--empty,
+.ex.ex-x.ex-inner > .state {
+  margin-inline: var(--x-gutter);
+}

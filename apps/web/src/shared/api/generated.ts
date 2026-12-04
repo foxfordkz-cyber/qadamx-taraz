@@ -649,6 +649,46 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/businesses/{id}/today": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Today List
+     * @description Up to three actions for today, chosen by fixed rules from this business's server facts (old debt, who to remind, day summary). No AI, no limits, no writes.
+     */
+    get: operations["today_list_api_v1_businesses__id__today_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/businesses/{id}/today/polish": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Today Polish
+     * @description The same list, with the reasons reworded by Gemini only when every number and customer name is unchanged; otherwise (or without Gemini) the rule text with ai=false.
+     */
+    post: operations["today_polish_api_v1_businesses__id__today_polish_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/venues": {
     parameters: {
       query?: never;
@@ -2606,6 +2646,72 @@ export interface components {
       outstanding_minor: number;
       /** New Inquiries Count */
       new_inquiries_count: number;
+    };
+    /** TodayItem */
+    TodayItem: {
+      /** Id */
+      id: string;
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "old_debt" | "remind" | "day_summary";
+      /** Customer Id */
+      customer_id?: string | null;
+      /** Title */
+      title: string;
+      /** Reason */
+      reason: string;
+      /**
+       * Button
+       * @enum {string}
+       */
+      button: "open_debt" | "copy_reminder" | "open_summary";
+      /** Button Label */
+      button_label: string;
+      /** Link */
+      link: string;
+      /** Amount Minor */
+      amount_minor?: number | null;
+      /** Days */
+      days?: number | null;
+      /** Text */
+      text?: string | null;
+    };
+    /** TodayPolish */
+    TodayPolish: {
+      /**
+       * Locale
+       * @enum {string}
+       */
+      locale: "ru" | "kk";
+    };
+    /** TodayResponse */
+    TodayResponse: {
+      /**
+       * Business Id
+       * Format: uuid
+       */
+      business_id: string;
+      /**
+       * Locale
+       * @enum {string}
+       */
+      locale: "ru" | "kk";
+      /**
+       * As Of
+       * Format: date-time
+       */
+      as_of: string;
+      /** Items */
+      items: components["schemas"]["TodayItem"][];
+      /**
+       * Ai
+       * @default false
+       */
+      ai: boolean;
+      /** Model */
+      model?: string | null;
     };
     /** Translations */
     Translations: {
@@ -5509,6 +5615,146 @@ export interface operations {
         };
         content: {
           "application/json": unknown;
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Unprocessable Entity */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Service Unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+    };
+  };
+  today_list_api_v1_businesses__id__today_get: {
+    parameters: {
+      query?: {
+        locale?: "ru" | "kk";
+      };
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TodayResponse"];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Unprocessable Entity */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Service Unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+    };
+  };
+  today_polish_api_v1_businesses__id__today_polish_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["TodayPolish"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TodayResponse"];
         };
       };
       /** @description Unauthorized */

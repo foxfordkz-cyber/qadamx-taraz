@@ -3,9 +3,11 @@ import { formatKZT } from "../../shared/format";
 import { getBusiness, getVenues } from "./api";
 import { useFetch } from "./hooks";
 import { useT } from "./i18n";
-import { LangSwitch, State } from "./ui";
+import { PublicNav, State } from "./ui";
 import InquiryForm from "../inquiry/InquiryForm";
 import "./explore.css";
+import "./explore-x.css";
+import "./explore-inner.css";
 
 // Shows only what the public API returns: name, category, demo flag,
 // description, venue, point on the scheme and catalog. No invented address,
@@ -28,16 +30,11 @@ export default function ShopPage() {
   const category = b ? categoryName(b.category) : "";
 
   return (
-    <main className="ex">
-      <header className="ex-top">
-        <Link
-          className="back-link"
-          to={b?.venue_slug ? `/venues/${b.venue_slug}` : "/"}
-        >
-          <span aria-hidden="true">←</span> {t("back")}
-        </Link>
-        <LangSwitch />
-      </header>
+    <main className="ex ex-x ex-inner" id="top">
+      <PublicNav
+        to={b?.venue_slug ? `/venues/${b.venue_slug}` : "/"}
+        label={t("back")}
+      />
 
       <State loading={loading} error={error} onRetry={reload}>
         {b && (
@@ -56,7 +53,9 @@ export default function ShopPage() {
                     <span className="badge badge--warn">{t("demo_shop")}</span>
                   )}
                 </div>
-                <h1 id="shop-h">{b.name}</h1>
+                <h1 id="shop-h" className="x-title">
+                  {b.name}
+                </h1>
                 {venue && (
                   <p className="shop-place">
                     <Link to={`/venues/${venue.slug}`}>{name(venue)}</Link>
@@ -74,9 +73,7 @@ export default function ShopPage() {
             <section className="catalog-section" aria-labelledby="cat-h">
               <div className="catalog-heading">
                 <div>
-                  <span className="eyebrow eyebrow--dark">
-                    {t("catalog_eyebrow")}
-                  </span>
+                  <span className="x-label">{t("catalog_eyebrow")}</span>
                   <h2 id="cat-h">{t("catalog")}</h2>
                 </div>
                 {b.catalog?.some((i) => i.is_demo) && (

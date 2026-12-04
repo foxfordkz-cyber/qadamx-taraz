@@ -21,6 +21,7 @@ import { saleDate, useLedgerText } from "../ledger/i18n";
 import { useSummary } from "../summary/Summary";
 import { makeDemoDashboardSnapshot } from "./analytics/demo";
 import { QadamChat } from "../assistant/Chat";
+import { TodayList } from "./TodayList";
 import "./dashboard.css";
 
 export function DashboardPage() {
@@ -110,6 +111,8 @@ function Dashboard() {
           </button>
         )}
       </section>
+
+      <TodayList />
 
       <section
         className="cabinet-section"

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { useT } from "./i18n";
 
 export function LangSwitch() {
@@ -65,4 +66,21 @@ export function State({
       </div>
     );
   return <>{children}</>;
+}
+
+/** Capsule navigation of the inner public pages: a back pill and the language switch. */
+export function PublicNav({ to, label }: { to: string; label: string }) {
+  return (
+    <header className="ex-top x-nav">
+      <Link className="brand x-pill" to={to} aria-label={label}>
+        <svg className="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M24 12l-8 8 8 8" />
+        </svg>
+        <span>{label}</span>
+      </Link>
+      <div className="x-pill x-pill--actions">
+        <LangSwitch />
+      </div>
+    </header>
+  );
 }

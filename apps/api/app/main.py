@@ -29,6 +29,7 @@ from app.services.chat import Chat
 from app.services.lab_llm import LabLLM
 from app.services.photos import PhotoBodyLimit, SupabasePhotoStore
 from app.storefront_routes import router as storefront_router
+from app.today_routes import router as today_router
 
 
 def private_response(request):
@@ -170,6 +171,7 @@ def create_app(settings: Settings | None = None):
     app.include_router(chat_router)
     app.include_router(storefront_router)
     app.include_router(lab_router)
+    app.include_router(today_router)
     app.include_router(public_router)
     app.include_router(livestock_router)
 

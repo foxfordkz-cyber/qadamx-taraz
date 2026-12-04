@@ -1,0 +1,21 @@
+/* Cabinet pages share the home page's type: display headings, readable lead text, round cards. */
+#main-content .page-header h1,
+#main-content .cabinet-home-heading h1 {
+  font-family: var(--qadam-font-display);
+  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+#main-content .page-header .muted {
+  font-size: var(--qadam-text-sm);
+  max-width: 62ch;
+}
+#main-content .storefront {
+  border-radius: 24px;
+}
+#main-content .storefront-head h2 {
+  font-family: var(--qadam-font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  letter-spacing: -0.04em;
+}
