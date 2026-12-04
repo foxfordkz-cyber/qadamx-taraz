@@ -163,7 +163,8 @@ POLISH_SCHEMA = {
 
 
 def checked_reasons(items, candidate):
-    """The reworded reasons, only if each keeps all numbers and names and adds none."""
+    """The reworded reasons, only if each keeps its numbers and still names the customer
+    (a short form of the name, e.g. the first name only, is enough)."""
     from app.services.chat import numbers
 
     if not isinstance(candidate, list) or len(candidate) != len(items):
@@ -176,7 +177,7 @@ def checked_reasons(items, candidate):
         if numbers(text) != numbers(item["reason"]):
             return None
         name = item["title"].split(": ", 1)[1] if ": " in item["title"] else ""
-        if name and name in item["reason"] and name not in text:
+        if name and name in item["reason"] and not any(w in text for w in name.split()):
             return None
         out.append(text)
     return out
