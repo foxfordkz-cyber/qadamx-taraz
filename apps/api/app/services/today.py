@@ -176,7 +176,7 @@ def checked_reasons(items, candidate):
         if numbers(text) != numbers(item["reason"]):
             return None
         name = item["title"].split(": ", 1)[1] if ": " in item["title"] else ""
-        if name and name not in text:
+        if name and name in item["reason"] and name not in text:
             return None
         out.append(text)
     return out

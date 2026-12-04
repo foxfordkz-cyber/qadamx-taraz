@@ -48,6 +48,9 @@ def test_reworded_reasons_must_keep_numbers_and_names():
     assert today.checked_reasons(items, [reason.replace("20", "21")]) is None
     assert today.checked_reasons(items, ["Кто-то должен."]) is None
     assert today.checked_reasons(items, []) is None
+    # A reason that never named the customer may be reworded without the name.
+    plain = [{"title": "Еске салу: Айгуль", "reason": "Қарыз 8 000 ₸."}]
+    assert today.checked_reasons(plain, ["Қарыз 8 000 ₸ — еске салыңыз."])
 
 
 @pytest.mark.postgres
