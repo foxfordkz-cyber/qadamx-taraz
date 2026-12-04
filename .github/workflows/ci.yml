@@ -1,0 +1,65 @@
+name: CI
+
+# Checks only: lint, typecheck, unit tests. Never deploys and uses no secrets.
+on:
+  push:
+    branches: [main, release/public]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: apps/api
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: qadam
+          POSTGRES_PASSWORD: ci-only-throwaway
+          POSTGRES_DB: qadam_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U qadam" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      # Throwaway CI database inside the job; not a real secret.
+      TEST_DATABASE_URL: postgresql+psycopg://qadam:ci-only-throwaway@localhost:5432/qadam_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.12.10"
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run pytest -q
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - run: npm run check:api
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run build
