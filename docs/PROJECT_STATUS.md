@@ -1,5 +1,14 @@
 # Текущее состояние Qadam Business
 
+## 2026-12-04 — публичный стенд на Render/Supabase (актуально)
+
+Живой стенд: сайт https://qadam-web-ct8e.onrender.com, API https://qadam-api-8uv3.onrender.com,
+Supabase `qadam-public`. Записи ниже — история более ранних этапов (Pages, локальные ветки);
+они не описывают нынешний стенд. Актуальное: [PUBLIC_RELEASE.md](PUBLIC_RELEASE.md), проверки
+2026-12-03/04, [отчёт по диапазону прогноза](ml/range-forecast-report.md), [сценарий защиты](defense-demo-kk.md),
+[матрица e2e](E2E_MATRIX.md). Ограничения: голос не проверен на телефоне, реальные данные магазина
+не использованы, 3D — схема.
+
 ## 2026-11-07 — cross-device candidate, только локальная ветка
 
 В `feature/qadam-cross-device-readiness` добавлены создание собственного приватного

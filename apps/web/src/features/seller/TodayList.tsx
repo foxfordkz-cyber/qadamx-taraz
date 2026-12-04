@@ -73,7 +73,7 @@ export function TodayList() {
           </button>
         ) : null}
       </div>
-      <p className="muted cabinet-period">
+      <p className="muted today-period">
         {t(
           "Үш әрекеттен аспайды. Ереже бойынша сервердегі деректерден есептеледі.",
           "Не больше трёх действий. Считается по правилам из данных сервера.",

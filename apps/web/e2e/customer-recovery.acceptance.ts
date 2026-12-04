@@ -92,6 +92,10 @@ async function services(context: BrowserContext) {
         new_inquiries_count: 0,
       });
     }
+    if (path === `/api/v1/businesses/${qaIds.shopA}/today`) {
+      expect(request.method()).toBe("GET");
+      return send({ items: [], ai: false, model: null });
+    }
     if (path === `/api/v1/businesses/${qaIds.shopA}/operations`) {
       expect(request.method()).toBe("GET");
       expect(Object.fromEntries(url.searchParams)).toEqual({

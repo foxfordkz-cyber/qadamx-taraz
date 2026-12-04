@@ -1,0 +1,52 @@
+# E2E: все Playwright-конфиги (2026-12-04, коммит c8683c41 + исправления Today)
+
+Запуск: каждый конфиг из `apps/web/e2e/*.playwright.config.ts` и корневой `playwright.config.ts`
+по очереди, Chromium из контейнера (`/opt/pw-browsers/chromium`), `--trace off`. Конфиги с
+`research_browser_server.py` запускались с новой пустой локальной PostgreSQL
+`qadam_research_browser_<имя>_test` (удалена после запуска). «Базовый» = коммит `439e857f`
+(до списка «Что сделать сегодня»), запущенный тем же способом. Это моки/локальные серверы:
+живой Supabase/Gemini ни один из них не проверяет.
+
+| Конфиг | Результат | Прошло | Упало | Пропущено | Комментарий |
+|---|---|---|---|---|---|
+| playwright (корневой) | ✅ | 44 | 0 | 0 | |
+| analytics-layout | ✅ | 5 | 0 | 0 | |
+| analytics-redesign | ❌ | 13 | 1 | 0 | высота элемента < 44 px на аналитике; на базовом 12/2 (нестабильно), не из-за Today |
+| analytics | ✅ | 44 | 0 | 0 | сначала 38/6: список Today занял класс `cabinet-period` — исправлено (`today-period`) |
+| assistant-qa | ✅ | 13 | 0 | 0 | |
+| assistant-release-surfaces | ❌ | 4 | 4 | 0 | тест ждёт `.assistant` в панели, а там теперь чат Qadam AI; на базовом так же (устарел тест) |
+| assistant | ✅ | 6 | 0 | 0 | |
+| auth-onboarding | ✅ | 25 | 0 | 0 | |
+| cabinet-ai-first | ✅ | 10 | 0 | 0 | |
+| core-audit | ✅ | 22 | 0 | 0 | PostgreSQL |
+| coursework | ⏭ не запущен | 0 | 0 | 7 | нужен локальный синтетический runtime |
+| cross-device | ❌ | 11 | 1 | 0 | ждёт текст «Просмотр каталога», каталог после добавления витрины другой (устарел тест) |
+| customer-recovery | ✅ | 5 | 0 | 0 | сначала 0/5: строгий мок не знал `GET /today` — добавлен в мок |
+| diploma | ✅ | 3 | 0 | 0 | PostgreSQL |
+| extraction | ✅ | 3 | 0 | 0 | PostgreSQL |
+| final | ✅ | 19 | 0 | 0 | PostgreSQL |
+| inquiry-accessibility | ✅ | 9 | 0 | 0 | |
+| ios-compatibility | ❌ | 1 | 9 | 0 | мок не знает `GET /lab/status` (кнопка AI); на базовом так же |
+| ledger-reading | ✅ | 6 | 0 | 0 | включая «клиент после 50» (нужен флаг `VITE_CUSTOMER_IDS_ENABLED=true`, он есть в этом конфиге) |
+| local-gemini | ⏭ не запущен | 0 | 0 | 3 | нужен `QADAM_CLOUD_ACCEPTANCE=1` и разрешение владельца |
+| local-tools | ⏭ не запущен | 0 | 0 | 1 | нужен локальный Ollama/инструменты |
+| manual-entry-timing | ❌ | 0 | 1 | 0 | мок не знает `GET /lab/status`; на базовом так же |
+| microphone | ⏭ не запущен | 0 | 0 | 18 | в контейнере нет `chrome-headless-shell` (не удалось запустить браузер) |
+| persistent-local | ⏭ не запущен | 0 | 0 | 0 | тест Windows (`LOCALAPPDATA`) |
+| publication | ✅ | 19 | 0 | 0 | PostgreSQL |
+| publication-seller | ✅ | 8 | 0 | 0 | |
+| qa | ✅ | 21 | 0 | 0 | |
+| registration-preview | ❌ | 4 | 2 | 0 | не находит текст «Доступ к торговой точке ещё не назначен»; на базовом так же |
+| research-postgres | ✅ | 3 | 0 | 0 | PostgreSQL |
+| research | ✅ | 6 | 0 | 0 | |
+| stage8 | ✅ | 6 | 0 | 0 | PostgreSQL |
+| stage9 | ✅ | 8 | 0 | 0 | PostgreSQL |
+| staging-seller | ✅ | 8 | 0 | 0 | |
+| staging | ✅ | 19 | 0 | 0 | PostgreSQL |
+| summary-share | ✅ | 7 | 0 | 0 | |
+| voice-integration | ❌ | 0 | 1 | 0 | порядок KPI на аналитике; на базовом так же |
+| whatsapp-reminder | ❌ | 0 | 8 | 0 | ждёт кнопку старой панели помощника «Напиши напоминание о долге»; на базовом так же |
+
+Итого из 37 конфигов: 24 зелёных, 8 красных (все 8 падали и до списка «Что сделать сегодня»:
+устаревшие ожидания тестов после редизайна, а не поломка в живом стенде, но тесты не обновлены),
+5 не запущены (нужны Ollama, Windows, облачное разрешение или другой браузер).

@@ -1288,3 +1288,10 @@ synthetic QA data (removed afterwards).
 
 Limits: demo mode shows no Today list (needs server data). Range coverage measured only on
 synthetic shops. Next: only bug fixes.
+
+## Final check 2026-12-04
+All 37 Playwright configs run: [E2E_MATRIX.md](../E2E_MATRIX.md) (24 green, 8 red from stale test
+expectations that also fail at `439e857f`, 5 not run). "Customer beyond 50" tests pass with their
+own config (it sets `VITE_CUSTOMER_IDS_ENABLED=true`; the hosted build pins it true and the API
+supports `ids`); my earlier failures came from using the wrong config. Docs aligned with code
+(README, PUBLIC_RELEASE, ml/README, PROJECT_STATUS), demo script `docs/defense-demo-kk.md`.

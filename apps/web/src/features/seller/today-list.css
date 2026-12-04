@@ -70,3 +70,7 @@
     justify-content: center;
   }
 }
+.today-period {
+  font-size: var(--qadam-text-sm);
+  margin: 4px 0 8px;
+}
