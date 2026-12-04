@@ -24,19 +24,19 @@ jobs:
       postgres:
         image: postgres:17
         env:
-          POSTGRES_USER: qadam
+          POSTGRES_USER: qadam_ci
           POSTGRES_PASSWORD: ci-only-throwaway
           POSTGRES_DB: qadam_test
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U qadam" --health-interval 5s
+          --health-cmd "pg_isready -U qadam_ci" --health-interval 5s
           --health-timeout 5s --health-retries 10
     env:
       # Throwaway CI database inside the job; not a real secret. DATABASE_URL points at
       # nothing on purpose (tests must use TEST_DATABASE_URL only); same setup as the
       # earlier Stage 5 CI that passed.
       DATABASE_URL: postgresql+psycopg://unused@127.0.0.1:1/unconnected
-      TEST_DATABASE_URL: postgresql+psycopg://qadam:ci-only-throwaway@127.0.0.1:5432/qadam_test
+      TEST_DATABASE_URL: postgresql+psycopg://qadam_ci:ci-only-throwaway@127.0.0.1:5432/qadam_test
     steps:
       # Some tests compare against frozen files from older commits (git show <sha>:...).
       - uses: actions/checkout@v4
