@@ -18,6 +18,8 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: ["./src/test/setup.ts"],
     testTimeout: 15000,
+    // jsdom workers are memory hungry; unbounded parallelism starved timers on laptops.
+    maxWorkers: 4,
     exclude: ["e2e/**", "node_modules/**"],
   },
 });
