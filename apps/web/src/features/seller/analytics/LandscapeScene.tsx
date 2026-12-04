@@ -78,6 +78,21 @@ function Scene({
   const max = Math.max(1, ...cells.map((c) => c.value));
   const invalidate = useThree((s) => s.invalidate);
   useEffect(() => invalidate(), [selected, invalidate]);
+  // A fixed vertical FOV clips tall bars on narrow (phone) canvases: move back as the
+  // canvas gets narrower than the 1.9 aspect the camera was framed for.
+  const camera = useThree((s) => s.camera);
+  const aspect = useThree((s) => s.size.width / Math.max(1, s.size.height));
+  const span = Math.max(9, weeks * STEP + 4);
+  const distance = Math.min(1.9, Math.max(1, 1.9 / aspect));
+  useEffect(() => {
+    camera.position.set(
+      span * 0.55 * distance,
+      span * 0.6 * distance,
+      span * 0.75 * distance,
+    );
+    camera.lookAt(0, 0, 0);
+    invalidate();
+  }, [camera, span, distance, invalidate]);
   const offsetX = (6 * STEP) / 2;
   const offsetZ = ((weeks - 1) * STEP) / 2;
   return (
@@ -106,7 +121,7 @@ function Scene({
         makeDefault
         enablePan={false}
         minDistance={5}
-        maxDistance={22}
+        maxDistance={Math.max(22, span * 1.2 * distance)}
         maxPolarAngle={Math.PI / 2.05}
         autoRotate={false}
         enableDamping={!reduced}
