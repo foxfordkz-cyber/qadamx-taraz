@@ -22,28 +22,26 @@ jobs:
         working-directory: apps/api
     services:
       postgres:
-        image: postgres:16
+        image: postgres:17
         env:
           POSTGRES_USER: qadam
           POSTGRES_PASSWORD: ci-only-throwaway
-          POSTGRES_DB: qadam
+          POSTGRES_DB: qadam_test
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U qadam" --health-interval 5s
           --health-timeout 5s --health-retries 10
     env:
-      # Throwaway CI databases inside the job; not real secrets. The tests require the
-      # test database to differ from DATABASE_URL.
-      DATABASE_URL: postgresql+psycopg://qadam:ci-only-throwaway@localhost:5432/qadam
-      TEST_DATABASE_URL: postgresql+psycopg://qadam:ci-only-throwaway@localhost:5432/qadam_test
-      PGPASSWORD: ci-only-throwaway
+      # Throwaway CI database inside the job; not a real secret. DATABASE_URL points at
+      # nothing on purpose (tests must use TEST_DATABASE_URL only); same setup as the
+      # earlier Stage 5 CI that passed.
+      DATABASE_URL: postgresql+psycopg://unused@127.0.0.1:1/unconnected
+      TEST_DATABASE_URL: postgresql+psycopg://qadam:ci-only-throwaway@127.0.0.1:5432/qadam_test
     steps:
       # Some tests compare against frozen files from older commits (git show <sha>:...).
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - run: psql -h localhost -U qadam -d qadam -c "create database qadam_test"
-        working-directory: .
       - uses: astral-sh/setup-uv@v5
         with:
           version: "0.12.10"
