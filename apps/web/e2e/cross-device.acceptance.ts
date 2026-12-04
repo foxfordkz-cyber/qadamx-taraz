@@ -164,9 +164,11 @@ test("new account → owner business → confirmed ledger → independent contex
   await expect(
     page.getByRole("heading", { name: "Здесь пока ничего нет", exact: true }),
   ).toBeVisible();
+  // The owner's own catalog is editable now, so it is not labelled read-only.
+  await expect(page.getByRole("status").getByText(/Показано: 0/)).toBeVisible();
   await expect(
     page.getByText("Просмотр каталога", { exact: true }),
-  ).toBeVisible();
+  ).toHaveCount(0);
 
   await navigateSeller(page, "customers");
   await page.getByRole("button", { name: /Новый клиент/ }).click();
