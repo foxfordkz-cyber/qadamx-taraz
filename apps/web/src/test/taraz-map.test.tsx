@@ -88,7 +88,9 @@ describe("3D-схема Тараза", () => {
     show();
     expect(await screen.findByTestId("scene")).toBeInTheDocument();
     expect(
-      screen.getByRole("region", { name: "Интерактивная 3D-схема пилотных площадок" }),
+      screen.getByRole("region", {
+        name: "Интерактивная 3D-схема пилотных площадок",
+      }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Это схема, а не карта/)).toBeInTheDocument();
     expect(
