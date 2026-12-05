@@ -1,0 +1,218 @@
+{
+  "scored_months": [
+    "2024-11",
+    "2026-10"
+  ],
+  "summary": {
+    "naive_last_month": {
+      "mape_pct": 20.9,
+      "bias_pct": 2.8,
+      "worst_pct": 93.7
+    },
+    "seasonal_naive_12": {
+      "mape_pct": 10.1,
+      "bias_pct": -10.1,
+      "worst_pct": 14.2
+    },
+    "seasonal_with_trend": {
+      "mape_pct": 2.1,
+      "bias_pct": -1.0,
+      "worst_pct": 6.0
+    }
+  },
+  "rows": [
+    {
+      "month": "2024-11",
+      "actual": 51008600,
+      "naive_last_month": 43363500,
+      "seasonal_naive_12": 44718700,
+      "seasonal_with_trend": 49008579
+    },
+    {
+      "month": "2024-12",
+      "actual": 72175000,
+      "naive_last_month": 51008600,
+      "seasonal_naive_12": 68211400,
+      "seasonal_with_trend": 74835360
+    },
+    {
+      "month": "2025-01",
+      "actual": 37269300,
+      "naive_last_month": 72175000,
+      "seasonal_naive_12": 34827200,
+      "seasonal_with_trend": 37889891
+    },
+    {
+      "month": "2025-02",
+      "actual": 37928700,
+      "naive_last_month": 37269300,
+      "seasonal_naive_12": 35442000,
+      "seasonal_with_trend": 38518602
+    },
+    {
+      "month": "2025-03",
+      "actual": 49026100,
+      "naive_last_month": 37928700,
+      "seasonal_naive_12": 44794400,
+      "seasonal_with_trend": 48569122
+    },
+    {
+      "month": "2025-04",
+      "actual": 37316800,
+      "naive_last_month": 49026100,
+      "seasonal_naive_12": 34274000,
+      "seasonal_with_trend": 37180732
+    },
+    {
+      "month": "2025-05",
+      "actual": 40077100,
+      "naive_last_month": 37316800,
+      "seasonal_naive_12": 35630800,
+      "seasonal_with_trend": 38675574
+    },
+    {
+      "month": "2025-06",
+      "actual": 56716000,
+      "naive_last_month": 40077100,
+      "seasonal_naive_12": 51524500,
+      "seasonal_with_trend": 56073291
+    },
+    {
+      "month": "2025-07",
+      "actual": 51283000,
+      "naive_last_month": 56716000,
+      "seasonal_naive_12": 46289200,
+      "seasonal_with_trend": 50402854
+    },
+    {
+      "month": "2025-08",
+      "actual": 54742000,
+      "naive_last_month": 51283000,
+      "seasonal_naive_12": 47135900,
+      "seasonal_with_trend": 51475326
+    },
+    {
+      "month": "2025-09",
+      "actual": 55135900,
+      "naive_last_month": 54742000,
+      "seasonal_naive_12": 51295200,
+      "seasonal_with_trend": 56372425
+    },
+    {
+      "month": "2025-10",
+      "actual": 49581800,
+      "naive_last_month": 55135900,
+      "seasonal_naive_12": 43363500,
+      "seasonal_with_trend": 47382758
+    },
+    {
+      "month": "2025-11",
+      "actual": 57192300,
+      "naive_last_month": 49581800,
+      "seasonal_naive_12": 51008600,
+      "seasonal_with_trend": 56204626
+    },
+    {
+      "month": "2025-12",
+      "actual": 78172100,
+      "naive_last_month": 57192300,
+      "seasonal_naive_12": 72175000,
+      "seasonal_with_trend": 79428021
+    },
+    {
+      "month": "2026-01",
+      "actual": 41797200,
+      "naive_last_month": 78172100,
+      "seasonal_naive_12": 37269300,
+      "seasonal_with_trend": 41125829
+    },
+    {
+      "month": "2026-02",
+      "actual": 42596500,
+      "naive_last_month": 41797200,
+      "seasonal_naive_12": 37928700,
+      "seasonal_with_trend": 41979829
+    },
+    {
+      "month": "2026-03",
+      "actual": 55617400,
+      "naive_last_month": 42596500,
+      "seasonal_naive_12": 49026100,
+      "seasonal_with_trend": 54432445
+    },
+    {
+      "month": "2026-04",
+      "actual": 43470700,
+      "naive_last_month": 55617400,
+      "seasonal_naive_12": 37316800,
+      "seasonal_with_trend": 41558742
+    },
+    {
+      "month": "2026-05",
+      "actual": 44347200,
+      "naive_last_month": 43470700,
+      "seasonal_naive_12": 40077100,
+      "seasonal_with_trend": 44830725
+    },
+    {
+      "month": "2026-06",
+      "actual": 64464100,
+      "naive_last_month": 44347200,
+      "seasonal_naive_12": 56716000,
+      "seasonal_with_trend": 63372497
+    },
+    {
+      "month": "2026-07",
+      "actual": 57829700,
+      "naive_last_month": 64464100,
+      "seasonal_naive_12": 51283000,
+      "seasonal_with_trend": 57477172
+    },
+    {
+      "month": "2026-08",
+      "actual": 60777500,
+      "naive_last_month": 57829700,
+      "seasonal_naive_12": 54742000,
+      "seasonal_with_trend": 61444445
+    },
+    {
+      "month": "2026-09",
+      "actual": 62075400,
+      "naive_last_month": 60777500,
+      "seasonal_naive_12": 55135900,
+      "seasonal_with_trend": 61649640
+    },
+    {
+      "month": "2026-10",
+      "actual": 55651200,
+      "naive_last_month": 62075400,
+      "seasonal_naive_12": 49581800,
+      "seasonal_with_trend": 55663164
+    }
+  ],
+  "seasonality": {
+    "years": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "share_pct": {
+      "01": 6.3,
+      "02": 6.36,
+      "03": 8.15,
+      "04": 6.25,
+      "05": 6.56,
+      "06": 9.38,
+      "07": 8.51,
+      "08": 8.77,
+      "09": 9.12,
+      "10": 8.17,
+      "11": 9.22,
+      "12": 13.22
+    }
+  },
+  "series_range": [
+    "2014-01",
+    "2026-10"
+  ]
+}

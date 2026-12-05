@@ -25,6 +25,7 @@ import {
   type Risk,
 } from "./data";
 import { useResearchText, type ResearchTextKey } from "./i18n";
+import { RegionalRetail } from "./RegionalRetail";
 import "./research.css";
 
 export function ForecastReport({ snapshot }: { snapshot: Forecast }) {
@@ -441,6 +442,7 @@ function ResearchScreen() {
           </Card>
         </>
       )}
+      <RegionalRetail />
     </section>
   );
 }

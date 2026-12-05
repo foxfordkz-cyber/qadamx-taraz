@@ -1,0 +1,35 @@
+[
+  {
+    "file": "zhambyl_retail_monthly.csv",
+    "title": "5. Розничная торговля по месяцам",
+    "publisher": "Бюро национальной статистики АСПиР РК",
+    "page": "https://stat.gov.kz/ru/region/zhambyl/dynamic-tables/1448/",
+    "download_url": "https://stat.gov.kz/api/iblock/element/region/507877/file/ru/",
+    "resolved_url": "https://stat.gov.kz:443/upload/iblock/584/0v41xjzel46t2c5stlnhdf74kezo9g13/5.%20%D0%A0%D0%BE%D0%B7%D0%BD%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%20%D1%82%D0%BE%D1%80%D0%B3%D0%BE%D0%B2%D0%BB%D1%8F%20%D0%BF%D0%BE%20%D0%BC%D0%B5%D1%81%D1%8F%D1%86%D0%B0%D0%BC.xls",
+    "retrieved_at": "2026-12-05T03:41:52+00:00",
+    "sha256_raw": "3ba0497f1936aac80e9196cdb0bdee16b4312dc31947cbc51fa2f34aecc018c3",
+    "rows": 154
+  },
+  {
+    "file": "zhambyl_cpi_monthly.csv",
+    "title": "ИПЦ к предыдущему месяцу (Жамбылская область)",
+    "publisher": "Бюро национальной статистики АСПиР РК",
+    "page": "https://stat.gov.kz/ru/region/zhambyl/dynamic-tables/37/",
+    "download_url": "https://stat.gov.kz/api/iblock/element/region/42918/file/ru/",
+    "resolved_url": "https://stat.gov.kz:443/upload/iblock/c02/8u5f3alwy8wa9nxy6ym006suqejf5f76/%D0%98%D0%9F%D0%A6%20%D0%BA%20%D0%BF%D1%80%D0%B5%D0%B4%D1%8B%D0%B4%D1%83%D1%89%20%D0%BC%D0%B5%D1%81.rus.xls",
+    "retrieved_at": "2026-12-05T03:41:53+00:00",
+    "sha256_raw": "7676ed09dee770eeabd20a00929b290099de34fb769d91d21ade5ce70cbde762",
+    "rows": 144
+  },
+  {
+    "file": "zhambyl_markets_yearly.csv",
+    "title": "Сеть торговых рынков",
+    "publisher": "Бюро национальной статистики АСПиР РК",
+    "page": "https://stat.gov.kz/ru/region/zhambyl/dynamic-tables/1448/",
+    "download_url": "https://stat.gov.kz/api/iblock/element/region/47232/file/ru/",
+    "resolved_url": "https://stat.gov.kz:443/upload/iblock/402/zs359q20ktvzu5qi826gzphtws3n984f/%D0%A1%D0%B5%D1%82%D1%8C%20%D1%82%D0%BE%D1%80%D0%B3%D0%BE%D0%B2%D1%8B%D1%85%20%D1%80%D1%8B%D0%BD%D0%BA%D0%BE%D0%B2.xls",
+    "retrieved_at": "2026-12-05T03:41:54+00:00",
+    "sha256_raw": "46aca460a3c8ca2d3644dbfda82fde2ac5e71a0e12ac97d2fc1731698fe1e2fc",
+    "rows": 96
+  }
+]
