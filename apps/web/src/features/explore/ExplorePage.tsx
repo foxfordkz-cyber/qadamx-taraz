@@ -6,7 +6,7 @@ import { useT } from "./i18n";
 import { LangSwitch, State } from "./ui";
 import { HowItWorks } from "./HowItWorks";
 import { MalBazarSection } from "./MalBazar";
-import { TarazMap } from "./TarazMap";
+import { VenueList } from "./VenueList";
 import { KazakhstanMap } from "./KazakhstanMap";
 import { HeroDemo } from "./HeroDemo";
 import "./explore.css";
@@ -227,7 +227,7 @@ export default function ExplorePage() {
             </div>
           ) : (
             <>
-              <TarazMap venues={venues} />
+              <VenueList venues={venues} />
               <p className="tmap-more">
                 <Link className="btn" to="/venues">
                   {t("map_all")} <span aria-hidden="true">→</span>

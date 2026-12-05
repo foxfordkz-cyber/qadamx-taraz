@@ -3,11 +3,12 @@ import { getVenues } from "./api";
 import { useFetch } from "./hooks";
 import { useT } from "./i18n";
 import { LangSwitch, State } from "./ui";
-import { TarazMap } from "./TarazMap";
+import { KazakhstanMap } from "./KazakhstanMap";
+import { VenueList } from "./VenueList";
 import "./explore.css";
 import "./explore-x.css";
 
-/** /venues: the 3D scheme of Taraz with every published venue, and the same venues as a list. */
+/** /venues: the 3D map of Kazakhstan (real retail by region) and every published venue as a list. */
 export default function VenuesPage() {
   const { t } = useT();
   const { data, loading, error, reload } = useFetch(getVenues, []);
@@ -33,6 +34,7 @@ export default function VenuesPage() {
           {t("venues_title")}
         </h1>
         <p>{t("venues_lead")}</p>
+        <KazakhstanMap />
         <State loading={loading} error={error} onRetry={reload}>
           {venues.length === 0 ? (
             <div className="state state--empty">
@@ -45,7 +47,7 @@ export default function VenuesPage() {
               </div>
             </div>
           ) : (
-            <TarazMap venues={venues} showList />
+            <VenueList venues={venues} />
           )}
         </State>
       </section>
