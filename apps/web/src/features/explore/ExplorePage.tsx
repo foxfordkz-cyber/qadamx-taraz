@@ -7,6 +7,7 @@ import { LangSwitch, State } from "./ui";
 import { HowItWorks } from "./HowItWorks";
 import { MalBazarSection } from "./MalBazar";
 import { TarazMap } from "./TarazMap";
+import { KazakhstanMap } from "./KazakhstanMap";
 import { HeroDemo } from "./HeroDemo";
 import "./explore.css";
 import "./explore-x.css";
@@ -31,8 +32,8 @@ function Mark() {
   );
 }
 
-/** Local time in Taraz (UTC+5), refreshed every 30 s. */
-function useTarazTime() {
+/** Local time in Almaty (UTC+5), refreshed every 30 s. */
+function useLocalTime() {
   const read = () =>
     new Intl.DateTimeFormat("ru-KZ", {
       hour: "2-digit",
@@ -63,7 +64,7 @@ const STACK = [
 
 export default function ExplorePage() {
   const { t } = useT();
-  const time = useTarazTime();
+  const time = useLocalTime();
   const { data, loading, error, reload } = useFetch(getVenues, []);
   const venues = data ?? [];
   const [lead, ...rest] = t("hero_title").split(" — ");
@@ -199,6 +200,10 @@ export default function ExplorePage() {
         </section>
       </div>
 
+      <section id="kazakhstan" className="x-venues">
+        <KazakhstanMap />
+      </section>
+
       <section id="venues" aria-labelledby="venues-h" className="x-venues">
         <div className="x-head">
           <span className="x-label">{t("map_label")}</span>
@@ -240,7 +245,7 @@ export default function ExplorePage() {
           <a href="#top">{t("x_footer_top")} ↑</a>
         </div>
         <div className="x-footer-row x-footer-small">
-          <span>© 2026 Qadam · Taraz</span>
+          <span>© 2026 Qadam · Қазақстан</span>
           <span>MIT</span>
         </div>
       </footer>

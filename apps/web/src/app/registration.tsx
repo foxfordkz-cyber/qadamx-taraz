@@ -260,7 +260,7 @@ export function RegistrationPage() {
           )}
         </Card>
       </main>
-      <footer className="login-footer">Qadam Business · Taraz</footer>
+      <footer className="login-footer">Qadam Business · Қазақстан</footer>
     </div>
   );
 }

@@ -281,7 +281,7 @@ describe("document title", () => {
     );
     const publicView = renderQa({ initial: null, route: "/", fetcher });
     await waitFor(() =>
-      expect(document.title).toBe("Магазины рынков Тараза · Qadam Business"),
+      expect(document.title).toBe("Магазины рынков и площадок · Qadam Business"),
     );
     publicView.unmount();
     renderQa({ initial: null, route: "/login" });

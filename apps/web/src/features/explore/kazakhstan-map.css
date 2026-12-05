@@ -1,0 +1,70 @@
+.kzmap {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.kzmap h2,
+.kzmap p {
+  margin: 0;
+}
+.kzmap-lede,
+.kzmap-note {
+  color: var(--qadam-muted);
+  font-size: 0.9rem;
+}
+.kzmap-stage {
+  height: clamp(280px, 52vw, 480px);
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--qadam-scene-sky);
+  touch-action: pan-y;
+}
+.kzmap-wait {
+  height: 100%;
+}
+.kzmap-tag {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: var(--qadam-white);
+  font-size: 0.7rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.kzmap-tag--on {
+  background: var(--qadam-lime);
+  font-weight: 700;
+}
+.kzmap-pick {
+  font-size: 1rem;
+}
+.kzmap-table {
+  overflow-x: auto;
+}
+.kzmap-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.kzmap-table th,
+.kzmap-table td {
+  padding: 0.4rem 0.5rem;
+  text-align: right;
+  border-bottom: 1px solid var(--qadam-line);
+}
+.kzmap-table th:first-child {
+  text-align: left;
+  font-weight: 600;
+}
+.kzmap-row--on {
+  background: var(--qadam-surface-subtle);
+}
+.kzmap-link {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
