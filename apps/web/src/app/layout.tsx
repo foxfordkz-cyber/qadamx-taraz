@@ -143,7 +143,7 @@ export function SellerLayout() {
         </details>
         <div className="sidebar-footer">
           <Icon name="shop" />
-          <strong>Qadam · Қазақстан</strong>
+          <strong>Qadam · Taraz</strong>
           <small>{t("storefrontHint")}</small>
           <Link to="/">
             {t("storefront")} <span aria-hidden="true">↗</span>

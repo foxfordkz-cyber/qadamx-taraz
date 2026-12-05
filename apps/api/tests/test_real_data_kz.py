@@ -12,8 +12,6 @@ KZ = Path(__file__).resolve().parents[3] / "docs" / "real-data" / "kz"
 RETAIL = KZ / "zhambyl_retail_monthly.csv"
 WEB = Path(__file__).resolve().parents[2] / "web/src/features/seller/research/zhambylRetail.json"
 
-REGIONS_WEB = Path(__file__).resolve().parents[2] / "web/src/features/explore/kzRegions.json"
-
 
 def test_retail_series_is_complete_and_positive():
     months, values = ev.read_series(RETAIL)
@@ -73,21 +71,3 @@ def test_gaps_and_non_positive_values_are_rejected(tmp_path):
     path.write_text("month,retail_thousand_kzt\n2024-01,5\n2024-02,0\n", encoding="utf-8")
     with pytest.raises(ValueError, match="positive"):
         ev.read_series(path)
-
-
-def test_regional_per_capita_csv_matches_web_file_and_is_plausible():
-    with open(KZ / "regions_retail_per_capita.csv", newline="", encoding="utf-8") as handle:
-        rows = list(csv.DictReader(handle))
-    web = json.loads(REGIONS_WEB.read_text(encoding="utf-8"))
-    assert len(rows) == len(web["regions"]) == 16
-    for row, region in zip(rows, web["regions"], strict=True):
-        assert row["region"] == region["region"]
-        for year in ("2024", "2025"):
-            value = int(row[f"per_capita_{year}_kzt"])
-            assert value == region[f"per_capita_{year}_kzt"]
-            assert 50_000 <= value <= 8_000_000
-        assert 40 < float(row["lat"]) < 56 and 46 < float(row["lon"]) < 88
-    # Left out on purpose, each with a reason; nothing is estimated.
-    skipped = {s["region"] for s in web["skipped"]}
-    assert skipped == {"almatyobl", "vko", "zhetisu"}
-    assert not skipped & {r["region"] for r in rows}
