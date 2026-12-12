@@ -2,7 +2,7 @@
   <img src="docs/assets/readme/banner-kk.svg" alt="Qadam Business — дауыспен сату, қарыздар бақылауда" width="100%">
 </p>
 
-<p align="center"><a href="README.md">Русский</a> · <b>Қазақша</b></p>
+<p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <b>Қазақша</b></p>
 
 <p align="center">
   <a href="https://qadamx-taraz.pages.dev"><img src="https://img.shields.io/badge/%D0%A1%D0%B0%D0%B9%D1%82-qadamx--taraz.pages.dev-164C3E?style=for-the-badge" alt="Сайт"></a>
