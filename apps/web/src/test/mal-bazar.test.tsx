@@ -24,9 +24,12 @@ import { MalBazarSection } from "../features/explore/MalBazar";
 
 // Transform the real Three.js module during setup. This test checks fallback UI,
 // not the host machine's cold module compilation speed; do not mock the scene.
+// The import (three, drei, fiber) usually takes 1-4 s in a full parallel run but
+// exceeded the default 10 s hook limit in about one run of five: own limit here.
+const SCENE_IMPORT_TIMEOUT_MS = 60_000;
 beforeAll(async () => {
   await import("../features/explore/VenueScene");
-});
+}, SCENE_IMPORT_TIMEOUT_MS);
 
 const asset = {
   slug: "mal-bazar",
