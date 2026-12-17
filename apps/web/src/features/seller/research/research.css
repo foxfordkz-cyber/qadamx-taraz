@@ -26,7 +26,8 @@
   overflow-x: auto;
   min-width: 0;
 }
-.research-chart {
+.research-chart,
+.research-retail-chart {
   width: 100%;
   min-width: 560px;
   max-height: 340px;
