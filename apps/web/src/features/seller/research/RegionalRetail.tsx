@@ -79,7 +79,11 @@ export function RegionalRetail() {
             : `Розничная торговля, ${label(first)} – ${label(final)}, млрд ₸`
         }
       >
-        <svg viewBox="0 0 480 140" className="research-chart" aria-hidden>
+        <svg
+          viewBox="0 0 480 140"
+          className="research-retail-chart"
+          aria-hidden
+        >
           {last.map(([month, value], index) => {
             const height = (value / peak) * 100;
             return (
